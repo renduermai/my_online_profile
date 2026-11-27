@@ -1,0 +1,67 @@
+name: Publish content snapshot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: profile-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: vars.PROFILE_RELEASE_ENABLED == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_DISPATCH_URL: ${{ vars.NEXT_PUBLIC_DISPATCH_URL }}
+      NEXT_PUBLIC_ANALYTICS_URL: ${{ vars.NEXT_PUBLIC_ANALYTICS_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: claim
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        run: node scripts/cloud.mjs claim
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - if: steps.claim.outputs.id != ''
+        run: node scripts/cloud.mjs stage "$RELEASE_ID"
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          RELEASE_ID: ${{ steps.claim.outputs.id }}
+      - if: steps.claim.outputs.id != ''
+        run: npm run build
+        env:
+          REQUIRE_RELEASE: '1'
+      - if: steps.claim.outputs.id != ''
+        run: test -f "out/release/$RELEASE_ID/version.json" && test -f out/admin/index.html && npm test
+        env:
+          RELEASE_ID: ${{ steps.claim.outputs.id }}
+      - if: steps.claim.outputs.id != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: profile-${{ steps.claim.outputs.id }}
+          path: out/
+          retention-days: 30
+      - id: deploy
+        if: steps.claim.outputs.id != ''
+        run: |
+          : "${EDGEONE_PROJECT:?Missing EDGEONE_PROJECT}"
+          : "${EDGEONE_API_TOKEN:?Missing EDGEONE_API_TOKEN}"
+          npx --yes edgeone@1.7.7 makers deploy ./out -n "$EDGEONE_PROJECT" -t "$EDGEONE_API_TOKEN" -e production
+        env:
+          EDGEONE_PROJECT: ${{ vars.EDGEONE_PROJECT }}
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+      - if: always() && steps.claim.outputs.id != ''
+        run: node scripts/cloud.mjs finish "$RELEASE_ID" "$OUTCOME"
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          RELEASE_ID: ${{ steps.claim.outputs.id }}
+          OUTCOME: ${{ steps.deploy.outcome }}

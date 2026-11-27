@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+const {PGlite}=await import(pathToFileURL(process.argv[2]).href);
+const db=new PGlite();
+try{
+ await db.exec(`
+  create role anon; create role authenticated; create role service_role bypassrls;
+  create schema auth; create schema storage;
+  create table auth.users(id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+  create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+  create table storage.objects(bucket_id text,name text);
+  alter table storage.objects enable row level security;
+  grant usage on schema auth,storage to anon,authenticated,service_role;
+  grant select,insert,update,delete on storage.objects to anon,authenticated;
+ `);
+ for(const name of ['202611270001_profile.sql','202611270002_analytics.sql'])await db.exec(await readFile('supabase/migrations/'+name,'utf8'));
+ const a='00000000-0000-0000-0000-000000000001';
+ const b='00000000-0000-0000-0000-000000000002';
+ const object='00000000-0000-0000-0000-000000000003.png';
+ const sql=q=>db.query(q);
+ await db.exec(`insert into auth.users values ('${a}'),('${b}'); insert into public.profile_admins values ('${a}');`);
+ await db.exec('set role anon');
+ await assert.rejects(sql('select * from public.profile_entries'),/permission denied/);
+ await assert.rejects(sql('select public.profile_queue()'),/permission denied/);
+ assert.equal((await sql('select * from storage.objects')).rows.length,0);
+ await db.exec(`set role authenticated; set request.jwt.claim.sub='${b}'`);
+ assert.equal((await sql('select public.profile_is_admin() as allowed')).rows[0].allowed,false);
+ await assert.rejects(sql("insert into public.profile_entries(kind,slug,zh,en) values('projects','denied','{}','{}')"),/row-level security/);
+ await assert.rejects(sql("insert into storage.objects values('profile-private','denied.png')"),/row-level security/);
+ await assert.rejects(sql('select public.profile_queue()'),/Administrator required/);
+ await db.exec(`set request.jwt.claim.sub='${a}'`);
+ assert.equal((await sql('select public.profile_is_admin() as allowed')).rows[0].allowed,true);
+ await sql(`insert into storage.objects values('profile-private','${object}')`);
+ await sql(`insert into public.profile_media(path,name,bytes) values('${object}','image',100)`);
+ await sql(`insert into public.profile_entries(kind,slug,status,cover,zh,en) values('projects','secret','draft','media:${object}','{"title":"Private"}','{}'),('projects','visible','published','','{"title":"Public"}','{}')`);
+ await assert.rejects(sql(`select public.profile_archive_media('${object}')`),/referenced/);
+ const id=(await sql('select public.profile_queue() as id')).rows[0].id;
+ await assert.rejects(sql('select public.profile_queue()'),/duplicate key/);
+ const release=(await sql('select payload from public.profile_releases')).rows[0].payload;
+ assert.deepEqual(release.items.map(i=>i.slug),['visible']);
+ await db.exec(`set role service_role; update public.profile_releases set status='deployed' where id='${id}'; select public.profile_count('page','/projects/'); select public.profile_count('page','/projects/');`);
+ assert.equal((await sql('select hits from public.profile_daily')).rows[0].hits,2);
+ await db.exec('set role authenticated');
+ assert.equal((await sql(`select public.profile_queue('${id}') as id`)).rows.length,1);
+ console.log('SQL migration, roles, private Storage policies, media references, queue guard, rollback and analytics passed (PGlite).');
+}finally{await db.close();}

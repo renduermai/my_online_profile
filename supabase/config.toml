@@ -1,0 +1,10 @@
+project_id = "my_online_profile"
+
+[auth]
+enable_signup = false
+
+[functions.profile-analytics]
+verify_jwt = false
+
+[functions.profile-dispatch]
+verify_jwt = false

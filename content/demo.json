@@ -1,0 +1,222 @@
+{
+  "demo": true,
+  "modules": [],
+  "items": [
+    {
+      "id": "demo-0",
+      "kind": "home",
+      "slug": "profile",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "renduermai",
+        "summary": "个人介绍与作品集",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "renduermai",
+        "summary": "Portfolio and personal introduction",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-1",
+      "kind": "projects",
+      "slug": "job-decision-copilot",
+      "status": "published",
+      "featured": true,
+      "position": 1,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Job Decision Copilot",
+        "summary": "项目资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Job Decision Copilot",
+        "summary": "Project details to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-2",
+      "kind": "projects",
+      "slug": "text-to-sql",
+      "status": "published",
+      "featured": true,
+      "position": 2,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Text-to-SQL",
+        "summary": "项目资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Text-to-SQL",
+        "summary": "Project details to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-3",
+      "kind": "projects",
+      "slug": "life-adventure",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "人生冒险系统",
+        "summary": "项目资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Life Adventure System",
+        "summary": "Project details to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-4",
+      "kind": "projects",
+      "slug": "macro-agents",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "宏观投资多智能体系统",
+        "summary": "项目资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Macro Investing Agents",
+        "summary": "Project details to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-5",
+      "kind": "projects",
+      "slug": "metaphor-lab",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "隐喻实验室",
+        "summary": "项目资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Metaphor Lab",
+        "summary": "Project details to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-6",
+      "kind": "about",
+      "slug": "profile",
+      "status": "published",
+      "featured": false,
+      "position": 6,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "关于我",
+        "summary": "个人资料待补充。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "About",
+        "summary": "Profile to be supplied.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-7",
+      "kind": "videos",
+      "slug": "video-preview",
+      "status": "published",
+      "featured": true,
+      "position": 7,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "视频预览",
+        "summary": "封面、BV 号及创作背景待填写。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Video preview",
+        "summary": "Awaiting video details.",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "demo-8",
+      "kind": "articles",
+      "slug": "article-preview",
+      "status": "published",
+      "featured": true,
+      "position": 8,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "文章预览",
+        "summary": "摘要及原文链接待填写。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "Article preview",
+        "summary": "Awaiting article details.",
+        "body": "",
+        "details": {}
+      }
+    }
+  ]
+}
