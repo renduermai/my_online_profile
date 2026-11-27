@@ -1,4 +1,5 @@
 @import "tailwindcss";
+.article-cover-card .cover{border-bottom:0}.article-cover-card img.cover{aspect-ratio:auto}
 :root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}button,select,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}
 .site{color-scheme:dark;--bg:#111c20;--side:#152226;--fg:#eaf1ef;--muted:#abc0bc;--edge:#2b3c3e;--surface:#17272a;--hover:#213337;--accent:#56d6a7;--ink:#0c251b;background:var(--bg);color:var(--fg);min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
 .light{color-scheme:light;--bg:#fff;--side:#f7faf9;--fg:#182820;--muted:#4b6258;--edge:#dbe6e0;--surface:#f7faf9;--hover:#e9f2ed;--accent:#116748;--ink:#fff}

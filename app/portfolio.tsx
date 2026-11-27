@@ -38,10 +38,16 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const validVideo=kind==='videos'&&/^BV[a-zA-Z0-9]{10}$/.test(bv);
  const original=entry&&(safeLink(entry.link)||(validVideo?'https://www.bilibili.com/video/'+bv+'/':''));
  const card=(i:Entry)=>{
-  const Icon=icons[i.kind]; const cover=safeLink(i.cover);
-  return <a className="work-card" href={route(i)} key={i.id} onClick={()=>track('work',route(i))}>
-   {cover?<img className="cover" src={cover} alt="" loading="lazy"/>:<div className={'cover cover-'+i.kind}><Icon size={28} strokeWidth={1.5}/></div>}
-   <div className="card-copy"><strong>{text(i).title}<ArrowUpRight size={16}/></strong>{text(i).summary&&<p>{text(i).summary}</p>}{(i.category||i.date)&&<small>{[i.category,i.date].filter(Boolean).join(' · ')}</small>}</div>
+  const Icon=icons[i.kind];
+  const cover=safeLink(i.cover);
+  const articleLink=i.kind==='articles'&&/^https?:\/\//.test(i.link)?safeLink(i.link):'';
+  const path=route(i);
+  return <a className={articleLink?'work-card article-cover-card':'work-card'} href={articleLink||path} key={i.id}
+   target={articleLink?'_blank':undefined} rel={articleLink?'noreferrer':undefined}
+   aria-label={articleLink?t('打开公众号原文','Open WeChat article')+' · '+text(i).title:undefined}
+   onClick={()=>{track('work',path);if(articleLink)track('outbound',path);}}>
+   {cover?<img className="cover" src={cover} alt="" loading="lazy"/>:<div className={'cover cover-'+i.kind}>{articleLink?<ArrowUpRight size={28} strokeWidth={1.5}/>:<Icon size={28} strokeWidth={1.5}/>}</div>}
+   {!articleLink&&<div className="card-copy"><strong>{text(i).title}<ArrowUpRight size={16}/></strong>{text(i).summary&&<p>{text(i).summary}</p>}{(i.category||i.date)&&<small>{[i.category,i.date].filter(Boolean).join(' · ')}</small>}</div>}
   </a>;
  };
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
