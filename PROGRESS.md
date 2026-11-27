@@ -1,12 +1,13 @@
 # 八阶段进度
 
-## 1 · 原版检查及初始化 · 部分完成
+## 1 · 原版检查及初始化 · 本地验收完成
 
 - 已建立独立目录与目标 Git remote。GitHub API 返回目标仓库分支列表为空。
 - 已核对两份参考项目的许可证声明，检查前端原版 App Router、固定侧栏、主题、Google Jost、API routes、中间件及数据库迁移目录。原版依赖认证、动态接口和第三方服务，整站无法直接当成静态包。
 - 原版包含访客 IP 与指纹记录迁移，后台参考脚本的 Storage 权限覆盖全体登录用户。本项目使用独立、收敛的权限和数据结构。
 - 相关文件 `README.md`、`AGENTS.md`。Git 传输连接被重置后，经 GitHub 源码存档完整下载并解包前端原版 `06e1ff7c76009e258b81302d7b4205e0d937161f`，也下载了后台参考源码。
-- 前端原版的锁文件在 npm 10 默认安装缺少 `@swc/helpers`，锁定树审计报告 25 项（1 严重、13 高、10 中、1 低）。隔离目录中走兼容安装，原版运行尚未验收。交付项目独立依赖树审计为 0 项。
+- 前端原版的锁文件在 npm 10 默认安装缺少 `@swc/helpers`，锁定树审计报告 25 项（1 严重、13 高、10 中、1 低）。隔离目录使用兼容安装及本地 Supabase 占位地址，开发服务器的首页、项目列表、博客列表均返回 HTTP 200。交付项目独立依赖树审计为 0 项。
+- 原版生产构建在本地占位 URL、Anon Key 和 Service Role Key 下通过，Next.js 生成 59 个静态页面并保留动态路由和中间件。原版 GitHub 统计接口返回 403，构建继续完成。未连接原作者数据库。
 - 下一阶段模型建议 GPT-5.3-Codex Medium。
 
 ## 2 · 公开站 · 本地可浏览
@@ -39,9 +40,11 @@
 - 在无 Supabase 配置的另一套生产导出中，已发布项目详情和嵌入图片均返回 HTTP 200，草稿 URL 返回 404，整个成品未匹配草稿标记。该测试未暂停用户的 Supabase 实例。
 - 下一阶段模型建议 GPT-5.3-Codex Medium。
 
-## 6 · 测试与 GitHub 备份 · 进行中
+## 6 · 测试与 GitHub 备份 · 源码已备份，云端检查受阻
 
 - 文件 `.github/workflows/check.yml`、`RECOVERY.md`。Node.js 22、Next.js 16.4.6 生产静态构建、TypeScript、3 项单元测试、依赖审计和本地浏览器验证通过。确认真实环境文件、备份、快照与媒体目录被 Git 忽略。
+- Git HTTPS 推送连接被重置，已使用授权的 GitHub API 备份全部源码并核对 Git 文件树。初始完整代码提交为 `1862a10ba33b196b8b4312c543e194e08a2119dd`。
+- GitHub Actions 的首次 Verify source Job 未分配运行器。注释指向账户 Billing & plans 的付款或支出限制。云端检查和自动发布需账户状态恢复或选择 Makers 原生构建途径。 [GitHub Actions 运行记录](https://github.com/renduermai/my_online_profile/actions/runs/46017008601)
 - 恢复步骤已记录，尚未用真实数据完成备份恢复演练。
 - 下一阶段模型建议 GPT-6.2 High。
 
@@ -49,6 +52,7 @@
 
 - 文件 `DEPLOYMENT.md`、发布工作流、`edgeone.json`。从官方文档确认静态产物可通过 CLI 上传。选用直接上传项目和 GitHub Actions，公开站与管理壳共用静态文件。
 - 需要控制台授权或实际项目信息、API Token、GitHub Actions 配置和 Supabase Secret Key。须实测免费套餐配额、云端 URL 与用户关机后访问。未开通服务。
+- 若 GitHub Actions 的账户限制持续，可先使用免费计划直接上传经过审核的静态包，或选用 Makers 的 Git 导入及部署 Webhook。采用第二条路径时，仍需接入构建期快照和部署结果回写并完成验证。
 - 下一阶段模型建议 GPT-5.3-Codex Medium。
 
 ## 8 · 域名、HTTPS 与地区验收 · 等待域名及上线确认

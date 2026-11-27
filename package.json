@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "postbuild": "node -e \"require('node:fs').copyFileSync('edgeone.json','out/edgeone.json')\"",
+    "postbuild": "node scripts/prepare-output.mjs",
     "check": "tsc --noEmit",
     "snapshot": "node scripts/snapshot.mjs",
     "serve": "node scripts/serve.mjs",

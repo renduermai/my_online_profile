@@ -39,6 +39,8 @@ npm run build
 
 发布记录标记已部署表示 CLI 当次成功退出。正式验收需额外检查主站首页和版本标记，通过后台重发上一快照或在 EdgeOne 控制台恢复之前部署。后台回滚重新构建历史数据、媒体与当前代码。需要完全复现历史应用代码及资源时使用原始静态包，或执行 EdgeOne 原版回退，并同步更新发布记录。
 
+当前仓库的 GitHub Actions 任务在启动运行器之前受到账号账单或支出限制。免费计划下可先使用 Makers 控制台直接上传已构建静态包。若长期使用 Makers 原生构建，可另建 Git 关联项目，通过服务端保管的部署 Webhook 触发，接入构建期快照与发布结果回写后再切换生产域名。 [GitHub 检查记录](https://github.com/renduermai/my_online_profile/actions/runs/46017008601) · [Makers 部署触发文档](https://pages.edgeone.ai/document/create-deploys)
+
 ## 统计
 
 可选运行 Supabase CLI `supabase functions deploy profile-analytics --project-ref bkayxwjagjvexrhfyqbk`，在 Supabase Edge Functions Secrets 配置逗号分隔的 `PROFILE_ANALYTICS_ORIGINS`，只填实际访问的来源（协议和域名）。然后将 `https://bkayxwjagjvexrhfyqbk.supabase.co/functions/v1/profile-analytics` 写入构建变量。公开采集只聚合日期、事件名和路径，不记录访客标识。统计会受机器人、浏览器拦截或网络情况影响，适合作为浏览趋势参考。若项目额度紧张，移除端点配置并重新构建。
