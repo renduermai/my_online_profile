@@ -85,3 +85,12 @@
 - **线上状态**：`https://myrenduermai.com/` 与 `www` 均可访问，www 301 到主域名，后台 200；线上仍是空白预览包，95 条都是草稿，访客看不到作品。
 - **未完成**：Storage 桶文件物理删除确认；后台强制刷新确认标题；挑选条目设为 published；本地生成正式快照并直接上传 EdgeOne（GitHub Actions 运行器仍受账户限制）；手机/桌面/微信浏览器与大陆运营商验收；把本地领先提交同步到 GitHub；配置 EDGEONE_API_TOKEN 与 SUPABASE_SECRET_KEY 以恢复自动发布。
 - **已知限制**：直接删 `storage.objects` 被 Supabase 42501 拒绝；匿名 Publishable Key 读 `profile_entries` 返回 401，核对数据需在后台或 SQL Editor；本机内存不足导致 Next 构建偶发 OOM，发布包基于已验证的空白包生成。
+
+## 2026-11-28 新版首页 · 待上线
+
+- 按站主要求把首页改为分块单页：`app/portfolio.tsx`、`app/style.css`、`app/page.tsx`、`lib/snapshot.ts`、`lib/schema.ts`、`scripts/snapshot.mjs`、`app/[kind]/page.tsx`。
+- 区块顺序：欢迎区（你好，我是 小新 / Hi, I'm Shane）、我的经历（6 个机构图标 hover 悬浮，文字占位）、我的技能（7 项横向条形图）、我的项目（GitHub）、我的技术文章（微信）、我的 B 站（空城计算器一行 + 小新的转行日记一行）、左侧「小工具」导航与占位页。
+- 新增 `tools` 内容类型；小工具即使没有条目也在导航和静态路由中保留。
+- 发布源 `scripts/import/publish-source.json`（109 条公开条目：home 1、timeline 6、skills 7、projects 12、articles 19、videos 64）由 `scripts/import/build_publish_source.py` 生成；`npm run snapshot` 校验通过。
+- 生产构建通过（119 个静态页），`npm test` 6 项通过。已核对首页输出包含全部区块与 95 张作品卡片，`/tools/` 返回占位页。
+- 部署包：`deploy/site-20261128.zip`（2.1 MB）。**尚未上传 EdgeOne**，上传 Production 后本站即显示新版内容。上传后需重新检查首页、各详情、www 跳转与后台。
