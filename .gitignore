@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+out-preview/
 next-env.d.ts
 *.tsbuildinfo
 .env*

@@ -12,7 +12,7 @@ export const fields: Record<Kind,string[]> = {
 export type Translation = {title:string; summary:string; body:string; details:Record<string,string>};
 export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;position:number;category:string;date:string;cover:string;link:string;zh:Translation;en:Translation;updated_at?:string};
 export type Module = {id:string;kind:Kind;enabled:boolean;position:number;zh:string;en:string;description:string;description_en:string;href:string};
-export type Snapshot = {items:Entry[];modules:Module[];demo:boolean;id?:string};
+export type Snapshot = {items:Entry[];modules:Module[];demo:boolean;id?:string;preview?:boolean};
 export const blankTranslation = ():Translation => ({title:'',summary:'',body:'',details:{}});
 export const blankEntry = (kind:Kind):Entry => ({id:crypto.randomUUID(),kind,slug:'',status:'draft',featured:false,position:0,category:'',date:'',cover:'',link:'',zh:blankTranslation(),en:blankTranslation()});
 export function safeLink(value:string) {

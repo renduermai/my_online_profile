@@ -25,6 +25,16 @@ npm run serve
 
 生产静态包位于 `out/`。本地真实快照可运行 `npm run snapshot -- <输入 JSON> <媒体备份目录>` 后构建。输入源使用发布记录的 `payload` 结构，附件以媒体库对象名保存。运行测试后如需回到演示状态，移走忽略的 `.snapshot/` 和 `public/release/`。
 
+## 整站草稿预览
+
+后台「发布中心 → 导出整站草稿数据」会下载当前编辑库（含草稿、隐藏与未公开条目）的 JSON。把它保存到本机，并按媒体库原始对象名准备一个媒体备份目录，然后执行：
+
+```powershell
+npm run preview -- profile-draft-2026-11-28.json <媒体备份目录>
+```
+
+脚本生成独立快照 `.snapshot/preview.json`，把静态产物写到 `out-preview/`，带醒目草稿横幅、`robots.txt` 全站禁抓和空 sitemap，不包含 `edgeone.json`。这个目录只用于本地检查，不会进入生产 `out/`，请勿上传或发布。缺省媒体目录为 `.snapshot/media`；缺失或校验失败的媒体引用会被跳过。
+
 ## 架构
 
 管理员通过 Supabase Auth 登录，数据库按 Auth UUID 白名单、GRANT 和 RLS 授权。管理端只使用 Publishable Key。发布请求在 PostgreSQL 冻结内容及模块，通过唯一索引防止并发入队。GitHub Actions 把快照中的公开条目和关联媒体导出，生成 Next.js 静态站点，随后把成品上传 EdgeOne。公开页面、项目详情、站内图片和 PDF 在快照独立运行。B 站播放器由访客点击加载，页面保留封面和原视频入口。访问统计是可选的异步计数。

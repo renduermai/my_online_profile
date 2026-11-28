@@ -58,6 +58,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
    <div className="prefs"><button aria-label={t('切换主题','Toggle theme')} onClick={()=>{setLight(!light);localStorage.setItem('theme',light?'dark':'light');}}>{light?<Moon size={17}/>:<Sun size={17}/>}</button><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>
   </aside>
   <main className="canvas"><div className="reading">
+   {data.preview&&<p className="preview-banner">{t('草稿预览 · 含未公开内容，仅本地查看，请勿上传','Draft preview · Unpublished content · Local only, do not upload')}</p>}
    {data.demo&&<p className="demo">{t('本地预览 · 内容为占位示例','Local preview · Placeholder content')}</p>}
    {entry?<article className="detail">
     <a href={'/'+kind+'/'} className="back">{t('返回','Back')} · {label(kind)}</a>

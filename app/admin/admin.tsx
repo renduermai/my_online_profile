@@ -136,6 +136,12 @@ function Dashboard({client}:{client:SupabaseClient}){
    }
   },'发布请求已入队。云端任务接单后会更新状态。');
  }
+ function exportDraft(){
+  const payload=JSON.stringify({modules,items:entries},null,2);
+  const url=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='profile-draft-'+new Date().toISOString().slice(0,10)+'.json';link.click();URL.revokeObjectURL(url);
+  setError('');setNotice('已导出整站草稿数据。可在本机执行 npm run preview -- <导出文件> [媒体备份目录] 生成预览。');
+ }
 
  return <>
   <nav className="admin-nav" aria-label="后台模块">{tabs.map(name=><button key={name} aria-pressed={tab===name} onClick={()=>{setTab(name);setActive(null);setNotice('');}}>{name}</button>)}</nav>
@@ -156,7 +162,7 @@ function Dashboard({client}:{client:SupabaseClient}){
     void run(async()=>{check(await client.from('profile_modules').update({zh:data.get('zh'),en:data.get('en'),position:Number(data.get('position')),enabled:data.has('enabled'),href:data.get('href')||'',description:data.get('description'),description_en:data.get('description_en')}).eq('id',m.id));});
    }}><h3>{sections[m.kind][0]}</h3><div className="admin-grid"><label>中文名<input name="zh" defaultValue={m.zh} required/></label><label>英文名<input name="en" defaultValue={m.en} required/></label><label>排序<input name="position" type="number" defaultValue={m.position}/></label>{m.kind!=='home'&&<label>自定义链接<input name="href" defaultValue={m.href}/></label>}<label>中文介绍<input name="description" defaultValue={m.description}/></label><label>英文介绍<input name="description_en" defaultValue={m.description_en}/></label></div><label className="check"><input type="checkbox" name="enabled" defaultChecked={m.enabled}/>显示导航</label><button disabled={busy}>保存模块</button></form>)}</section>}
   {tab==='发布中心'&&<section className="admin-box"><h2>发布中心</h2><p>当前版本 {deployed?.id||'暂无'} · {date(deployed?.finished_at)}</p><p>最近编辑 {date(lastEdit)} · 有 {changeCount} 条内容与当前公开版不同。各条内容可在编辑界面预览。</p>
-   <div className="tool-row"><button className="admin-primary" disabled={busy||pending} onClick={()=>queue()}>发布当前编辑库</button>{previous&&<button disabled={busy||pending} onClick={()=>queue(previous.id)}>回滚到上一正常版本</button>}<button disabled={busy} onClick={()=>void run(async()=>{},'已刷新')}>刷新</button></div>
+   <div className="tool-row"><button className="admin-primary" disabled={busy||pending} onClick={()=>queue()}>发布当前编辑库</button>{previous&&<button disabled={busy||pending} onClick={()=>queue(previous.id)}>回滚到上一正常版本</button>}<button disabled={busy} onClick={()=>void run(async()=>{},'已刷新')}>刷新</button><button disabled={busy} onClick={exportDraft}>导出整站草稿数据</button></div>
    {!releases.length&&<p>暂无发布记录。</p>}
    {releases.map(r=><div key={r.id} className="module-form"><strong>{statusText[r.status]}</strong><p>{r.id} · {date(r.created_at)}</p>{r.error&&<p>{r.error}</p>}{r.deployment_url&&<a href={r.deployment_url} target="_blank" rel="noreferrer">查看部署</a>} {r.status==='failed'&&<button disabled={busy||pending} onClick={()=>queue(r.id)}>重试此快照</button>}{r.status==='deployed'&&r.id!==deployed?.id&&<button disabled={busy||pending} onClick={()=>queue(r.id)}>重新部署此快照</button>}</div>)}
   </section>}

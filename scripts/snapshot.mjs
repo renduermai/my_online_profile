@@ -37,6 +37,36 @@ export function makeSnapshot(source,id){
  return {snapshot:{id,demo:false,items,modules},refs:[...refs]};
 }
 
+// Local whole-site draft preview: keep every status, but run the same link and
+// media sanitising as the production snapshot. Never used by the release workflow.
+export function makePreviewSnapshot(source,id){
+ if(!Array.isArray(source?.items)||!Array.isArray(source?.modules)||source.demo)throw new Error('需要真实内容快照。');
+ const refs=new Set();
+ const mediaRef=value=>{
+  const raw=asText(value);
+  if(!raw.startsWith('media:'))return '';
+  const name=raw.slice(6);
+  if(!objectName.test(name))return '';
+  refs.add(name);
+  return '/release/'+id+'/'+name;
+ };
+ const content=value=>asText(value).replace(/media:([^\s)]+)/gi,full=>mediaRef(full));
+ const safeUrl=value=>{try{return plainUrl(asText(value));}catch{return '';}};
+ const translation=(value,fallbackTitle)=>{
+  const details=Object.fromEntries(Object.entries(value?.details||{}).map(([k,v])=>[k,k==='PDF 简历'||k==='微信二维码'?(v?mediaRef(v):''):content(v)]));
+  return {title:asText(value?.title)||fallbackTitle,summary:asText(value?.summary),body:content(value?.body),details};
+ };
+ const modules=source.modules.filter(m=>kinds.has(m.kind)).map(m=>({id:asText(m.id),kind:m.kind,enabled:m.enabled===true,position:asOrder(m.position),zh:asText(m.zh),en:asText(m.en),description:asText(m.description),description_en:asText(m.description_en),href:safeUrl(m.href)}));
+ const items=source.items.map((i,index)=>{
+  const original=asText(i.slug).trim();
+  const fallback='draft-'+(asText(i.id).replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,32)||index+1);
+  const slugValue=slug.test(original)?original:fallback;
+  const status=['draft','published','hidden'].includes(i.status)?i.status:'draft';
+  return {id:asText(i.id)||fallback,kind:kinds.has(i.kind)?i.kind:'custom',slug:slugValue,status,featured:i.featured===true,position:asOrder(i.position),category:asText(i.category),date:asText(i.date),cover:asText(i.cover).startsWith('media:')?mediaRef(i.cover):safeUrl(i.cover),link:safeUrl(i.link),zh:translation(i.zh,'未命名草稿'),en:translation(i.en,'Untitled draft')};
+ });
+ return {snapshot:{id,demo:false,preview:true,items,modules},refs:[...refs]};
+}
+
 function hasSignature(buffer,name){
  if(name.endsWith('.pdf'))return buffer.subarray(0,5).toString()==='%PDF-';
  if(name.endsWith('.png'))return buffer.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));

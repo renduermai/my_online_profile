@@ -6,7 +6,7 @@ export function readSnapshot():Snapshot {
  const name = process.env.PROFILE_SNAPSHOT_FILE || path.join(process.cwd(),'.snapshot','public.json');
  if (fs.existsSync(name)){
   const snapshot:Snapshot=JSON.parse(fs.readFileSync(name,'utf8'));
-  if(process.env.REQUIRE_RELEASE==='1'&&(snapshot.demo||!snapshot.id))throw new Error('A published snapshot is required.');
+  if(process.env.REQUIRE_RELEASE==='1'&&(snapshot.demo||!snapshot.id||snapshot.preview))throw new Error('A published snapshot is required.');
   return snapshot;
  }
  if (process.env.REQUIRE_RELEASE === '1') throw new Error('A published snapshot is required.');
@@ -24,5 +24,5 @@ export function pageData(snapshot:Snapshot,kind:keyof typeof sections,slug?:stri
   if(kind==='home')return item.kind==='contact'||item.featured&&['projects','videos','articles'].includes(item.kind);
   return item.kind===kind&&(!slug||item.slug===slug);
  });
- return {demo:snapshot.demo,id:snapshot.id,modules:[],items};
+ return {demo:snapshot.demo,preview:snapshot.preview,id:snapshot.id,modules:[],items};
 }

@@ -2,6 +2,8 @@
 
 ## EdgeOne Makers
 
+本地整站草稿预览产物位于 `out-preview/`，包含未公开条目且已设置 `robots.txt` 全站禁抓。它只用于人工检查，任何情况下都不要上传 EdgeOne、提交仓库或当作生产快照；生产发布只读取 `out/`。
+
 使用 [Makers 控制台](https://console.tencentcloud.com/edgeone/pages) 创建免费静态站，选择全球可用区（不含中国大陆）。项目名使用 `my-online-profile` 或控制台可用名称，GitHub 仓库名仍是 `my_online_profile`。
 
 发布任务由 GitHub Actions 完成，因此生产项目从「直接上传」入口创建。Makers 原生 Git 导入也支持构建，但与当前直接上传项目模式互斥。若选原生 Git 导入，需另作发布快照存储与触发设计。首次可手动上传静态 `out/`。 [直接上传文档](https://pages.edgeone.ai/document/direct-upload) · [GitHub Actions 文档](https://pages.edgeone.ai/document/using-github-actions)
