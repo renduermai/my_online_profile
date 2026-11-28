@@ -49,6 +49,6 @@ npm run build
 
 ## 域名及验证
 
-用户确认域名购买与实名认证完成后，在 EdgeOne 项目添加 `myrenduermai.com` 与 `www.myrenduermai.com`。按域名面板显示的记录类型和值设置腾讯云 DNS，验证后启用平台 HTTPS，并在平台重定向配置把 www 缓慢切换到主域名。具体记录值由 EdgeOne 控制台分配。之后在 Supabase Authentication → URL Configuration 填写主站 Site URL，使用邮箱跳转时在白名单中添加精确的正式回调路径。管理页面生成 noindex。
+用户确认域名购买与实名认证完成后，在 EdgeOne 项目添加 `myrenduermai.com` 与 `www.myrenduermai.com`。按域名面板显示的记录类型和值设置腾讯云 DNS，验证后启用平台 HTTPS，并在平台重定向配置把 www 缓慢切换到主域名。具体记录值由 EdgeOne 控制台分配：进入项目详情 →「域名管理」→「添加自定义域名」，弹窗会给出一条归属验证记录，通过后再给出需添加的 CNAME 记录。2026-11-28 已完成主域名接入：权威 NS 为 `knot.dnspod.net`、`gilt.dnspod.net`；归属验证 TXT 的 Host 为 `edgeonereclaim`；CNAME 记录 Host `@` → `myrenduermai.com.pages.dnsoe7.com`。免费证书状态 Deployed（RSA 2048，2027-02-26 到期，自动续期），Force HTTPS 301 已开启。外部验证首页 200、`http://` 301 跳转、`/admin/` 200、robots 仅禁后台。`www` 的跳转不用控制台规则：`edgeone.json` 里配置 `{"source":"$wwwhost","destination":"$host","statusCode":301}`，适用于自定义域名，重新部署静态包后生效。本地已生成 `outputs/www-redirect-deploy.zip`（基于已验证空白包，只增加该规则）。已验证 `www` CNAME → `www.myrenduermai.com.pages.dnsoe7.com`，`https://www.myrenduermai.com/` 返回 301 到主域名，主域名仍 200。之后在 Supabase Authentication → URL Configuration 填写主站 Site URL，使用邮箱跳转时在白名单中添加精确的正式回调路径。管理页面生成 noindex。
 
 在正式地址验证 HTTPS、重定向、favicon、sitemap、媒体、后台权限、发布和回滚。由中国大陆实际运营商网络关闭 VPN 后验证，记录城市、运营商、设备、微信浏览器结果和访问失败路径；免费境外加速的可达性需要实测。香港服务器迁移时，将 `out/` 部署到支持目录 index.html 的 HTTPS 静态服务器，更新云任务的上传和版本切换步骤，保留 Supabase 权限配置。
