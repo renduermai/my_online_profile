@@ -22,6 +22,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const [year,setYear]=useState('');
  const [category,setCategory]=useState('');
  const [video,setVideo]=useState(false);
+ const [articleCategory,setArticleCategory]=useState('');
  useEffect(()=>{setLang(localStorage.getItem('lang')==='en'?'en':'zh');setLight(localStorage.getItem('theme')==='light');track('page',location.pathname);},[]);
  useEffect(()=>{document.documentElement.lang=lang==='en'?'en':'zh-CN';},[lang]);
  const t=(zh:string,en:string)=>lang==='en'?en:zh;
@@ -50,17 +51,24 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
    <div className="card-copy"><strong>{text(i).title}<ArrowUpRight size={16}/></strong>{text(i).summary&&<p>{text(i).summary}</p>}{(i.category||i.date)&&<small>{[i.category,i.date].filter(Boolean).join(' · ')}</small>}</div>
   </a>;
  };
- const articleCard=(i:Entry)=>{
+ const articleCard=(i:Entry,index:number)=>{
   const link=/^https?:\/\//.test(i.link)?safeLink(i.link):route(i);
-  const cover=safeLink(i.cover);
   const path=route(i);
-  return <a className={cover?'article-item with-cover':'article-item'} href={link} key={i.id}
+  const words=(i.keywords||[]).slice(0,3);
+  return <a className="article-item" href={link} key={i.id}
    target={link!==path?'_blank':undefined} rel={link!==path?'noreferrer':undefined}
    onClick={()=>{track('work',path);if(link!==path)track('outbound',path);}}>
-   {cover&&<img className="article-thumb" src={cover} alt="" loading="lazy"/>}
-   <span className="article-copy">{i.category&&<small className="article-tag">{i.category}</small>}<strong>{text(i).title}</strong></span>
-   <ArrowUpRight className="article-arrow" size={15}/>
+   <span className="article-num">{index+1}</span>
+   <span className="article-copy">
+    <span className="article-head">{words.map(w=><small className="article-tag" key={w}>{w}</small>)}<strong>{text(i).title}</strong></span>
+   </span>
   </a>;
+ };
+ const ArticleList=({all}:{all:Entry[]})=>{
+  const cats=[...new Set(all.map(i=>i.category).filter(Boolean))].sort();
+  const shown=articleCategory?all.filter(i=>i.category===articleCategory):all;
+  return <>{cats.length>0&&<div className="article-filters"><button className={articleCategory===''?'active':''} onClick={()=>setArticleCategory('')}>{t('全部','All')}</button>{cats.map(c=><button key={c} className={articleCategory===c?'active':''} onClick={()=>setArticleCategory(c)}>{c}</button>)}</div>}
+   <div className="article-list">{shown.map((item,index)=>articleCard(item,index))}</div></>;
  };
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
  const byKind=(k:Kind)=>data.items.filter(i=>i.kind===k).sort((a,b)=>a.position-b.position);
@@ -89,14 +97,14 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
     {block('timeline',t('我的经历','Experience'),<ol className="journey">{byKind('timeline').map(i=>{const Icon=journeyIcons[i.zh.details['图标']]||Building2;return <li className="journey-item" key={i.id}><Icon size={24} strokeWidth={1.6}/><strong>{text(i).title}</strong><div className="journey-tip" role="tooltip">{text(i).summary||t('介绍整理中','Details coming soon')}</div></li>;})}</ol>)}
     {block('skills',t('我的技能','Skills'),<div className="skill-list">{byKind('skills').map(i=>{const raw=i.zh.details['掌握程度']||'';const pct=Math.max(0,Math.min(100,parseInt(raw,10)||0));return <div className="skill" key={i.id}><div className="skill-head"><span>{text(i).title}</span><span>{pct}%</span></div><div className="skill-track"><div className="skill-fill" style={{width:pct+'%'}}/></div></div>;})}</div>)}
     {block('projects',t('我的项目','Projects'),<div className="work-grid">{byKind('projects').map(card)}</div>,'projects')}
-    {block('articles',t('我的技术文章','Tech Articles'),<div className="article-list">{byKind('articles').map(articleCard)}</div>,'articles')}
+    {block('articles',t('我的技术文章','Tech Articles'),<ArticleList all={byKind('articles')}/>,'articles')}
     {block('videos',t('我的 B 站','Bilibili'),<>{['空城计算器','小新的转行日记'].map(cat=>{const group=byKind('videos').filter(i=>i.category===cat);return group.length>0&&<div className="video-row" key={cat}><h3>{cat}</h3><div className="work-grid">{group.map(card)}</div></div>;})}{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).length>0&&<div className="video-row"><h3>{t('其他','More')}</h3><div className="work-grid">{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).map(card)}</div></div>}</>,'videos')}
     {block('tools',t('小工具','Tools'),<div className="tools-panel"><Wrench size={28} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div>)}
    </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><div className="tools-panel"><Wrench size={32} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div></section>:<>
     <header className="section-title"><h1>{label(kind)}</h1><p className="lede">{module&&(lang==='en'?module.description_en:module.description)}</p></header>
     <div className="filters">{kind==='timeline'&&<select aria-label={t('年份','Year')} value={year} onChange={e=>setYear(e.target.value)}><option value="">{t('全部年份','All years')}</option>{[...new Set(list.filter(i=>i.date).map(i=>i.date.slice(0,4)))].sort().reverse().map(v=><option key={v}>{v}</option>)}</select>}
     {list.some(i=>i.category)&&<select aria-label={t('分类','Category')} value={category} onChange={e=>setCategory(e.target.value)}><option value="">{t('全部分类','All categories')}</option>{[...new Set(list.map(i=>i.category).filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>}</div>
-    {kind==='about'?filtered.map(i=><article key={i.id} className="detail"><p>{text(i).summary}</p>{safeLink(i.cover)&&<img className="detail-cover" src={safeLink(i.cover)} alt=""/>}{content(i)}</article>):kind==='timeline'?<ol className="timeline">{[...filtered].sort((a,b)=>b.date.localeCompare(a.date)).map(i=><li key={i.id}><small>{i.date} {i.category}</small><a href={route(i)}>{text(i).title}</a><p>{text(i).summary}</p></li>)}</ol>:kind==='articles'?<div className="article-list">{filtered.map(articleCard)}</div>:<div className="work-grid">{filtered.map(card)}</div>}
+    {kind==='about'?filtered.map(i=><article key={i.id} className="detail"><p>{text(i).summary}</p>{safeLink(i.cover)&&<img className="detail-cover" src={safeLink(i.cover)} alt=""/>}{content(i)}</article>):kind==='timeline'?<ol className="timeline">{[...filtered].sort((a,b)=>b.date.localeCompare(a.date)).map(i=><li key={i.id}><small>{i.date} {i.category}</small><a href={route(i)}>{text(i).title}</a><p>{text(i).summary}</p></li>)}</ol>:kind==='articles'?<ArticleList all={filtered}/>:<div className="work-grid">{filtered.map(card)}</div>}
    </>}
    <footer>{name} · {t('个人作品集','Portfolio')}</footer>
   </div></main>
