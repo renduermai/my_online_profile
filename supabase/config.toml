@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.profile-dispatch]
 verify_jwt = false
+
+[functions.ai-chat]
+verify_jwt = false
