@@ -29,4 +29,103 @@
 .tools-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:140px;border:1px dashed var(--edge);border-radius:10px;color:var(--muted);text-align:center}.tools-panel svg{color:var(--accent)}.tools-panel p{margin:0;font-size:14px}
 @media(max-width:800px){.journey{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:630px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.home-block{margin-top:38px}.skills-layout{grid-template-columns:1fr;gap:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Home board (masonry) ===== */
+.no-sidebar{display:block!important}
+.no-sidebar .mobile{display:none}
+.no-sidebar .sidebar{display:none}
+.no-sidebar .canvas{padding:26px 4vw}
+.no-sidebar .reading{max-width:1180px}
+.floating-prefs{position:fixed;top:16px;right:18px;z-index:50;display:flex;gap:8px}
+.floating-prefs button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer}
+.floating-prefs button:hover{background:var(--hover)}
+.hb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"greet skills interests" "journey skills interests" "journey work toolkit" "journey comm ai" "career comm ai" "career comm github" "career comm contact";gap:14px}
+.hb-card{border:1px solid var(--edge);border-radius:14px;background:var(--surface);padding:16px 18px;opacity:0;transform:translateY(22px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.hb-card.in{opacity:1;transform:translateY(0)}
+.hb-card h3{margin:0;font-size:1.12rem;font-weight:700;flex:0 0 auto}
+.hb-card .hb-journey-list{flex:1}
+.hb-card .hb-radar-mini{margin:auto}
+.hb-card:hover{border-color:var(--accent)}
+.hb-ext{color:var(--muted);flex-shrink:0}
+.hb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hb-tags span{font-size:11px;color:var(--muted);background:var(--hover);border-radius:5px;padding:2px 8px}
+.hb-more{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:var(--accent)}
+.hb-morph{display:inline-grid;place-items:center;width:38px;height:38px;color:var(--accent);background:var(--hover);animation:morph 6s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:38% 62% 63% 37%/41% 44% 56% 59%}50%{border-radius:60% 40% 33% 67%/56% 60% 40% 44%}}
+/* 1 greet flip */
+.hb-greet{padding:0;overflow:hidden}
+.hb-flip{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1);min-height:120px}
+.hb-flip.flipped{transform:rotateY(180deg)}
+.hb-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backface-visibility:hidden;padding:16px 18px}
+.hb-front{position:relative}
+.hb-greet-word{font-size:1.5rem;font-weight:750;letter-spacing:-.02em;color:var(--accent)}
+.hb-back{transform:rotateY(180deg);text-align:center}
+.hb-back p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+/* 2 radar mini */
+.hb-radar-mini{width:100%;max-width:210px;height:auto;display:block;margin:4px auto 0}
+/* 3 journey stagger */
+.hb-journey-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hb-journey-list li{display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid var(--edge);border-radius:9px;opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.hb-journey-list li.in{opacity:1;transform:translateX(0)}
+.hb-journey-list img{width:30px;height:30px;object-fit:contain;border-radius:6px;background:#fff}
+.hb-jt{font-size:13px;font-weight:600}
+/* 10 progress ring */
+.hb-progress{width:64px;height:64px;display:block;margin:8px auto;transform:rotate(-90deg)}
+.hb-career:hover .hb-progress{animation:ringJump .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ringJump{0%{transform:rotate(-90deg) translateY(0)}45%{transform:rotate(-90deg) translateY(-10px)}100%{transform:rotate(-90deg) translateY(0)}}
+.pb-bg{fill:none;stroke:var(--hover);stroke-width:5}
+.pb-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:126;stroke-dashoffset:38;transition:stroke-dashoffset .8s ease}
+.hb-career:hover .pb-fg{stroke-dashoffset:70}
+/* 6 typewriter */
+.hb-slogan{min-height:1.5em;margin:4px 0 0;font-size:14px;color:var(--accent);font-weight:650}
+.caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* 8 marquee */
+.hb-marquee{overflow:hidden;margin-top:6px;border-top:1px dashed var(--edge);border-bottom:1px dashed var(--edge);padding:8px 0}
+.hb-marquee-track{display:flex;gap:22px;width:max-content;animation:marquee 14s linear infinite;white-space:nowrap}
+.hb-marquee-track span{font-size:12px;color:var(--muted)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* 5/11 ripple */
+.ripple{position:absolute;border-radius:50%;background:var(--accent);opacity:.35;transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.hb-github,.hb-contact{position:relative;overflow:hidden}
+/* 7 hover lift */
+.hb-toolkit{transition:box-shadow .25s ease,transform .25s ease}
+.hb-toolkit:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+/* lightbox */
+.hb-lightbox{position:fixed;inset:0;z-index:60;background:rgba(8,14,16,.82);display:flex;align-items:center;justify-content:center;padding:4vw;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}}
+.hb-lightbox-inner{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:22px 26px;max-width:720px;width:100%;animation:pop .5s cubic-bezier(.34,1.3,.64,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.hb-lightbox-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.hb-radar-big{width:100%;height:auto}
+.hb-skill-bars{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:13px}
+.hb-skill-bars li{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center}
+.hb-skill-bars .skill-track{display:block;height:8px;border-radius:99px;background:var(--hover);overflow:hidden;grid-column:1/-1}
+.hb-skill-bars .skill-fill{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#4b9fd9)}
+.hb-lightbox-hint{margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+/* chat */
+.hb-chat{position:fixed;inset:0;z-index:70;background:rgba(8,14,16,.7);display:flex;align-items:center;justify-content:center;padding:4vw}
+.hb-chat-box{background:var(--surface);border:1px solid var(--edge);border-radius:14px;width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;animation:pop .4s cubic-bezier(.34,1.3,.64,1)}
+.hb-chat-box header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--edge)}
+.hb-chat-box header span{display:flex;gap:8px}
+.hb-chat-box header button{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px}
+.hb-chat-box header button:hover{color:var(--fg)}
+.hb-chat-cfg{display:grid;gap:9px;padding:12px 16px;border-bottom:1px solid var(--edge)}
+.hb-chat-cfg label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.hb-chat-cfg input{font:inherit;padding:7px 9px;border:1px solid var(--edge);border-radius:7px;background:var(--bg);color:var(--fg)}
+.hb-chat-note{margin:0;padding:8px 16px 0;font-size:12px;color:var(--muted)}
+.hb-chat-msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.hb-msg{max-width:82%;padding:9px 12px;border-radius:11px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.hb-msg.user{align-self:flex-end;background:var(--accent);color:var(--ink)}
+.hb-msg.assistant{align-self:flex-start;background:var(--hover)}
+.hb-chat-qs{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.hb-chat-qs button{font-size:12px;border:1px dashed var(--edge);background:none;color:var(--muted);border-radius:99px;padding:5px 11px;cursor:pointer}
+.hb-chat-qs button:hover{color:var(--accent);border-color:var(--accent)}
+.hb-chat-input{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--edge)}
+.hb-chat-input input{flex:1;font:inherit;padding:9px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--bg);color:var(--fg)}
+.hb-primary{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;background:var(--accent);color:var(--ink);padding:9px 15px;font-weight:650;cursor:pointer}
+.hb-primary:disabled{opacity:.5}
+.hb-chat-cfg .hb-primary{justify-self:start}
+@media(max-width:1024px){.hb-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"greet skills" "journey skills" "journey interests" "work interests" "comm toolkit" "comm ai" "github ai" "github contact" "career contact"}}
+@media(max-width:630px){.hb-grid{grid-template-columns:1fr;grid-template-areas:"greet" "skills" "journey" "work" "comm" "interests" "toolkit" "ai" "github" "contact" "career"}.hb-lightbox-body{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
