@@ -1,3 +1,3 @@
-import {readSnapshot,navigation,pageData} from '../lib/snapshot';
+import {readSnapshot,navigation} from '../lib/snapshot';
 import {Portfolio} from './portfolio';
-export default function Home(){const data=readSnapshot();return <Portfolio data={pageData(data,"home")} nav={navigation(data)} kind="home"/>;}
+export default function Home(){const data=readSnapshot();return <Portfolio data={data} nav={navigation(data)} kind="home"/>;}
