@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>renduermai 的 GitHub 项目清单</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --ink:#1f2329; --sub:#646a73;
+    --line:#e5e6eb; --brand:#24292f; --tag:#f0f3f6; --star:#d97706;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;padding:32px 16px}
+  .wrap{max-width:1040px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:20px}
+  .meta a{color:#0969da;text-decoration:none}
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .toolbar button{background:#24292f;color:#fff;border:0;border-radius:6px;
+    padding:8px 14px;font-size:13px;cursor:pointer}
+  .toolbar button:hover{opacity:.88}
+  .toolbar span{color:var(--sub);font-size:13px}
+  ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .num{color:var(--sub);font-size:13px;font-weight:600;min-width:22px}
+  .name{font-size:16px;font-weight:600}
+  .name a{color:#0969da;text-decoration:none}
+  .name a:hover{text-decoration:underline}
+  .lang{font-size:11px;color:#fff;background:#3572A5;border-radius:10px;padding:2px 8px}
+  .lang.ts{background:#3178c6}
+  .lang.none{background:#9aa0a6}
+  .stats{color:var(--sub);font-size:12px;margin-left:auto;white-space:nowrap}
+  .desc{color:var(--sub);font-size:13px;margin:7px 0 0 32px}
+  .url{color:#8c959f;font-size:12px;word-break:break-all;margin:5px 0 0 32px}
+  .clone{color:var(--sub);font-size:12px;margin:4px 0 0 32px}
+  .clone code{background:#f0f3f6;padding:2px 6px;border-radius:4px;font-size:11px}
+  .note{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:16px;font-size:13px;color:var(--sub)}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>renduermai 的 GitHub 项目清单</h1>
+  <div class="meta">主页：<a href="https://github.com/renduermai" target="_blank" rel="noopener">https://github.com/renduermai</a> · 共 12 个公开仓库 · 整理于 2026-11-28（GitHub API + 网页双源核对）</div>
+  <div class="toolbar">
+    <button onclick="copyAll()">复制全部项目名+链接</button>
+    <span>点击项目名在新标签页打开仓库</span>
+  </div>
+  <ol id="list">
+    <li><div class="top"><span class="num">1</span><span class="name"><a href="https://github.com/renduermai/my_online_profile" target="_blank" rel="noopener">my_online_profile</a></span><span class="lang ts">TypeScript</span><span class="stats">★0 · 最后推送 2026-11-28</span></div><div class="desc">my online profile, backup</div><div class="url">https://github.com/renduermai/my_online_profile</div><div class="clone">clone: <code>git clone https://github.com/renduermai/my_online_profile.git</code></div></li>
+    <li><div class="top"><span class="num">2</span><span class="name"><a href="https://github.com/renduermai/life_adventure" target="_blank" rel="noopener">life_adventure</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-11-27</span></div><div class="desc">把你的人生当成一场冒险游戏吧（对应公众号【PersonalAI】人生冒险 AI 系统）</div><div class="url">https://github.com/renduermai/life_adventure</div><div class="clone">clone: <code>git clone https://github.com/renduermai/life_adventure.git</code></div></li>
+    <li><div class="top"><span class="num">3</span><span class="name"><a href="https://github.com/renduermai/Job-Decision-Copilot" target="_blank" rel="noopener">Job-Decision-Copilot</a></span><span class="lang">Python</span><span class="stats">★1 · 最后推送 2026-11-25</span></div><div class="desc">把招聘截图或 CSV/Excel 岗位表自动变成带 1–5 分推荐、证据原文和卡点解法的可追溯 Excel；先识别真实职责，再按红线与偏好排序，给出两周内最值得提升的技能；支持断点续跑、自动去重、多文件拆分汇总。</div><div class="url">https://github.com/renduermai/Job-Decision-Copilot</div><div class="clone">clone: <code>git clone https://github.com/renduermai/Job-Decision-Copilot.git</code></div></li>
+    <li><div class="top"><span class="num">4</span><span class="name"><a href="https://github.com/renduermai/Antifragile-Multi-Agent-System-" target="_blank" rel="noopener">Antifragile-Multi-Agent-System-</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-11-25</span></div><div class="desc">观察世界 → 发现异常 → 积累证据 → 推演事件 → 判断市场有没有低估 → 计算期权赔率 → 给出模拟决策 → 持续跟踪退出 → 历史复盘</div><div class="url">https://github.com/renduermai/Antifragile-Multi-Agent-System-</div><div class="clone">clone: <code>git clone https://github.com/renduermai/Antifragile-Multi-Agent-System-.git</code></div></li>
+    <li><div class="top"><span class="num">5</span><span class="name"><a href="https://github.com/renduermai/boss_OCR" target="_blank" rel="noopener">boss_OCR</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-11-09</span></div><div class="desc">把招聘截图直接批量给 AI，完成文字识别和初筛，节约求职时间与决策成本</div><div class="url">https://github.com/renduermai/boss_OCR</div><div class="clone">clone: <code>git clone https://github.com/renduermai/boss_OCR.git</code></div></li>
+    <li><div class="top"><span class="num">6</span><span class="name"><a href="https://github.com/renduermai/mp3_to_txt" target="_blank" rel="noopener">mp3_to_txt</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-10-31</span></div><div class="desc">音频转逐字稿工具（腾讯云 ASR + Gradio）</div><div class="url">https://github.com/renduermai/mp3_to_txt</div><div class="clone">clone: <code>git clone https://github.com/renduermai/mp3_to_txt.git</code></div></li>
+    <li><div class="top"><span class="num">7</span><span class="name"><a href="https://github.com/renduermai/simple_claude" target="_blank" rel="noopener">simple_claude</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-10-30</span></div><div class="desc">you can use claude or GPT on your computer without vpn. AI's answers will contain chat history（对应公众号【实战】最简单的方法本地部署 Claude 系列）</div><div class="url">https://github.com/renduermai/simple_claude</div><div class="clone">clone: <code>git clone https://github.com/renduermai/simple_claude.git</code></div></li>
+    <li><div class="top"><span class="num">8</span><span class="name"><a href="https://github.com/renduermai/langchain-E-customer-service" target="_blank" rel="noopener">langchain-E-customer-service</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-10-17</span></div><div class="desc">（无描述）LangChain 电商智能客服项目，对应公众号【实战】站在管理学视角，把 AI 当流水线工人</div><div class="url">https://github.com/renduermai/langchain-E-customer-service</div><div class="clone">clone: <code>git clone https://github.com/renduermai/langchain-E-customer-service.git</code></div></li>
+    <li><div class="top"><span class="num">9</span><span class="name"><a href="https://github.com/renduermai/RAG-ChromaDB" target="_blank" rel="noopener">RAG-ChromaDB</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-09-27</span></div><div class="desc">基于 ChromaDB + 阿里云百炼通义千问的 RAG 问答系统；含 v1.0～v1.5 多版本分支（手搓模块化、LangChain 重构、多格式、BM25 混合检索），对应公众号 RAG 系列多篇文章</div><div class="url">https://github.com/renduermai/RAG-ChromaDB</div><div class="clone">clone: <code>git clone https://github.com/renduermai/RAG-ChromaDB.git</code></div></li>
+    <li><div class="top"><span class="num">10</span><span class="name"><a href="https://github.com/renduermai/AI-video-creation-RAG" target="_blank" rel="noopener">AI-video-creation-RAG</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-08-28</span></div><div class="desc">AI 自动生成视频创作 RAG 知识库问答系统</div><div class="url">https://github.com/renduermai/AI-video-creation-RAG</div><div class="clone">clone: <code>git clone https://github.com/renduermai/AI-video-creation-RAG.git</code></div></li>
+    <li><div class="top"><span class="num">11</span><span class="name"><a href="https://github.com/renduermai/git" target="_blank" rel="noopener">git</a></span><span class="lang">Python</span><span class="stats">★0 · 最后推送 2026-08-26</span></div><div class="desc">（无描述）</div><div class="url">https://github.com/renduermai/git</div><div class="clone">clone: <code>git clone https://github.com/renduermai/git.git</code></div></li>
+    <li><div class="top"><span class="num">12</span><span class="name"><a href="https://github.com/renduermai/-" target="_blank" rel="noopener">-</a></span><span class="lang none">其他</span><span class="stats">★0 · 最后推送 2020-03-09</span></div><div class="desc">nothing special</div><div class="url">https://github.com/renduermai/-</div><div class="clone">clone: <code>git clone https://github.com/renduermai/-.git</code></div></li>
+  </ol>
+  <div class="note">
+    <b>说明：</b>通过 GitHub 公开 API（users/renduermai/repos）与仓库网页双源核对，共 12 个公开仓库，
+    按最后推送时间倒序排列。仅包含公开仓库，不含私有仓库与 Gist。
+    部分仓库（如 langchain-E-customer-service、git）无官方描述，括号里的说明是根据其对应文章内容补充的推断，非仓库原文。
+  </div>
+</div>
+<script>
+function copyAll(){
+  var lines=[];
+  document.querySelectorAll('#list li').forEach(function(li,i){
+    var name=li.querySelector('.name a').innerText.trim();
+    var url=li.querySelector('.url').innerText.trim();
+    lines.push((i+1)+'. '+name+'\n'+url);
+  });
+  navigator.clipboard.writeText(lines.join('\n\n')).then(function(){
+    alert('已复制全部 12 个项目的名称和链接');
+  });
+}
+</script>
+</body>
+</html>
