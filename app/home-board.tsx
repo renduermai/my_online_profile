@@ -15,7 +15,7 @@ const STR={
   skills:'我的技能雷达图',journey:'我的经历',work:'工作成果',workTags:['产品','数据分析','策略','AI应用','评测'],
   github:'Github',community:'社区影响力',communitySlogan:'持续输出 · 用作品说话',communityTags:['视频','技术文章','TV'],
   tools:'小工具',toolsTags:['Claude 评测','RAG','求职Skill'],interests:'兴趣搭子',
-  interestsList:['玄学: mbti 星座','街头: hiphop 滑板','游戏: LOL 金铲铲 QQ农场','音乐: R&B 方大同 李荣浩 陶喆','投资: 杠杆策略 宏观 web3'],
+  interestsList:[['玄学','mbti','星座'],['爱好','hiphop','声乐','vlog'],['游戏','LOL','金铲铲','QQ农场'],['运动','羽毛球','游泳','网球（想学）','街舞'],['音乐','R&B','方大同','李荣浩','陶喆'],['投资','杠铃策略','宏观','web3','吸引子','控制论','多智能体']],
   ai:'AI 助手',career:'职业规划',contact:'联系我',contactTags:['微信','邮箱','B站','小红书','抖音','微信公众号'],
   jumpWork:'查看下方 我的项目',jumpGh:'查看下方 GitHub 项目',jumpCommunity:'查看下方 视频 / 文章',jumpTools:'进入下方 小工具',
   jumpAi:'和我聊聊',jumpCareer:'查看成长路径',jumpContact:'查看下方 联系方式',
@@ -31,7 +31,7 @@ const STR={
   skills:'Skills & Radar',journey:'My Journey',work:'Work',workTags:['Product','Data Analysis','Strategy','AI Apps','Reviews'],
   github:'Github',community:'Community',communitySlogan:'Keep shipping · Let work speak',communityTags:['Videos','Articles','TV'],
   tools:'Toolkit',toolsTags:['Claude Review','RAG','Job-hunt Skill'],interests:'Interests',
-  interestsList:['Mystic: MBTI & Zodiac','Street: hiphop & skateboard','Games: LOL & farm','Music: R&B Khalil Faye TAO','Investing: Leverage & Macro & Web3'],
+  interestsList:[['Mystic','MBTI','Zodiac'],['Hobbies','hiphop','vocal','vlog'],['Games','LOL','Gold Shovel','Farm'],['Sports','badminton','swimming','tennis (learning)','street dance'],['Music','R&B','Khalil Faye','TAO'],['Investing','Barbell Strategy','Macro','Web3','Attractor','Cybernetics','Multi-Agent']],
   ai:'AI Assistant',career:'Career Plan',contact:'Contact',contactTags:['WeChat','Email','Bilibili','RED','Douyin','WeChat MP'],
   jumpWork:'See Projects below',jumpGh:'See GitHub projects below',jumpCommunity:'See Videos / Articles below',jumpTools:'Open Toolkit below',
   jumpAi:'Chat with me',jumpCareer:'See growth path',jumpContact:'See contact below',
@@ -63,6 +63,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const S=STR[lang];
  const [greet,setGreet]=useState(0);
  const [flip,setFlip]=useState(false);
+ const [intFlip,setIntFlip]=useState(false);
  const [lightbox,setLightbox]=useState<'radar'|null>(null);
  const [seen,setSeen]=useState<Set<number>>(new Set());
  const [slogan,setSlogan]=useState('');
@@ -150,11 +151,18 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
      <span className="hb-more">{lang==='zh'?'点击放大':'Click to zoom'} <ArrowUpRight size={14}/></span>
     </>,()=>setLightbox('radar'),'skills')}
 
-   {/* 8 兴趣搭子 · 横向滚动（右上） */}
-   {card(6,'hb-interests',<>
-     <h3>{S.interests}</h3>
-     <div className="hb-marquee"><div className="hb-marquee-track">{[...S.interestsList,...S.interestsList].map((x,i)=><span key={i}>{x}</span>)}</div></div>
-    </>,()=>jump('tools'),'interests')}
+   {/* 8 兴趣搭子 · 点击翻转看背面（右上） */}
+   {card(6,'hb-interests',<div className={'hb-int-flip'+(intFlip?' flipped':'')} onClick={()=>setIntFlip(f=>!f)}>
+     <div className="hb-int-face hb-int-front"><h3>{S.interests}</h3><span className="hb-int-hint">{lang==='zh'?'点击翻转':'Click to flip'}</span></div>
+     <div className="hb-int-face hb-int-back">
+      <div className="hb-interests-rows">{S.interestsList.map((row,ri)=>{
+       const align=['left','center','right','left','center','right'][ri%6];
+       return <div className={'hb-interest-row align-'+align} key={ri}>
+        <span className="hb-interest-label">{row[0]}</span><span className="hb-interest-colon">：</span>
+        <span className="hb-interest-words">{row.slice(1).map((word,wi)=><span className={'hb-word c'+((wi+ri*2)%3)} key={wi}>{word}</span>)}</span>
+       </div>;})}</div>
+     </div>
+    </div>,undefined,'interests')}
 
    {/* 3 我的经历 · 错落出场（左中，跨行） */}
    {card(2,'hb-journey',<>
