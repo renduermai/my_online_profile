@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3,GraduationCap,School,Building2,Clapperboard,Wallet,Wrench} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3,GraduationCap,School,Building2,Clapperboard,Wallet,Wrench,Table2,Database} from 'lucide-react';
+import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiFastapi,SiPandas} from 'react-icons/si';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
@@ -8,6 +9,20 @@ import {track} from '../lib/analytics';
 
 const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3,tools:Wrench};
 const journeyIcons:Record<string,typeof Home>={school:GraduationCap,university:School,company:Building2,media:Clapperboard,video:Video,finance:Wallet};
+const skillIcons:Record<string,React.ReactNode>={
+ 'SQL':<SiPostgresql/>, 'Python':<SiPython/>, 'Langchain':<SiLangchain/>, 'RAG':<Database/>,
+ 'Langgraph/Langsmith':<SiLanggraph/>, 'Skill':<SiFastapi/>, 'Excel':<Table2/>
+};
+const radarAxes=[
+ {label:'产品',detail:['首页瀑布流','求职Skill','PersonalAI']},
+ {label:'数据分析',detail:['首页','会员','金融策略']},
+ {label:'传媒洞察',detail:['元宇宙','热点','自媒体']},
+ {label:'营销调研',detail:['蚂蚁保','瑞幸','Prada']},
+ {label:'AI',detail:['评测','Langchain']}
+];
+const radarRings=[0.25,0.5,0.75,1];
+const radarPoint=(index:number,value:number)=>{const angle=-Math.PI/2+index*2*Math.PI/5;const r=46*value;return [60+r*Math.cos(angle),60+r*Math.sin(angle)] as const;};
+const radarPolygon=(values:number[])=>values.map((v,i)=>radarPoint(i,v).join(',')).join(' ');
 const route=(item:Entry)=>'/'+item.kind+'/'+item.slug+'/';
 const linkLabel:Partial<Record<Kind,string>>={videos:'B 站原视频',articles:'公众号原文',projects:'项目链接',contact:'打开链接'};
 
@@ -23,6 +38,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const [category,setCategory]=useState('');
  const [video,setVideo]=useState(false);
  const [articleCategory,setArticleCategory]=useState('');
+ const [radarTip,setRadarTip]=useState<{label:string;detail:string[]}|null>(null);
  useEffect(()=>{setLang(localStorage.getItem('lang')==='en'?'en':'zh');setLight(localStorage.getItem('theme')==='light');track('page',location.pathname);},[]);
  useEffect(()=>{document.documentElement.lang=lang==='en'?'en':'zh-CN';},[lang]);
  const t=(zh:string,en:string)=>lang==='en'?en:zh;
@@ -73,10 +89,12 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
  const byKind=(k:Kind)=>data.items.filter(i=>i.kind===k).sort((a,b)=>a.position-b.position);
  const block=(id:string,title:string,children:React.ReactNode,more?:Kind)=><section className="home-block" id={id}><header className="block-head"><h2>{title}</h2>{more&&nav.some(m=>m.kind===more)&&<a href={'/'+more+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a>}</header>{children}</section>;
+ const journeyList=<ol className="journey">{byKind('timeline').map(i=>{const cover=safeLink(i.cover);return <li className="journey-item" key={i.id} tabIndex={0} aria-label={text(i).title}>{cover?<img className="journey-logo" src={cover} alt={text(i).title}/>:<Building2 size={24} strokeWidth={1.6}/>}<div className="journey-tip" role="tooltip">{text(i).title}</div></li>;})}</ol>;
  return <div className={'site '+(light?'light':'dark')} id="top">
   <div className="mobile"><a className="brand" href="/">{identity}</a><button aria-label={t('展开导航','Menu')} aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu size={20}/></button></div>
   <aside className={menu?'sidebar expanded':'sidebar'}><a className="brand desktop" href="/">{identity}</a>
    <nav aria-label={t('主导航','Main navigation')}>{nav.map(m=>{const Icon=icons[m.kind];return <a key={m.id} className={kind===m.kind?'current':''} aria-current={kind===m.kind?'page':undefined} href={navHref(m)} onClick={()=>setMenu(false)}><Icon size={17}/>{m[lang]||fallback(m.kind)}</a>;})}</nav>
+   <div className="sidebar-journey" id="timeline">{journeyList}</div>
    <div className="prefs"><button aria-label={t('切换主题','Toggle theme')} onClick={()=>{setLight(!light);localStorage.setItem('theme',light?'dark':'light');}}>{light?<Moon size={17}/>:<Sun size={17}/>}</button><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>
   </aside>
   <main className="canvas"><div className="reading">
@@ -94,8 +112,14 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
     <header className="hero"><p className="eyebrow">{t('个人作品集 · 持续更新','PORTFOLIO · ALWAYS LEARNING')}</p><h1>{t('你好，我是','Hi, I')} <span>{name}</span></h1>{profile&&<p className="lede">{text(profile).summary}</p>}
      <div className="hero-actions">{(['timeline','skills','projects'] as Kind[]).filter(k=>nav.some(m=>m.kind===k)).map(k=><a key={k} className={k==='projects'?'action primary':'action'} href={'#'+k}>{label(k)} <ArrowUpRight size={15}/></a>)}</div>
     </header>
-    {block('timeline',t('我的经历','Experience'),<ol className="journey">{byKind('timeline').map(i=>{const Icon=journeyIcons[i.zh.details['图标']]||Building2;return <li className="journey-item" key={i.id}><Icon size={24} strokeWidth={1.6}/><strong>{text(i).title}</strong><div className="journey-tip" role="tooltip">{text(i).summary||t('介绍整理中','Details coming soon')}</div></li>;})}</ol>)}
-    {block('skills',t('我的技能','Skills'),<div className="skill-list">{byKind('skills').map(i=>{const raw=i.zh.details['掌握程度']||'';const pct=Math.max(0,Math.min(100,parseInt(raw,10)||0));return <div className="skill" key={i.id}><div className="skill-head"><span>{text(i).title}</span><span>{pct}%</span></div><div className="skill-track"><div className="skill-fill" style={{width:pct+'%'}}/></div></div>;})}</div>)}
+    {block('skills',t('我的技能','Skills'),<div className="skills-layout"><div className="skill-list">{byKind('skills').map(i=>{const raw=i.zh.details['掌握程度']||'';const pct=Math.max(0,Math.min(100,parseInt(raw,10)||0));return <div className="skill" key={i.id}><div className="skill-head"><span className="skill-name">{skillIcons[text(i).title]||<Code2 size={15}/>}{text(i).title}</span><span>{pct}%</span></div><div className="skill-track"><div className="skill-fill" style={{width:pct+'%'}}/></div></div>;})}</div>
+     <div className="radar-wrap"><svg className="radar" viewBox="0 0 120 120" role="img" aria-label={t('经历雷达图','Experience radar chart')}>
+      {radarRings.map(r=><polygon key={r} points={radarPolygon(radarAxes.map(()=>r))} className="radar-ring"/>)}
+      {radarAxes.map((_,i)=>{const [x,y]=radarPoint(i,1);return <line key={i} x1="60" y1="60" x2={x} y2={y} className="radar-axis"/>;})}
+      <polygon points={radarPolygon([0.82,0.78,0.72,0.68,0.88])} className="radar-shape"/>
+      {radarAxes.map((a,i)=>{const [x,y]=radarPoint(i,1.22);return <g key={a.label} className="radar-node" onMouseEnter={()=>setRadarTip(a)} onMouseLeave={()=>setRadarTip(null)}><circle cx={x} cy={y} r="13" className="radar-hit"/><text x={x} y={y+3} textAnchor="middle" className="radar-label">{a.label}</text></g>;})}
+     </svg>{radarTip&&<div className="radar-tip"><strong>{radarTip.label}</strong><span>{radarTip.detail.join('、')}</span></div>}</div>
+    </div>)}
     {block('projects',t('我的项目','Projects'),<div className="work-grid">{byKind('projects').map(card)}</div>,'projects')}
     {block('articles',t('我的技术文章','Tech Articles'),<ArticleList all={byKind('articles')}/>,'articles')}
     {block('videos',t('我的 B 站','Bilibili'),<>{['空城计算器','小新的转行日记'].map(cat=>{const group=byKind('videos').filter(i=>i.category===cat);return group.length>0&&<div className="video-row" key={cat}><h3>{cat}</h3><div className="work-grid">{group.map(card)}</div></div>;})}{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).length>0&&<div className="video-row"><h3>{t('其他','More')}</h3><div className="work-grid">{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).map(card)}</div></div>}</>,'videos')}
