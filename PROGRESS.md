@@ -94,3 +94,10 @@
 - 发布源 `scripts/import/publish-source.json`（109 条公开条目：home 1、timeline 6、skills 7、projects 12、articles 19、videos 64）由 `scripts/import/build_publish_source.py` 生成；`npm run snapshot` 校验通过。
 - 生产构建通过（119 个静态页），`npm test` 6 项通过。已核对首页输出包含全部区块与 95 张作品卡片，`/tools/` 返回占位页。
 - 部署包：`deploy/site-20261128.zip`（2.1 MB）。**尚未上传 EdgeOne**，上传 Production 后本站即显示新版内容。上传后需重新检查首页、各详情、www 跳转与后台。
+
+## 2026-11-28 文章清单筛选与关键词
+
+- 技术文章改为清单式：顶部按分类筛选（全部 / PersonalAI / RAG / tips / 实战 / 知识），每条序号 + 最多 3 个关键词灰框 + 标题；去掉 URL 显示，整行点击仍跳微信原文。
+- 新增数据库列 `profile_entries.keywords text[]`（迁移 `supabase/migrations/202611280001_keywords.sql`），19 篇文章均填入 Top3 关键词，后台编辑器增加「关键词」输入框（用 `|` 分隔，最多 3 个），`payloadText` 纳入关键词以便触发发布对比。
+- 关键词来源：微信原文抓取（约 10 篇成功，其余因「环境异常」验证页按标题与系列上下文提取），已在 README 说明可手动改。示例：`FastGPT | RAG | 零代码`、`LangChain | ChromaDB | RAG`。
+- `npm run check` 与 `npm test`（6 项）通过；快照含 19/19 关键词；构建通过；截图确认筛选与关键词渲染正常、无 URL 文本。
