@@ -4,7 +4,7 @@ import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Vi
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiFastapi,SiPandas} from 'react-icons/si';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
+import {byPriority,safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
 import {track} from '../lib/analytics';
 import {HomeBoard} from './home-board';
 import {CareerDetail} from './career-detail';
@@ -53,7 +53,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const name=profile?text(profile).title:'小新';
  const profileImage=profile&&safeLink(profile.cover);
  const identity=<>{profileImage?<img className="avatar" src={profileImage} alt={name}/>:<span className="avatar monogram">{name.slice(0,1).toUpperCase()}</span>}<span><strong>{name}</strong><small>{t('个人作品集','Portfolio')}</small></span></>;
- const list=data.items.filter(i=>i.kind===kind).sort((a,b)=>a.position-b.position);
+ const list=byPriority(data.items.filter(i=>i.kind===kind));
  const filtered=list.filter(i=>(!year||i.date.startsWith(year))&&(!category||i.category===category));
  const bv=entry?.zh.details['BV号']?.trim()||'';
  const validVideo=kind==='videos'&&/^BV[a-zA-Z0-9]{10}$/.test(bv);
@@ -90,7 +90,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
    <div className="article-list">{shown.map((item,index)=>articleCard(item,index))}</div></>;
  };
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
- const byKind=(k:Kind)=>data.items.filter(i=>i.kind===k).sort((a,b)=>a.position-b.position);
+ const byKind=(k:Kind)=>byPriority(data.items.filter(i=>i.kind===k));
  const block=(id:string,title:string,children:React.ReactNode,more?:Kind)=><section className="home-block" id={id}><header className="block-head"><h2>{title}</h2>{more&&nav.some(m=>m.kind===more)&&<a href={'/'+more+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a>}</header>{children}</section>;
  const journeyList=<ol className="journey">{byKind('timeline').map(i=>{const cover=safeLink(i.cover);return <li className="journey-item" key={i.id} tabIndex={0} aria-label={text(i).title}>{cover?<img className="journey-logo" src={cover} alt={text(i).title}/>:<Building2 size={24} strokeWidth={1.6}/>}<div className="journey-tip" role="tooltip">{text(i).title}</div></li>;})}</ol>;
  return <div className={'site '+(light?'light':'dark')+(kind==='home'&&!entry?' no-sidebar':'')} id="top">
