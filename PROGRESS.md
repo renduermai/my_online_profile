@@ -109,3 +109,12 @@
 - 技术文章清单：顶部分类筛选、序号 + 3 个关键词灰框 + 标题，URL 不显示但整行跳原文。
 - 构建通过（`experimental.cpus:2` 降低内存占用），`npm test` 6 项通过。
 - **最终部署包**：`deploy/site-20261128.zip`（2.96 MB），含 7 个机构图标和 www→主域名 301 规则。等待用户上传 EdgeOne Production；上传后需验证首页、侧栏图标、雷达图、文章跳转、www 和后台。
+
+## 2026-11-28 瀑布流首页改版
+
+- 首页改为用户指定的三列网格（`app/home-board.tsx`）：你好(翻转卡) / 技能雷达图(点击放大弹层) / 我的经历(错落出场+悬浮) / 工作成果(图标变形) / 社区影响力(逐字敲出) / 兴趣搭子(横向滚动) / 小工具(悬停上浮) / GitHub(水波纹) / AI 助手(弹窗对话) / 职业规划(进度圈) / 联系我(水波纹)；电脑 3 列、平板 2 列、手机 1 列；点击跳下方对应区域；滚动入视口才入场。
+- 侧边栏在首页隐藏（`.no-sidebar`），主题/EN 改为右上角浮动按钮；EN 全站翻译含新卡片。
+- 经历图标修正 bilibili/华东师大错位（源文件 `13_25_13-5.png`=bilibili，`13_25_09-2.png`=华东师大）；条目补英文名并加官网链接，点击新标签打开。
+- 卡片内容纵向撑满（尾部元素贴底）。
+- AI 助手：`supabase/functions/ai-chat/index.ts`（读 `profile_settings` 的 ai_key/ai_base/ai_model 代理百炼，CORS 复用 PROFILE_ANALYTICS_ORIGINS）；迁移 `202611280002_ai_chat.sql` 预置 base/model、key 由站主在后台灵石区填写（勿提交真实 key）。前端优先走 Edge Function，无配置时弹设置框。
+- 待办：Edge Function 需部署（本机无 supabase CLI，需 Dashboard 手动创建或装 CLI）；填写 ai_key 后对话才可用。
