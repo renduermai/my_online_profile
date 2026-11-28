@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空城计算器 · B站播放量前15视频</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2329; --sub:#646a73;
+    --line:#e5e6eb; --brand:#00aeec; --tag:#e8f7fd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;padding:32px 16px;}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:20px}
+  .meta a{color:var(--brand);text-decoration:none}
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .toolbar button{background:var(--brand);color:#fff;border:0;border-radius:6px;
+    padding:8px 14px;font-size:13px;cursor:pointer}
+  .toolbar button:hover{opacity:.9}
+  .toolbar span{color:var(--sub);font-size:13px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:10px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  th{background:#fafbfc;color:var(--sub);font-weight:600;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  .rank{width:48px;color:var(--brand);font-weight:700}
+  .play{width:90px;color:#f56c6c;font-weight:600;white-space:nowrap}
+  .date{width:110px;color:var(--sub);font-size:12px;white-space:nowrap}
+  .title a{color:var(--ink);text-decoration:none}
+  .title a:hover{color:var(--brand)}
+  .bv{color:var(--sub);font-size:12px;margin-left:6px}
+  .note{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:16px;font-size:13px;color:var(--sub)}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>「空城计算器」B站播放量前 15 视频</h1>
+  <div class="meta">UP主主页：<a href="https://space.bilibili.com/513042760" target="_blank" rel="noopener">https://space.bilibili.com/513042760</a> · UID 513042760 · 共 98 个视频 · 整理于 2026-11-28</div>
+  <div class="toolbar">
+    <button onclick="copyAll()">复制全部标题+链接</button>
+    <span>点击标题在新标签页打开视频；播放量为整理时搜索页显示数据</span>
+  </div>
+  <table id="tbl">
+    <thead><tr><th class="rank">#</th><th>视频标题</th><th class="play">播放量</th><th class="date">发布日期</th></tr></thead>
+    <tbody>
+      <tr><td class="rank">1</td><td class="title"><a href="https://www.bilibili.com/video/BV13T4y1d7Tc/" target="_blank" rel="noopener">感谢冬奥会官方为考研er送来小作文模板</a><span class="bv">BV13T4y1d7Tc</span></td><td class="play">69.6万</td><td class="date">2021-10-28</td></tr>
+      <tr><td class="rank">2</td><td class="title"><a href="https://www.bilibili.com/video/BV1XX4y1M79c/" target="_blank" rel="noopener">计算机网络期末考试必考计算题--CRC循环冗余码计算（只看这个视频就够了！！！）</a><span class="bv">BV1XX4y1M79c</span></td><td class="play">45.3万</td><td class="date">2020-12-09</td></tr>
+      <tr><td class="rank">3</td><td class="title"><a href="https://www.bilibili.com/video/BV1Cq4y1S7k1/" target="_blank" rel="noopener">【决策树算法1】ID3算法 数据挖掘 期末考试 计算题 详细步骤讲解</a><span class="bv">BV1Cq4y1S7k1</span></td><td class="play">25.2万</td><td class="date">2021-08-18</td></tr>
+      <tr><td class="rank">4</td><td class="title"><a href="https://www.bilibili.com/video/BV1ga411F7yi/" target="_blank" rel="noopener">系统工程期末考试计算题04：（例1）由可达矩阵写递阶结构模型ISM 教材课后题</a><span class="bv">BV1ga411F7yi</span></td><td class="play">13.9万</td><td class="date">2020-11-25</td></tr>
+      <tr><td class="rank">5</td><td class="title"><a href="https://www.bilibili.com/video/BV1Jy4y1q7Vj/" target="_blank" rel="noopener">系统工程期末考试计算题02：层次分析法（和积法）</a><span class="bv">BV1Jy4y1q7Vj</span></td><td class="play">12.4万</td><td class="date">2020-11-25</td></tr>
+      <tr><td class="rank">6</td><td class="title"><a href="https://www.bilibili.com/video/BV1fX4y1A75f/" target="_blank" rel="noopener">数据挖掘期末必考计算题之FP growth，看这个就过了</a><span class="bv">BV1fX4y1A75f</span></td><td class="play">10.2万</td><td class="date">2021-06-25</td></tr>
+      <tr><td class="rank">7</td><td class="title"><a href="https://www.bilibili.com/video/BV1VA411A7AQ/" target="_blank" rel="noopener">【决策树算法2】C4.5算法 数据挖掘 期末考试 计算题 详细步骤讲解</a><span class="bv">BV1VA411A7AQ</span></td><td class="play">7.8万</td><td class="date">2021-08-18</td></tr>
+      <tr><td class="rank">8</td><td class="title"><a href="https://www.bilibili.com/video/BV1bT411Q7Tb/" target="_blank" rel="noopener">当微信群接入chatgpt，群消息炸了</a><span class="bv">BV1bT411Q7Tb</span></td><td class="play">7.3万</td><td class="date">2023-02-10</td></tr>
+      <tr><td class="rank">9</td><td class="title"><a href="https://www.bilibili.com/video/BV1cL4y1v76m/" target="_blank" rel="noopener">【决策树算法3】CART算法 数据挖掘 期末考试 计算题 详细步骤讲解</a><span class="bv">BV1cL4y1v76m</span></td><td class="play">6.6万</td><td class="date">2021-08-18</td></tr>
+      <tr><td class="rank">10</td><td class="title"><a href="https://www.bilibili.com/video/BV13g411L71W/" target="_blank" rel="noopener">【决策树算法4】朴素贝叶斯算法 数据挖掘 期末考试 计算题 详细步骤讲解</a><span class="bv">BV13g411L71W</span></td><td class="play">6.5万</td><td class="date">2021-08-23</td></tr>
+      <tr><td class="rank">11</td><td class="title"><a href="https://www.bilibili.com/video/BV1LD4y1X73c/" target="_blank" rel="noopener">系统工程期末考试计算题03：层次分析法2（方根法）</a><span class="bv">BV1LD4y1X73c</span></td><td class="play">5.8万</td><td class="date">2020-11-25</td></tr>
+      <tr><td class="rank">12</td><td class="title"><a href="https://www.bilibili.com/video/BV1ky4y1q7Mx/" target="_blank" rel="noopener">系统工程期末考试计算题05：（例2）由可达矩阵写递阶结构模型ISM 教材课后题</a><span class="bv">BV1ky4y1q7Mx</span></td><td class="play">5.6万</td><td class="date">2020-11-25</td></tr>
+      <tr><td class="rank">13</td><td class="title"><a href="https://www.bilibili.com/video/BV1Ar4y1c7RL/" target="_blank" rel="noopener">系统工程期末计算题01：一次移动平均和二次移动平均</a><span class="bv">BV1Ar4y1c7RL</span></td><td class="play">5.4万</td><td class="date">2020-11-25</td></tr>
+      <tr><td class="rank">14</td><td class="title"><a href="https://www.bilibili.com/video/BV1Qf4y1i7CB/" target="_blank" rel="noopener">用excel做堆积柱状图和折线图的组合图</a><span class="bv">BV1Qf4y1i7CB</span></td><td class="play">3.8万</td><td class="date">2020-11-06</td></tr>
+      <tr><td class="rank">15</td><td class="title"><a href="https://www.bilibili.com/video/BV1h5411V7pt/" target="_blank" rel="noopener">数据库作业--如何判断分解是否具有无损连接性？</a><span class="bv">BV1h5411V7pt</span></td><td class="play">3.6万</td><td class="date">2020-11-01</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>说明：</b>数据来自 B 站搜索页按播放量排序的结果，并逐条核对了作者为「空城计算器」。
+    播放量为整理时页面显示的近似值（如 69.6 万），实际数字可能已变化。
+    B 站个人空间接口触发风控无法直接读取，因此以搜索页排序为准。
+  </div>
+</div>
+<script>
+function copyAll(){
+  var lines=[];
+  document.querySelectorAll('#tbl tbody tr').forEach(function(tr,i){
+    var a=tr.querySelector('.title a');
+    lines.push((i+1)+'. '+a.innerText.trim()+'\n'+a.href);
+  });
+  navigator.clipboard.writeText(lines.join('\n\n')).then(function(){
+    alert('已复制全部 15 个视频的标题和链接');
+  });
+}
+</script>
+</body>
+</html>
