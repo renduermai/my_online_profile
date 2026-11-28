@@ -1,5 +1,5 @@
 export const sections = {
- home:['首页','Home'], about:['关于我','About'],projects:['项目实验室','Project Lab'],videos:['B站视频','Videos'],articles:['公众号文章','Articles'],honors:['荣誉与成就','Honors'],timeline:['成长时间线','Timeline'],skills:['技能与技术栈','Skills'],gallery:['个人相册','Gallery'],contact:['联系我','Contact'],custom:['更多作品','More']
+ home:['首页','Home'], about:['关于我','About'],projects:['项目实验室','Project Lab'],videos:['B站视频','Videos'],articles:['公众号文章','Articles'],honors:['荣誉与成就','Honors'],timeline:['我的经历','Experience'],skills:['我的技能','Skills'],gallery:['个人相册','Gallery'],contact:['联系我','Contact'],custom:['更多作品','More'],tools:['小工具','Tools']
 } as const;
 export type Kind = keyof typeof sections;
 export const fields: Record<Kind,string[]> = {
@@ -7,7 +7,7 @@ export const fields: Record<Kind,string[]> = {
  projects:['项目状态','项目源起','真实问题','问题价值','目标用户','使用场景','解决方案','技术架构','技术栈','项目截图','演示视频','在线体验链接','GitHub 源码','评测方法','评测结果','实际效果','用户反馈','反馈与改进','版本演进','当前问题','未来计划'],
  videos:['BV号','播放量','点赞量','创作背景','创作难点'], articles:['阅读量','点赞量','创作背景'],
  honors:['机构'],timeline:[],skills:['技能图标','掌握程度','相关项目','相关证据','学习状态'],
- gallery:[],contact:['联系方式','微信二维码','PDF 简历'],custom:[]
+ gallery:[],contact:['联系方式','微信二维码','PDF 简历'],custom:[],tools:[]
 };
 export type Translation = {title:string; summary:string; body:string; details:Record<string,string>};
 export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;position:number;category:string;date:string;cover:string;link:string;zh:Translation;en:Translation;updated_at?:string};
