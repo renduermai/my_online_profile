@@ -37,18 +37,20 @@ source["items"].append(entry("home", "home", "小新", "Shane",
     "零基础转行 AI，记录学习、项目与真实思考。", {"身份标签": "小新 · Shane"}))
 
 # Order is the user's requested sequence, including the new SMG entry.
+# (slug, 中文名, 英文名, 官网)
 journey = [
-    ("harbin", "哈尔滨理工"),
-    ("ecnu", "华东师范大学"),
-    ("smg", "SMG"),
-    ("minglue", "明略科技"),
-    ("iqiyi", "爱奇艺"),
-    ("bilibili", "bilibili"),
-    ("mashang", "马上消费"),
+    ("harbin", "哈尔滨理工", "Harbin Univ. of Sci. & Tech.", "https://www.hrbust.edu.cn"),
+    ("ecnu", "华东师范大学", "East China Normal Univ.", "https://www.ecnu.edu.cn"),
+    ("smg", "SMG", "SMG (Shanghai Media Group)", "https://www.smg.cn"),
+    ("minglue", "明略科技", "Mininglamp Technology", "https://www.mininglamp.com"),
+    ("iqiyi", "爱奇艺", "iQIYI", "https://www.iqiyi.com"),
+    ("bilibili", "bilibili", "bilibili", "https://www.bilibili.com"),
+    ("mashang", "马上消费", "Mashang Consumer Finance", "https://www.msxf.com"),
 ]
-for i, (slug, title) in enumerate(journey):
-    item = entry("timeline", "exp-" + slug, title, "", "介绍整理中", position=i)
+for i, (slug, title, en_title, site) in enumerate(journey):
+    item = entry("timeline", "exp-" + slug, title, en_title, "介绍整理中", position=i)
     item["cover"] = "media:" + ICONS[slug]
+    item["link"] = site
     source["items"].append(item)
 
 skills = [("SQL", 80), ("Python", 70), ("Langchain", 75), ("RAG", 70),
