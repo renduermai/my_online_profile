@@ -17,11 +17,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 # 哈理工, 华东师大, SMG, 明略, 爱奇艺, bilibili, 马上消费
 SOURCES = [
     ("harbin", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_07-1.png"),
-    ("ecnu", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_13-5.png"),
+    ("bilibili", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_13-5.png"),
     ("smg", r"E:\chromeDownload\东方卫视红色标志图标.png"),
     ("minglue", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_09-3.png"),
     ("iqiyi", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_11-4.png"),
-    ("bilibili", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_09-2.png"),
+    ("ecnu", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_09-2.png"),
     ("mashang", r"E:\chromeDownload\ChatGPT 图像 2026年11月28日 13_25_14-6.png"),
 ]
 
