@@ -2,7 +2,7 @@ import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const kinds=new Set(['home','about','projects','videos','articles','honors','timeline','skills','gallery','contact','custom']);
+const kinds=new Set(['home','about','projects','videos','articles','honors','timeline','skills','gallery','contact','custom','tools']);
 const objectName=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png|pdf)$/;
 const slug=/^[a-z0-9]([a-z0-9-]{0,78}[a-z0-9])?$/;
 const asText=value=>typeof value==='string'?value:'';
