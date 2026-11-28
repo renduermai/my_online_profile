@@ -54,6 +54,13 @@ npm run preview -- profile-draft-2026-11-28.json <媒体备份目录>
 
 [tanzim-ikram/nextbase-portfolio](https://github.com/tanzim-ikram/nextbase-portfolio) 仓库包含 MIT LICENSE，版权归 Tanzim Ikram Sheikh（2026）。本项目参考 CMS 职责划分，采用独立实现、UUID 白名单和私有媒体。两份参考项目的头像、截图、简历、第三方徽标及原作者个人资料均未纳入。图标由 `lucide-react` 提供，其许可证随依赖分发。
 
+## 内容与迁移资料
+
+- `scripts/import/build_import.py`：解析 `scripts/import/sources/` 下四份 HTML 清单，生成确定性 UUID 和 SQL。
+- `scripts/import/items.json`：95 条条目（19 文章、64 视频、12 项目），全部为草稿、无封面。
+- `scripts/import/seed-final.sql`：备份旧表、清空编辑库并插入 95 条草稿。Supabase 禁止 SQL 直删 `storage.objects`，桶文件需到 Storage 控制台删除。
+- `deploy/www-redirect-deploy.zip`：已验证的空白静态包，`edgeone.json` 内含 `$wwwhost` → `$host` 301 规则。
+
 ## 维护文档
 
 - [AGENTS.md](AGENTS.md) 开发及安全约束
