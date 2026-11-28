@@ -35,6 +35,7 @@ export function Editor({initial,save,close,resolveMedia}:{initial:Entry;save:(va
    <label>关键词（用 | 分隔，最多 3 个）<input value={(value.keywords||[]).join(' | ')} onChange={e=>setField('keywords',e.target.value.split('|').map(k=>k.trim()).filter(Boolean).slice(0,3))} placeholder="LangChain | RAG | Claude"/></label>
    <label>日期<input type="date" value={value.date} onChange={e=>setField('date',e.target.value)}/></label>
    <label>排序<input type="number" value={value.position} onChange={e=>setField('position',Number(e.target.value))}/></label>
+   <label>优先级（越小越靠前，留空不设置）<input type="number" min="0" value={value.priority??''} onChange={e=>setField('priority',e.target.value===''?null:Number(e.target.value))}/></label>
    <label>状态<select value={value.status} onChange={e=>setField('status',e.target.value as Entry['status'])}><option value="draft">草稿</option><option value="published">待随快照公开</option><option value="hidden">隐藏</option></select></label>
    <label>封面<input value={value.cover} onChange={e=>setField('cover',e.target.value)} placeholder="媒体库引用码或 HTTPS 图片"/></label>
    <label>原文或证明链接<input value={value.link} onChange={e=>setField('link',e.target.value)}/></label>
