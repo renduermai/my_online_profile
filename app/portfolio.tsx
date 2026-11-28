@@ -1,12 +1,13 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3,GraduationCap,School,Building2,Clapperboard,Wallet,Wrench} from 'lucide-react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
 import {track} from '../lib/analytics';
 
-const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3};
+const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3,tools:Wrench};
+const journeyIcons:Record<string,typeof Home>={school:GraduationCap,university:School,company:Building2,media:Clapperboard,video:Video,finance:Wallet};
 const route=(item:Entry)=>'/'+item.kind+'/'+item.slug+'/';
 const linkLabel:Partial<Record<Kind,string>>={videos:'B 站原视频',articles:'公众号原文',projects:'项目链接',contact:'打开链接'};
 
@@ -29,7 +30,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const fallback=(k:Kind)=>sections[k][lang==='en'?1:0];
  const label=(k:Kind)=>nav.find(m=>m.kind===k)?.[lang]||fallback(k);
  const profile=data.items.find(i=>i.kind==='home');
- const name=profile?text(profile).title:'renduermai';
+ const name=profile?text(profile).title:'小新';
  const profileImage=profile&&safeLink(profile.cover);
  const identity=<>{profileImage?<img className="avatar" src={profileImage} alt={name}/>:<span className="avatar monogram">{name.slice(0,1).toUpperCase()}</span>}<span><strong>{name}</strong><small>{t('个人作品集','Portfolio')}</small></span></>;
  const list=data.items.filter(i=>i.kind===kind).sort((a,b)=>a.position-b.position);
@@ -37,6 +38,8 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const bv=entry?.zh.details['BV号']?.trim()||'';
  const validVideo=kind==='videos'&&/^BV[a-zA-Z0-9]{10}$/.test(bv);
  const original=entry&&(safeLink(entry.link)||(validVideo?'https://www.bilibili.com/video/'+bv+'/':''));
+ const isHome=kind==='home'&&!entry;
+ const navHref=(m:Module)=>isHome?(m.kind==='home'?'#top':'#'+m.kind):(safeLink(m.href)||(m.kind==='home'?'/':'/'+m.kind+'/'));
  const card=(i:Entry)=>{
   const Icon=icons[i.kind];
   const cover=safeLink(i.cover);
@@ -51,10 +54,12 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
   </a>;
  };
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
- return <div className={'site '+(light?'light':'dark')}>
+ const byKind=(k:Kind)=>data.items.filter(i=>i.kind===k).sort((a,b)=>a.position-b.position);
+ const block=(id:string,title:string,children:React.ReactNode,more?:Kind)=><section className="home-block" id={id}><header className="block-head"><h2>{title}</h2>{more&&nav.some(m=>m.kind===more)&&<a href={'/'+more+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a>}</header>{children}</section>;
+ return <div className={'site '+(light?'light':'dark')} id="top">
   <div className="mobile"><a className="brand" href="/">{identity}</a><button aria-label={t('展开导航','Menu')} aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu size={20}/></button></div>
   <aside className={menu?'sidebar expanded':'sidebar'}><a className="brand desktop" href="/">{identity}</a>
-   <nav aria-label={t('主导航','Main navigation')}>{nav.map(m=>{const Icon=icons[m.kind];return <a key={m.id} className={kind===m.kind?'current':''} aria-current={kind===m.kind?'page':undefined} href={safeLink(m.href)||(m.kind==='home'?'/':'/'+m.kind+'/')}><Icon size={17}/>{m[lang]||fallback(m.kind)}</a>;})}</nav>
+   <nav aria-label={t('主导航','Main navigation')}>{nav.map(m=>{const Icon=icons[m.kind];return <a key={m.id} className={kind===m.kind?'current':''} aria-current={kind===m.kind?'page':undefined} href={navHref(m)} onClick={()=>setMenu(false)}><Icon size={17}/>{m[lang]||fallback(m.kind)}</a>;})}</nav>
    <div className="prefs"><button aria-label={t('切换主题','Toggle theme')} onClick={()=>{setLight(!light);localStorage.setItem('theme',light?'dark':'light');}}>{light?<Moon size={17}/>:<Sun size={17}/>}</button><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>
   </aside>
   <main className="canvas"><div className="reading">
@@ -68,14 +73,17 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
     {validVideo&&(video?<iframe className="player" title={text(entry).title} src={'https://player.bilibili.com/player.html?autoplay=0&bvid='+bv} allowFullScreen/>:<button onClick={()=>setVideo(true)}>{t('加载 B 站播放器','Load Bilibili player')}</button>)}
     {original&&<p><a className="action" href={original} target="_blank" rel="noreferrer" onClick={()=>track('outbound',route(entry))}>{t(linkLabel[kind]||'查看证明或原文','Open original')} <ArrowUpRight size={15}/></a></p>}
     {content(entry)}
-   </article>:kind==='home'?<>
-    <header className="hero"><h1>{t('你好，我是','Hi, I am')} <span>{name}</span></h1>
-     {profile&&<><p className="lede">{text(profile).summary}</p>{content(profile)}</>}
-     <div className="hero-actions">{(['projects','about','contact'] as Kind[]).filter(k=>nav.some(m=>m.kind===k)).map(k=><a key={k} className={k==='projects'?'action primary':'action'} href={'/'+k+'/'}>{label(k)} <ArrowUpRight size={15}/></a>)}</div>
+   </article>:isHome?<>
+    <header className="hero"><p className="eyebrow">{t('个人作品集 · 持续更新','PORTFOLIO · ALWAYS LEARNING')}</p><h1>{t('你好，我是','Hi, I')} <span>{name}</span></h1>{profile&&<p className="lede">{text(profile).summary}</p>}
+     <div className="hero-actions">{(['timeline','skills','projects'] as Kind[]).filter(k=>nav.some(m=>m.kind===k)).map(k=><a key={k} className={k==='projects'?'action primary':'action'} href={'#'+k}>{label(k)} <ArrowUpRight size={15}/></a>)}</div>
     </header>
-    {(['projects','videos','articles'] as Kind[]).filter(k=>nav.some(m=>m.kind===k)).map(k=>{const items=data.items.filter(i=>i.kind===k&&i.featured).sort((a,b)=>a.position-b.position);return items.length>0&&<section className="featured" key={k}><header><h2>{k==='projects'?t('精选项目','Selected projects'):label(k)}</h2><a href={'/'+k+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a></header><div className="work-grid">{items.map(card)}</div></section>;})}
-    {nav.some(m=>m.kind==='contact')&&<section className="featured"><h2>{label('contact')}</h2><div className="hero-actions">{data.items.filter(i=>i.kind==='contact').map(i=><a key={i.id} className="action" href={safeLink(i.link)||route(i)} onClick={()=>track('outbound',route(i))}>{text(i).title}</a>)}</div></section>}
-   </>:<>
+    {block('timeline',t('我的经历','Experience'),<ol className="journey">{byKind('timeline').map(i=>{const Icon=journeyIcons[i.zh.details['图标']]||Building2;return <li className="journey-item" key={i.id}><Icon size={24} strokeWidth={1.6}/><strong>{text(i).title}</strong><div className="journey-tip" role="tooltip">{text(i).summary||t('介绍整理中','Details coming soon')}</div></li>;})}</ol>)}
+    {block('skills',t('我的技能','Skills'),<div className="skill-list">{byKind('skills').map(i=>{const raw=i.zh.details['掌握程度']||'';const pct=Math.max(0,Math.min(100,parseInt(raw,10)||0));return <div className="skill" key={i.id}><div className="skill-head"><span>{text(i).title}</span><span>{pct}%</span></div><div className="skill-track"><div className="skill-fill" style={{width:pct+'%'}}/></div></div>;})}</div>)}
+    {block('projects',t('我的项目','Projects'),<div className="work-grid">{byKind('projects').map(card)}</div>,'projects')}
+    {block('articles',t('我的技术文章','Tech Articles'),<div className="work-grid">{byKind('articles').map(card)}</div>,'articles')}
+    {block('videos',t('我的 B 站','Bilibili'),<>{['空城计算器','小新的转行日记'].map(cat=>{const group=byKind('videos').filter(i=>i.category===cat);return group.length>0&&<div className="video-row" key={cat}><h3>{cat}</h3><div className="work-grid">{group.map(card)}</div></div>;})}{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).length>0&&<div className="video-row"><h3>{t('其他','More')}</h3><div className="work-grid">{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).map(card)}</div></div>}</>,'videos')}
+    {block('tools',t('小工具','Tools'),<div className="tools-panel"><Wrench size={28} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div>)}
+   </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><div className="tools-panel"><Wrench size={32} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div></section>:<>
     <header className="section-title"><h1>{label(kind)}</h1><p className="lede">{module&&(lang==='en'?module.description_en:module.description)}</p></header>
     <div className="filters">{kind==='timeline'&&<select aria-label={t('年份','Year')} value={year} onChange={e=>setYear(e.target.value)}><option value="">{t('全部年份','All years')}</option>{[...new Set(list.filter(i=>i.date).map(i=>i.date.slice(0,4)))].sort().reverse().map(v=><option key={v}>{v}</option>)}</select>}
     {list.some(i=>i.category)&&<select aria-label={t('分类','Category')} value={category} onChange={e=>setCategory(e.target.value)}><option value="">{t('全部分类','All categories')}</option>{[...new Set(list.map(i=>i.category).filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>}</div>
