@@ -111,7 +111,7 @@ function Dashboard({client}:{client:SupabaseClient}){
  const queuedItems=entries.filter(i=>i.status==='published'&&(i.kind==='home'||modules.some(m=>m.kind===i.kind&&m.enabled&&!m.href)));
  const queuedIds=new Set(queuedItems.map(i=>i.id));
  const publicById=new Map((published?.items||[]).map(i=>[i.id,i]));
- const payloadText=(entry:Entry)=>JSON.stringify([entry.kind,entry.slug,entry.featured,entry.position,entry.category,entry.date,entry.cover,entry.link,entry.zh,entry.en]);
+ const payloadText=(entry:Entry)=>JSON.stringify([entry.kind,entry.slug,entry.featured,entry.position,entry.category,entry.date,entry.cover,entry.link,entry.keywords,entry.zh,entry.en]);
  const changeCount=queuedItems.filter(i=>!publicById.has(i.id)||payloadText(i)!==payloadText(publicById.get(i.id)!)).length+(published?.items||[]).filter(i=>!queuedIds.has(i.id)).length;
  const save=async(value:Entry)=>run(async()=>{
   if(!value.zh.title.trim()&&value.status==='published')throw new Error('公开内容需要中文标题。');
