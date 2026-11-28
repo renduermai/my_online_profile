@@ -4,7 +4,7 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 import {backendUrl,bucket,db} from '../../lib/supabase';
 import {blankEntry,sections,type Entry,type Kind,type Module,type Snapshot} from '../../lib/schema';
 import {Editor} from './editor';
-import {MediaLibrary,type Medium} from './media';
+import {MediaLibrary,prepare,type Medium} from './media';
 
 const tabs=['概览','内容','媒体库','模块','发布中心','访问统计','灵石区'] as const;
 type Release={id:string;status:'queued'|'building'|'deployed'|'failed';created_at:string;finished_at:string|null;error:string|null;deployment_url:string|null;reused_from:string|null};
@@ -65,6 +65,7 @@ function Dashboard({client}:{client:SupabaseClient}){
  const [settings,setSettings]=useState<Record<string,string>>({});
  const [search,setSearch]=useState('');
  const [kind,setKind]=useState<Kind|'all'>('all');
+ const [coverUrls,setCoverUrls]=useState<Record<string,string>>({});
  const [selected,select]=useState<string[]>([]);
  const [active,setActive]=useState<Entry|null>(null);
  const [error,setError]=useState('');
@@ -100,7 +101,7 @@ function Dashboard({client}:{client:SupabaseClient}){
  }
  async function resolveMedia(ref:string){
   if(!ref.startsWith('media:'))return /^https?:\/\//.test(ref)?ref:'';
-  const result=await client.storage.from(bucket).createSignedUrl(ref.slice(6),300);
+  const result=await client.storage.from(bucket).createSignedUrl(ref.slice(6),3600);
   return result.data?.signedUrl||'';
  }
  const deployed=releases.find(r=>r.status==='deployed');
@@ -113,6 +114,33 @@ function Dashboard({client}:{client:SupabaseClient}){
  const publicById=new Map((published?.items||[]).map(i=>[i.id,i]));
  const payloadText=(entry:Entry)=>JSON.stringify([entry.kind,entry.slug,entry.featured,entry.position,entry.category,entry.date,entry.cover,entry.link,entry.keywords,entry.zh,entry.en]);
  const changeCount=queuedItems.filter(i=>!publicById.has(i.id)||payloadText(i)!==payloadText(publicById.get(i.id)!)).length+(published?.items||[]).filter(i=>!queuedIds.has(i.id)).length;
+ useEffect(()=>{
+  const refs=[...new Set(entries.map(i=>i.cover).filter(c=>c.startsWith('media:')))];
+  if(!refs.length){setCoverUrls({});return;}
+  let alive=true;
+  void Promise.all(refs.map(async ref=>[ref,await resolveMedia(ref)] as const)).then(pairs=>{if(alive)setCoverUrls(Object.fromEntries(pairs));});
+  return ()=>{alive=false;};
+ },[entries,client]);
+ const toggleDisplay=async(entry:Entry)=>{
+  const next=entry.status==='published'?'hidden':'published';
+  await run(async()=>{check(await client.from('profile_entries').update({status:next}).eq('id',entry.id));},next==='published'?'已设为展示，发布后生效':'已隐藏，发布后生效');
+ };
+ const uploadCover=async(entry:Entry,file:File)=>{
+  if(!file.type.startsWith('image/'))throw new Error('封面请选择图片。');
+  await run(async()=>{
+   const {asset,extension}=await prepare(file,true);
+   if(asset.size>10*1024*1024)throw new Error('图片超过 10 MiB。');
+   const path=crypto.randomUUID()+'.'+extension;
+   const result=await client.storage.from(bucket).upload(path,asset,{contentType:asset.type,upsert:false});
+   if(result.error)throw result.error;
+   const metadata=await client.from('profile_media').insert({path,name:file.name,category:'封面-'+sections[entry.kind][0],bytes:asset.size});
+   if(metadata.error)throw metadata.error;
+   check(await client.from('profile_entries').update({cover:'media:'+path}).eq('id',entry.id));
+  },'封面已更新，发布后前端生效');
+ };
+ const clearCover=async(entry:Entry)=>{
+  await run(async()=>{check(await client.from('profile_entries').update({cover:''}).eq('id',entry.id));},'封面已清除，发布后生效');
+ };
  const save=async(value:Entry)=>run(async()=>{
   if(!value.zh.title.trim()&&value.status==='published')throw new Error('公开内容需要中文标题。');
   const {updated_at,...record}=value;
@@ -153,7 +181,7 @@ function Dashboard({client}:{client:SupabaseClient}){
   {tab==='内容'&&(active?<Editor key={active.id} initial={active} save={save} close={()=>setActive(null)} resolveMedia={resolveMedia}/>:<section className="admin-box">
    <div className="tool-row"><input aria-label="搜索内容" placeholder="搜索标题、标识或分类" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="内容类型" value={kind} onChange={e=>setKind(e.target.value as Kind|'all')}><option value="all">所有内容</option>{Object.entries(sections).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select><button className="admin-primary" onClick={()=>setActive(blankEntry(kind==='all'?'projects':kind))}>新增</button>
    <select aria-label="批量设置状态" value="" disabled={!selected.length||busy} onChange={e=>{const status=e.target.value;void run(async()=>{check(await client.from('profile_entries').update({status}).in('id',selected));select([]);});}}><option value="">批量设置状态</option>{Object.entries(statusNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
-   <div className="admin-scroll"><table><thead><tr><th>选择</th><th>标题</th><th>类型</th><th>状态</th><th>排序</th><th>操作</th></tr></thead><tbody>{visible.map(i=><tr key={i.id}><td><input type="checkbox" aria-label={'选择 '+i.slug} checked={selected.includes(i.id)} onChange={e=>select(e.target.checked?[...selected,i.id]:selected.filter(x=>x!==i.id))}/></td><td>{i.zh.title||i.slug}{i.featured?' ★':''}</td><td>{sections[i.kind][0]}</td><td>{statusNames[i.status]}</td><td>{i.position}</td><td><div className="tool-row"><button onClick={()=>setActive(i)}>编辑</button><button disabled={busy} onClick={()=>{if(confirm('删除这条编辑库记录？当前公开快照保留到下一次发布。'))void run(async()=>{check(await client.from('profile_entries').delete().eq('id',i.id));select(selected.filter(x=>x!==i.id));},'记录已删除');}}>删除</button></div></td></tr>)}</tbody></table></div>
+   <div className="admin-scroll"><table><thead><tr><th>选择</th><th>展示</th><th>封面</th><th>标题</th><th>类型</th><th>状态</th><th>排序</th><th>操作</th></tr></thead><tbody>{visible.map(i=><tr key={i.id}><td><input type="checkbox" aria-label={'选择 '+i.slug} checked={selected.includes(i.id)} onChange={e=>select(e.target.checked?[...selected,i.id]:selected.filter(x=>x!==i.id))}/></td><td><button className={'display-toggle'+(i.status==='published'?' on':'')} disabled={busy} aria-label={(i.status==='published'?'隐藏 ':'展示 ')+i.slug} onClick={()=>void toggleDisplay(i)}>{i.status==='published'?'● 展示':'○ 隐藏'}</button></td><td><div className="cover-cell">{i.cover&&(coverUrls[i.cover]||/^https?:\/\//.test(i.cover)?<img src={coverUrls[i.cover]||i.cover} alt="封面"/>:<span className="cover-loading">…</span>)}<label className="cover-upload" title="上传封面">＋<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void uploadCover(i,file);}}/></label>{i.cover&&<button className="cover-clear" disabled={busy} title="清除封面" onClick={()=>void clearCover(i)}>×</button>}</div></td><td>{i.zh.title||i.slug}{i.featured?' ★':''}</td><td>{sections[i.kind][0]}</td><td>{statusNames[i.status]}</td><td>{i.position}</td><td><div className="tool-row"><button onClick={()=>setActive(i)}>编辑</button><button disabled={busy} onClick={()=>{if(confirm('删除这条编辑库记录？当前公开快照保留到下一次发布。'))void run(async()=>{check(await client.from('profile_entries').delete().eq('id',i.id));select(selected.filter(x=>x!==i.id));},'记录已删除');}}>删除</button></div></td></tr>)}</tbody></table></div>
    {!visible.length&&<p>没有匹配的内容。</p>}
   </section>)}
   {tab==='媒体库'&&<MediaLibrary client={client} media={media} busy={busy} run={run}/>}
