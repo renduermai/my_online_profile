@@ -10,7 +10,7 @@ export const fields: Record<Kind,string[]> = {
  gallery:[],contact:['联系方式','微信二维码','PDF 简历'],custom:[],tools:[]
 };
 export type Translation = {title:string; summary:string; body:string; details:Record<string,string>};
-export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;position:number;category:string;date:string;cover:string;link:string;zh:Translation;en:Translation;updated_at?:string};
+export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;position:number;category:string;date:string;cover:string;link:string;keywords?:string[];zh:Translation;en:Translation;updated_at?:string};
 export type Module = {id:string;kind:Kind;enabled:boolean;position:number;zh:string;en:string;description:string;description_en:string;href:string};
 export type Snapshot = {items:Entry[];modules:Module[];demo:boolean;id?:string;preview?:boolean};
 export const blankTranslation = ():Translation => ({title:'',summary:'',body:'',details:{}});
