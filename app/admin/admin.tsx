@@ -13,7 +13,7 @@ const releaseColumns='id,status,created_at,finished_at,error,deployment_url,reus
 const statusText={queued:'排队中',building:'构建与部署中',deployed:'已部署',failed:'失败'};
 const statusNames={draft:'草稿',published:'待随快照公开',hidden:'隐藏'};
 const date=(value?:string|null)=>value?new Date(value).toLocaleString('zh-CN'):'未知';
-const config={site:'正式网站地址',edge:'EdgeOne 项目地址',expires:'域名到期时间',plan:'云服务套餐',cost:'预计年度成本',backup:'最近独立备份时间',sha:'GitHub 当前提交版本'};
+const config={site:'正式网站地址',edge:'EdgeOne 项目地址',expires:'域名到期时间',plan:'云服务套餐',cost:'预计年度成本',backup:'最近独立备份时间',sha:'GitHub 当前提交版本',ai_key:'AI Key（灵石区 ai-chat）',ai_base:'AI 接口地址',ai_model:'AI 模型'};
 const message=(error:unknown)=>error instanceof Error?error.message:typeof error==='object'&&error&&'message' in error?String(error.message):String(error);
 function check<T extends {error:unknown}>(result:T):T{if(result.error)throw result.error;return result;}
 
