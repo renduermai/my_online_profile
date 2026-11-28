@@ -71,13 +71,26 @@
 .hb-journey-list li.in{opacity:1;transform:translateX(0)}
 .hb-journey-list img{width:30px;height:30px;object-fit:contain;border-radius:6px;background:#fff}
 .hb-jt{font-size:13px;font-weight:600}
-/* 10 progress ring */
-.hb-progress{width:64px;height:64px;display:block;margin:8px auto;transform:rotate(-90deg)}
-.hb-career:hover .hb-progress{animation:ringJump .7s cubic-bezier(.34,1.56,.64,1)}
-@keyframes ringJump{0%{transform:rotate(-90deg) translateY(0)}45%{transform:rotate(-90deg) translateY(-10px)}100%{transform:rotate(-90deg) translateY(0)}}
-.pb-bg{fill:none;stroke:var(--hover);stroke-width:5}
-.pb-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:126;stroke-dashoffset:38;transition:stroke-dashoffset .8s ease}
-.hb-career:hover .pb-fg{stroke-dashoffset:70}
+/* 10 career preview */
+.hb-career-path{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:space-evenly;padding:6px 0}
+.hb-career-path .career-when{font-size:13px;color:var(--muted)}
+.hb-career-path .career-role{font-size:16px;color:var(--fg);font-weight:650;line-height:1.4}
+.work-detail{display:grid;gap:18px}
+.work-entry{border-top:1px solid var(--edge);padding-top:14px}
+.work-entry header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:9px}
+.work-entry header strong{font-size:15px}
+.work-entry header span{font-size:12px;color:var(--muted)}
+.work-para{margin:0 0 7px;font-size:13px;line-height:1.75;color:var(--muted)}
+.work-para strong{color:var(--fg)}
+.career-detail{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.career-detail section{min-width:0}
+.career-detail h3{margin:0 0 14px;font-size:1.05rem}
+.career-item{padding:11px 0;border-top:1px solid var(--edge)}
+.career-item small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.career-item strong{display:block;font-size:14px;margin-bottom:6px}
+.career-item p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.career-item .career-verify{color:var(--accent);margin-top:3px}
+@media(max-width:800px){.career-detail{grid-template-columns:1fr}}
 /* 6 typewriter */
 .hb-slogan{min-height:1.5em;margin:4px 0 0;font-size:14px;color:var(--accent);font-weight:650}
 .caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
