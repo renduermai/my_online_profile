@@ -10,11 +10,22 @@ export const fields: Record<Kind,string[]> = {
  gallery:[],contact:['联系方式','微信二维码','PDF 简历'],custom:[],tools:[]
 };
 export type Translation = {title:string; summary:string; body:string; details:Record<string,string>};
-export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;position:number;category:string;date:string;cover:string;link:string;keywords?:string[];zh:Translation;en:Translation;updated_at?:string};
+export type Entry = {id:string;kind:Kind;slug:string;status:'draft'|'published'|'hidden';featured:boolean;priority?:number|null;position:number;category:string;date:string;cover:string;link:string;keywords?:string[];zh:Translation;en:Translation;updated_at?:string};
 export type Module = {id:string;kind:Kind;enabled:boolean;position:number;zh:string;en:string;description:string;description_en:string;href:string};
 export type Snapshot = {items:Entry[];modules:Module[];demo:boolean;id?:string;preview?:boolean};
 export const blankTranslation = ():Translation => ({title:'',summary:'',body:'',details:{}});
-export const blankEntry = (kind:Kind):Entry => ({id:crypto.randomUUID(),kind,slug:'',status:'draft',featured:false,position:0,category:'',date:'',cover:'',link:'',zh:blankTranslation(),en:blankTranslation()});
+export const blankEntry = (kind:Kind):Entry => ({id:crypto.randomUUID(),kind,slug:'',status:'draft',featured:false,priority:null,position:0,category:'',date:'',cover:'',link:'',zh:blankTranslation(),en:blankTranslation()});
+// 填了优先级的按数字升序排前，未填的按原排序位置排后。
+export function byPriority<T extends {priority?:number|null;position:number}>(items:T[]):T[] {
+ return [...items].sort((a,b)=>{
+  const ap=typeof a.priority==='number'&&Number.isFinite(a.priority)?a.priority:null;
+  const bp=typeof b.priority==='number'&&Number.isFinite(b.priority)?b.priority:null;
+  if(ap!==null&&bp!==null)return ap-bp||a.position-b.position;
+  if(ap!==null)return -1;
+  if(bp!==null)return 1;
+  return a.position-b.position;
+ });
+}
 export function safeLink(value:string) {
  if (value.startsWith('/release/')) return value;
  try { const url = new URL(value); return ['https:','http:','mailto:'].includes(url.protocol) ? url.href : ''; } catch { return ''; }
