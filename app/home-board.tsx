@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowUpRight,Code2,Database,Briefcase,Wrench,Bot,Mail,Table2,GraduationCap,Send,X,Settings} from 'lucide-react';
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiGithub} from 'react-icons/si';
-import {safeLink,type Entry,type Snapshot} from '../lib/schema';
+import {byPriority,safeLink,type Entry,type Snapshot} from '../lib/schema';
 import {backendUrl} from '../lib/supabase';
 import {track} from '../lib/analytics';
 import {GreetCycle} from './greet-cycle';
@@ -75,8 +75,8 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const [busy,setBusy]=useState(false);
  const rootRef=useRef<HTMLDivElement>(null);
  const t=(i:Entry)=>i[lang].title?i[lang]:i.zh;
- const journey=data.items.filter(i=>i.kind==='timeline').sort((a,b)=>a.position-b.position);
- const skills=data.items.filter(i=>i.kind==='skills').sort((a,b)=>a.position-b.position);
+ const journey=byPriority(data.items.filter(i=>i.kind==='timeline'));
+ const skills=byPriority(data.items.filter(i=>i.kind==='skills'));
 
  useEffect(()=>{const id=setInterval(()=>setGreet(g=> (g+1)%S.greet.length),2200);return()=>clearInterval(id);},[S.greet.length]);
  useEffect(()=>{setCfg(c=>({...c,base:localStorage.getItem('ai_base')||'',key:localStorage.getItem('ai_key')||'',model:localStorage.getItem('ai_model')||''}));try{setMsgs(JSON.parse(localStorage.getItem('ai_msgs')||'[]'));}catch{/*empty*/}},[]);
