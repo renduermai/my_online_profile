@@ -1,0 +1,2856 @@
+{
+  "demo": false,
+  "modules": [
+    {
+      "id": "home",
+      "kind": "home",
+      "enabled": true,
+      "position": 0,
+      "zh": "首页",
+      "en": "Home",
+      "description": "个人介绍",
+      "description_en": "Introduction",
+      "href": ""
+    },
+    {
+      "id": "timeline",
+      "kind": "timeline",
+      "enabled": true,
+      "position": 1,
+      "zh": "我的经历",
+      "en": "Experience",
+      "description": "",
+      "description_en": "",
+      "href": ""
+    },
+    {
+      "id": "skills",
+      "kind": "skills",
+      "enabled": true,
+      "position": 2,
+      "zh": "我的技能",
+      "en": "Skills",
+      "description": "",
+      "description_en": "",
+      "href": ""
+    },
+    {
+      "id": "projects",
+      "kind": "projects",
+      "enabled": true,
+      "position": 3,
+      "zh": "我的项目",
+      "en": "Projects",
+      "description": "GitHub 开源项目",
+      "description_en": "GitHub projects",
+      "href": ""
+    },
+    {
+      "id": "articles",
+      "kind": "articles",
+      "enabled": true,
+      "position": 4,
+      "zh": "我的技术文章",
+      "en": "Tech Articles",
+      "description": "微信公众号推送",
+      "description_en": "WeChat articles",
+      "href": ""
+    },
+    {
+      "id": "videos",
+      "kind": "videos",
+      "enabled": true,
+      "position": 5,
+      "zh": "我的 B 站",
+      "en": "Bilibili",
+      "description": "",
+      "description_en": "",
+      "href": ""
+    },
+    {
+      "id": "tools",
+      "kind": "tools",
+      "enabled": true,
+      "position": 6,
+      "zh": "小工具",
+      "en": "Tools",
+      "description": "",
+      "description_en": "",
+      "href": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "899bb44b-4b47-5a3b-bc76-f2cd658b8e64",
+      "kind": "home",
+      "slug": "home",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "小新",
+        "summary": "零基础转行 AI，记录学习、项目与真实思考。",
+        "body": "",
+        "details": {
+          "身份标签": "小新 · Shane"
+        }
+      },
+      "en": {
+        "title": "Shane",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7f9f0412-da57-5706-9ffb-a967e579ca62",
+      "kind": "timeline",
+      "slug": "exp-harbin",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "哈尔滨理工",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "school"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "23994d16-1c59-54f5-8d5d-0f5e81809bb6",
+      "kind": "timeline",
+      "slug": "exp-ecnu",
+      "status": "published",
+      "featured": false,
+      "position": 1,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "华东师范大学",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "university"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "f2b9ca95-fa2c-5279-b79d-22006c9323c4",
+      "kind": "timeline",
+      "slug": "exp-minglue",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "明略科技",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "company"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "150e3183-18f0-5a31-933a-8b7a30e9d676",
+      "kind": "timeline",
+      "slug": "exp-iqiyi",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "爱奇艺",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "media"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "683a4543-ed8c-5382-9eb2-ae9580b55e5f",
+      "kind": "timeline",
+      "slug": "exp-bilibili",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "bilibili",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "video"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "1e36fa14-49b0-5a01-a4cc-dc5c526b0c6a",
+      "kind": "timeline",
+      "slug": "exp-mashang",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "马上消费",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {
+          "图标": "finance"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "53dd158a-6386-5f88-a929-beaccfbd8bc7",
+      "kind": "skills",
+      "slug": "skill-sql",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "SQL",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "80"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b430bbea-d528-5ab2-8f76-0dd57f8ecf08",
+      "kind": "skills",
+      "slug": "skill-python",
+      "status": "published",
+      "featured": false,
+      "position": 1,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Python",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "70"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "666bb46f-02a7-579e-9963-7a47da977787",
+      "kind": "skills",
+      "slug": "skill-langchain",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Langchain",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "75"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ae765e88-d65a-5362-ac32-f36f161d8218",
+      "kind": "skills",
+      "slug": "skill-rag",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "RAG",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "70"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "0ce76d85-5ee1-5b43-830a-72c0dc4b448b",
+      "kind": "skills",
+      "slug": "skill-langgraph-langsmith",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Langgraph/Langsmith",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "50"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "2492b028-95ac-5d38-ac5e-a47dc01798f1",
+      "kind": "skills",
+      "slug": "skill-skill",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Skill",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "65"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "0a289cf7-551f-57a5-ac65-24296877bc6b",
+      "kind": "skills",
+      "slug": "skill-excel",
+      "status": "published",
+      "featured": false,
+      "position": 6,
+      "category": "",
+      "date": "",
+      "cover": "",
+      "link": "",
+      "zh": {
+        "title": "Excel",
+        "summary": "",
+        "body": "",
+        "details": {
+          "掌握程度": "70"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "888d59db-93b9-5b5a-88f2-69e4d1dba9ec",
+      "kind": "articles",
+      "slug": "wx-32d663af8c66c41e14264ad42b356283",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483657&idx=1&sn=32d663af8c66c41e14264ad42b356283",
+      "zh": {
+        "title": "【RAG】用 FastGPT 实现零代码 RAG",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "de480138-6c13-5255-8761-f85c527cf946",
+      "kind": "articles",
+      "slug": "wx-4a094e12c7731c5f5219406ba125952e",
+      "status": "published",
+      "featured": false,
+      "position": 1,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483677&idx=1&sn=4a094e12c7731c5f5219406ba125952e",
+      "zh": {
+        "title": "【RAG】纯手搓一个模块化的 RAG 项目",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "6b899f75-b89e-5969-86cf-9c6d477b98cc",
+      "kind": "articles",
+      "slug": "wx-230921ad570748e47b3eddcd13dbc3ba",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483687&idx=1&sn=230921ad570748e47b3eddcd13dbc3ba",
+      "zh": {
+        "title": "【RAG】bad case 分析：李彦宏 vs 周鸿祎，为啥换成周鸿祎就搜不到了？",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "798d8cc0-90d6-5a23-9fe1-3778c65c9fd8",
+      "kind": "articles",
+      "slug": "wx-aaf7ddd67c17e29a9fd54c50b3eabe48",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "tips",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483706&idx=1&sn=aaf7ddd67c17e29a9fd54c50b3eabe48",
+      "zh": {
+        "title": "【tips】如何免费用 Qoder",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "2821e31f-322b-56da-865c-a84e5464f26b",
+      "kind": "articles",
+      "slug": "wx-8584af182d836dead69e7126f837a464",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483719&idx=1&sn=8584af182d836dead69e7126f837a464",
+      "zh": {
+        "title": "【RAG】4 步跑通私有知识库问答：LangChain 模块化 RAG 极简实战与接口封装",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "5029605e-79fb-59e3-b622-7c333407757d",
+      "kind": "articles",
+      "slug": "wx-d2d74890186cade12918b94bf32f627e",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483739&idx=1&sn=d2d74890186cade12918b94bf32f627e",
+      "zh": {
+        "title": "【RAG】从单文档格式到多文档格式识别",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "8c963d05-219e-5f60-a07d-2e83a06f0132",
+      "kind": "articles",
+      "slug": "wx-919d7d52f19857c2a3ffdef093a5920b",
+      "status": "published",
+      "featured": false,
+      "position": 6,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483804&idx=1&sn=919d7d52f19857c2a3ffdef093a5920b",
+      "zh": {
+        "title": "【RAG】我发现何老师是最懂混合检索的人",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a99a15c3-04ab-5744-a7ee-cd00ca37fb70",
+      "kind": "articles",
+      "slug": "wx-0ce74271265922817352a3536149bc2c",
+      "status": "published",
+      "featured": false,
+      "position": 7,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483865&idx=1&sn=0ce74271265922817352a3536149bc2c",
+      "zh": {
+        "title": "【知识】langchain 的 3 种提示词模板",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "d03d8e02-4f8e-5e42-8144-1d3e232ca029",
+      "kind": "articles",
+      "slug": "wx-197d019db68302f660d1ddefcba88d84",
+      "status": "published",
+      "featured": false,
+      "position": 8,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483871&idx=1&sn=197d019db68302f660d1ddefcba88d84",
+      "zh": {
+        "title": "【知识】从“能看”到“能用”：LangChain 输出解析器",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7dac37a7-fc36-5d02-a069-43eeb3fb0e41",
+      "kind": "articles",
+      "slug": "wx-1b2b3f5ce861ddae1015a0f9c8b8af4e",
+      "status": "published",
+      "featured": false,
+      "position": 9,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483901&idx=1&sn=1b2b3f5ce861ddae1015a0f9c8b8af4e",
+      "zh": {
+        "title": "【知识】链的调用方式汇总",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "3409b30a-55c7-555c-9df9-5eeb1ba78018",
+      "kind": "articles",
+      "slug": "wx-df1c15215a0bcc356ef5dbacdf5b7f00",
+      "status": "published",
+      "featured": false,
+      "position": 10,
+      "category": "实战",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483919&idx=1&sn=df1c15215a0bcc356ef5dbacdf5b7f00",
+      "zh": {
+        "title": "【实战】站在管理学视角，把 AI 当流水线工人",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a5052161-6e17-527e-b916-00d318dc7366",
+      "kind": "articles",
+      "slug": "wx-e163a71d1616b841c7ba49379c5dba6a",
+      "status": "published",
+      "featured": false,
+      "position": 11,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483936&idx=1&sn=e163a71d1616b841c7ba49379c5dba6a",
+      "zh": {
+        "title": "【知识】总结网页内容，调用 API 实现有记忆问答",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "356612be-f427-5709-977c-6c2f1fa204e2",
+      "kind": "articles",
+      "slug": "wx-f0e5e1c74d150f22253ded167db8f991",
+      "status": "published",
+      "featured": false,
+      "position": 12,
+      "category": "实战",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483952&idx=1&sn=f0e5e1c74d150f22253ded167db8f991",
+      "zh": {
+        "title": "【实战】最简单的方法本地部署 Claude",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b6f58406-c0b9-5a06-9a61-9cceda24a78d",
+      "kind": "articles",
+      "slug": "wx-ce496c4c8f6b536b125aafba64f7ef26",
+      "status": "published",
+      "featured": false,
+      "position": 13,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483978&idx=1&sn=ce496c4c8f6b536b125aafba64f7ef26",
+      "zh": {
+        "title": "【知识】Document、检索器和 3 种检索方案",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "2d534906-760a-504f-888f-82f6b1f1592b",
+      "kind": "articles",
+      "slug": "wx-bab4a3f0e56498c6e8eab35454482b43",
+      "status": "published",
+      "featured": false,
+      "position": 14,
+      "category": "RAG",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247483984&idx=1&sn=bab4a3f0e56498c6e8eab35454482b43",
+      "zh": {
+        "title": "【RAG】告别手搓：模块化实现网页问答全流程",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a25a27da-582e-5a3e-b2ed-b8c8a2079dad",
+      "kind": "articles",
+      "slug": "wx-94de32ea6f158c85c59006fde6dc8b14",
+      "status": "published",
+      "featured": false,
+      "position": 15,
+      "category": "知识",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247484006&idx=1&sn=94de32ea6f158c85c59006fde6dc8b14",
+      "zh": {
+        "title": "【知识】LangChain Agent 实战：自定义工具调用、JSON 格式约束与 Gradio 前端交互",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b9e1bde1-38d8-5e77-95ca-7f07c9962c74",
+      "kind": "articles",
+      "slug": "wx-9f22bddf9ed01ad80911c3570ac04b07",
+      "status": "published",
+      "featured": false,
+      "position": 16,
+      "category": "实战",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247484020&idx=1&sn=9f22bddf9ed01ad80911c3570ac04b07",
+      "zh": {
+        "title": "【实战】最简单的方法本地部署 Claude-2.0",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "cc2909ca-fe8d-5b87-8eed-041f2aa3e45f",
+      "kind": "articles",
+      "slug": "wx-86cfa76e89e65468012b58ce293d05db",
+      "status": "published",
+      "featured": false,
+      "position": 17,
+      "category": "实战",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247484041&idx=1&sn=86cfa76e89e65468012b58ce293d05db",
+      "zh": {
+        "title": "如何让 AI 连接本地数据库查数",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c7ca3604-ccd4-573a-b62c-1794e9f2b7dc",
+      "kind": "articles",
+      "slug": "wx-5c1d5211823d34697fce2dd30e2b6792",
+      "status": "published",
+      "featured": false,
+      "position": 18,
+      "category": "PersonalAI",
+      "date": "",
+      "cover": "",
+      "link": "http://mp.weixin.qq.com/s?__biz=MzY5MjQxNTMwNQ==&mid=2247484077&idx=1&sn=5c1d5211823d34697fce2dd30e2b6792",
+      "zh": {
+        "title": "【PersonalAI】我与 codex 协作，打造出像修仙和游戏一样爽玩的人生冒险 AI 系统",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "08b13f42-a0c5-5551-9e85-bd1047706f24",
+      "kind": "videos",
+      "slug": "bv-bv189yfzje41",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV189yfzjE41/",
+      "zh": {
+        "title": "AI改变了我看工作的流程，真的夯！",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV189yfzjE41"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "6268bdc9-f303-582f-be3f-9a6c076122f9",
+      "kind": "videos",
+      "slug": "bv-bv1tmbk6gewj",
+      "status": "published",
+      "featured": false,
+      "position": 1,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1tmbk6GEWj/",
+      "zh": {
+        "title": "从港乐的代入感，聊聊大脑隐秘的运行机制",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1tmbk6GEWj"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "bb2534a0-ce83-5b41-82ec-c609dbcd9710",
+      "kind": "videos",
+      "slug": "bv-bv1nrte6kerp",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1nrTE6kErp/",
+      "zh": {
+        "title": "受害者思维，是如何影响你学习和转行AI 的",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1nrTE6kErp"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b602e4ae-b668-535f-8644-b11a07808605",
+      "kind": "videos",
+      "slug": "bv-bv1nttq6nece",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1NtTq6NEce/",
+      "zh": {
+        "title": "邪修学 AI：租电脑转行 AI 第 42 天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1NtTq6NEce"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "2f32ab55-8573-5c23-a47e-97b78da5f3ed",
+      "kind": "videos",
+      "slug": "bv-bv1hvkx6decg",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1hvKX6DEcG/",
+      "zh": {
+        "title": "手把手教，docker 文件哪些需要备份",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1hvKX6DEcG"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c907bb6b-1d7b-5184-b021-1a4eebc0cba3",
+      "kind": "videos",
+      "slug": "bv-bv18qkx6jecg",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV18qKX6JEcg/",
+      "zh": {
+        "title": "WSL2+docker 部署dify，能踩的坑都在这里了",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV18qKX6JEcg"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "49340796-9750-5204-bd74-a331971fde82",
+      "kind": "videos",
+      "slug": "bv-bv1yqtu6wec3",
+      "status": "published",
+      "featured": false,
+      "position": 6,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1yqTu6WEC3/",
+      "zh": {
+        "title": "Docker 把 c 盘挤爆了，下载还慢，一招教你解决",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1yqTu6WEC3"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a9ebb96a-25c7-57a4-ac3b-b7ffc717a111",
+      "kind": "videos",
+      "slug": "bv-bv1s97h64egf",
+      "status": "published",
+      "featured": false,
+      "position": 7,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1S97H64EGf/",
+      "zh": {
+        "title": "贵有贵的道理记录转行 AI 第 39 天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1S97H64EGf"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ab04fb0d-d9ee-59f3-a539-af9500be578f",
+      "kind": "videos",
+      "slug": "bv-bv1ko7l6ceyw",
+      "status": "published",
+      "featured": false,
+      "position": 8,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1ko7L6cEyW/",
+      "zh": {
+        "title": "win11 没c盘权限就这么办",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1ko7L6cEyW"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a3902c40-90d9-51cb-a837-b33bb7f36148",
+      "kind": "videos",
+      "slug": "bv-bv196jo6fehr",
+      "status": "published",
+      "featured": false,
+      "position": 9,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV196jo6FEHr/",
+      "zh": {
+        "title": "有扣子为啥还要装 Dify？四步即可装好dify",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV196jo6FEHr"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "00648b80-9630-5873-a8bb-bee037752b5b",
+      "kind": "videos",
+      "slug": "bv-bv1gsjd6hecg",
+      "status": "published",
+      "featured": false,
+      "position": 10,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1gsjd6HEcG/",
+      "zh": {
+        "title": "亚马逊云科技峰会Agent讲座Token 爆炸，可视化agent推理转行AI 第 35 天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1gsjd6HEcG"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "136d579b-cfde-5f0c-b363-92fb43294ce8",
+      "kind": "videos",
+      "slug": "bv-bv1jnjd6nemx",
+      "status": "published",
+      "featured": false,
+      "position": 11,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1JNjd6NEmX/",
+      "zh": {
+        "title": "安装 doker 还是得用 win11 专业版转行AI 第 35 天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1JNjd6NEmX"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "897175c7-477c-520c-8f28-041caf80f43b",
+      "kind": "videos",
+      "slug": "bv-bv1vljd6terv",
+      "status": "published",
+      "featured": false,
+      "position": 12,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1vLjd6tErv/",
+      "zh": {
+        "title": "AI 转行第 34 天安装 docker",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1vLjd6tErv"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "60a09002-1697-576f-ae86-d3ac4fc8a770",
+      "kind": "videos",
+      "slug": "bv-bv1wvja6repf",
+      "status": "published",
+      "featured": false,
+      "position": 13,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1WVja6rEpf/",
+      "zh": {
+        "title": "机场为啥这么多AI广告？",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1WVja6rEpf"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "4d214a8c-53a1-589f-98ea-7f172fe6e3d6",
+      "kind": "videos",
+      "slug": "bv-bv1hyjg6ue5u",
+      "status": "published",
+      "featured": false,
+      "position": 14,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1HyjG6UE5U/",
+      "zh": {
+        "title": "琢磨事情，而不是琢磨情绪和人",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1HyjG6UE5U"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "d8be6ce7-f6b5-53a9-b181-a3998edba88c",
+      "kind": "videos",
+      "slug": "bv-bv1xbjn61epx",
+      "status": "published",
+      "featured": false,
+      "position": 15,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1XbjN61Epx/",
+      "zh": {
+        "title": "转行AI第3️⃣1️⃣天Docker，混合检索",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1XbjN61Epx"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "6f5bdc84-b7ec-5c21-a359-29ebf45ddeaa",
+      "kind": "videos",
+      "slug": "bv-bv141jn61exh",
+      "status": "published",
+      "featured": false,
+      "position": 16,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV141JN61EXH/",
+      "zh": {
+        "title": "转行AI第3️⃣0️⃣天向量数据库，搜索方法KNN，IVF，HNSW",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV141JN61EXH"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "df43360c-c45c-533c-b78a-a90f5a7c53f5",
+      "kind": "videos",
+      "slug": "bv-bv1c3jw6xe8o",
+      "status": "published",
+      "featured": false,
+      "position": 17,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1c3JW6XE8o/",
+      "zh": {
+        "title": "沙丘的AI隐喻：巴特勒圣战早已暗示终局",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1c3JW6XE8o"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7ba97882-0c8c-5112-83a6-91f064919d4b",
+      "kind": "videos",
+      "slug": "bv-bv1ikjv6senk",
+      "status": "published",
+      "featured": false,
+      "position": 18,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1ikJV6SEnK/",
+      "zh": {
+        "title": "转行AI第2️⃣8️⃣天A2A，MCP，RAG代码感悟：靠谱感，每个任务都超出预期",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1ikJV6SEnK"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "eb948bd5-734e-5d2b-a941-9318bde8fcba",
+      "kind": "videos",
+      "slug": "bv-bv16aez6bev6",
+      "status": "published",
+      "featured": false,
+      "position": 19,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV16aEz6bEV6/",
+      "zh": {
+        "title": "转行AI第2️⃣7️⃣天文档切分的4种方式，感觉最近有点进入倦怠期了，怎么办",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV16aEz6bEV6"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "78376914-ca35-5792-8f21-8e8d77d28f45",
+      "kind": "videos",
+      "slug": "bv-bv1e4ez61exd",
+      "status": "published",
+      "featured": false,
+      "position": 20,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1E4EZ61EXd/",
+      "zh": {
+        "title": "AI是认知变现的杠杆",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1E4EZ61EXd"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "5e078984-75fa-5869-bf10-343d6e642497",
+      "kind": "videos",
+      "slug": "bv-bv1jae26keau",
+      "status": "published",
+      "featured": false,
+      "position": 21,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1jaE26kEau/",
+      "zh": {
+        "title": "转行AI第2️⃣5️⃣天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1jaE26kEau"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "5c51c55e-f589-52fb-9680-4c12a8d853e4",
+      "kind": "videos",
+      "slug": "bv-bv1kkek6medx",
+      "status": "published",
+      "featured": false,
+      "position": 22,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1kKEK6MEDX/",
+      "zh": {
+        "title": "值得拥有！史上最简单的RAG上手实战",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1kKEK6MEDX"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "07c203aa-0db7-5bf2-87a8-693640d64d1c",
+      "kind": "videos",
+      "slug": "bv-bv1kkek6mekr",
+      "status": "published",
+      "featured": false,
+      "position": 23,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1kKEK6MEkr/",
+      "zh": {
+        "title": "一个超绝案例",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1kKEK6MEkr"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "4008dfca-c8a3-55cb-8b54-a935c199ea10",
+      "kind": "videos",
+      "slug": "bv-bv14zek61en1",
+      "status": "published",
+      "featured": false,
+      "position": 24,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV14zEK61EN1/",
+      "zh": {
+        "title": "做了这三点，AI 有投资品味了！",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV14zEK61EN1"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "1495cffd-c4b5-5ad8-9364-3bb11b517f42",
+      "kind": "videos",
+      "slug": "bv-bv1bhex6xexh",
+      "status": "published",
+      "featured": false,
+      "position": 25,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1BhEx6XExH/",
+      "zh": {
+        "title": "prompt：我当时确实是不舒服了",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1BhEx6XExH"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "1ad440bf-f673-551d-acff-d2fabbc7c592",
+      "kind": "videos",
+      "slug": "bv-bv1br726ke5w",
+      "status": "published",
+      "featured": false,
+      "position": 26,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Br726kE5W/",
+      "zh": {
+        "title": "妈呀大姐！api就像话费，竟然还会欠费！！",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Br726kE5W"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c9955d18-2f2c-58ff-b631-7c8dbcb95e73",
+      "kind": "videos",
+      "slug": "bv-bv1m3ea6tejz",
+      "status": "published",
+      "featured": false,
+      "position": 27,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1m3EA6TEJZ/",
+      "zh": {
+        "title": "转行AI第2️⃣1️⃣天财报分析项目",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1m3EA6TEJZ"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "2246ea63-e131-50ce-ba17-d98ba44f571a",
+      "kind": "videos",
+      "slug": "bv-bv1ty7x6gedb",
+      "status": "published",
+      "featured": false,
+      "position": 28,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1tY7X6GEDb/",
+      "zh": {
+        "title": "转行AI第2️⃣0️⃣天langgraph工具调用，人机交互，子图",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1tY7X6GEDb"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "4ee74576-e298-5044-92c8-72bd7ef3fb75",
+      "kind": "videos",
+      "slug": "bv-bv1kxv669es3",
+      "status": "published",
+      "featured": false,
+      "position": 29,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1kxV669ES3/",
+      "zh": {
+        "title": "转行AI第1️⃣9️⃣天langgraph高级特性",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1kxV669ES3"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "0d58b224-ecec-57a1-af65-8c976fdf26f6",
+      "kind": "videos",
+      "slug": "bv-bv1kgvf6jeze",
+      "status": "published",
+      "featured": false,
+      "position": 30,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1KGVf6jEzE/",
+      "zh": {
+        "title": "转行AI第1️⃣8️⃣天pandas基础Reducer规约器",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1KGVf6jEzE"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "584425c5-cb12-5aa7-a0a8-845c8d35a598",
+      "kind": "videos",
+      "slug": "bv-bv18rvq6eeco",
+      "status": "published",
+      "featured": false,
+      "position": 31,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV18RVQ6eEco/",
+      "zh": {
+        "title": "转行AI第1️⃣7️⃣天pandas基础（力扣）",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV18RVQ6eEco"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "e3eb339b-cded-555a-b4e8-dbb0ad7ce82a",
+      "kind": "videos",
+      "slug": "bv-bv13yvl6vebb",
+      "status": "published",
+      "featured": false,
+      "position": 32,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV13yVL6vEbb/",
+      "zh": {
+        "title": "转行AI第1️⃣6️⃣天pandas基础",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV13yVL6vEbb"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "26966b73-e5b5-5d19-a03a-ea8afa61929a",
+      "kind": "videos",
+      "slug": "bv-bv1etva6nede",
+      "status": "published",
+      "featured": false,
+      "position": 33,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1etVa6nEdE/",
+      "zh": {
+        "title": "转行AI第1️⃣5️⃣天text2SQL代码，schema",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1etVa6nEdE"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "34e4023b-d6b0-5b44-9836-00832db1492a",
+      "kind": "videos",
+      "slug": "bv-bv1zsgu6yep1",
+      "status": "published",
+      "featured": false,
+      "position": 34,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1ZsGU6YEP1/",
+      "zh": {
+        "title": "转行AI第1️⃣4️⃣天",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1ZsGU6YEP1"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ac9006b8-4684-52ea-b9c7-d932243464e9",
+      "kind": "videos",
+      "slug": "bv-bv1osgu6yem4",
+      "status": "published",
+      "featured": false,
+      "position": 35,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1osGU6YEm4/",
+      "zh": {
+        "title": "稳稳接住豆包",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1osGU6YEm4"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "f03565db-8282-5f19-8379-cd7c6520187d",
+      "kind": "videos",
+      "slug": "bv-bv1jmvn6jeiy",
+      "status": "published",
+      "featured": false,
+      "position": 36,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1JMVN6JEiY/",
+      "zh": {
+        "title": "vibecoding 只是个玩具，落地离不开工程化",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1JMVN6JEiY"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "929650b0-672d-553e-bd23-dd815a492120",
+      "kind": "videos",
+      "slug": "bv-bv1jpgf6zefk",
+      "status": "published",
+      "featured": false,
+      "position": 37,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1jPGf6ZEFk/",
+      "zh": {
+        "title": "转行AI第1️⃣2️⃣天typedict和pydantic的写法区别",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1jPGf6ZEFk"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "1bfa0663-16b7-5c0d-a459-a9dc7be5631a",
+      "kind": "videos",
+      "slug": "bv-bv1engh6heub",
+      "status": "published",
+      "featured": false,
+      "position": 38,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1enGH6HEUB/",
+      "zh": {
+        "title": "手把手教最基础的langgraph 代码",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1enGH6HEUB"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "46373d36-bec0-5e75-bfdd-8f643185e7ec",
+      "kind": "videos",
+      "slug": "bv-bv1k2gq6seqr",
+      "status": "published",
+      "featured": false,
+      "position": 39,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1K2Gq6SEQr/",
+      "zh": {
+        "title": "转行AI第🔟天初识langgraph",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1K2Gq6SEQr"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "8ba8d945-012f-5ad2-bb9d-8686c25c0ed7",
+      "kind": "videos",
+      "slug": "bv-bv1btgh6bexu",
+      "status": "published",
+      "featured": false,
+      "position": 40,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1btGh6BEXu/",
+      "zh": {
+        "title": "Agent的两个思考框架",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1btGh6BEXu"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "338f25ac-8f6c-5c88-b54e-e8771bba2762",
+      "kind": "videos",
+      "slug": "bv-bv1flly6kekn",
+      "status": "published",
+      "featured": false,
+      "position": 41,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1FLLY6KEkN/",
+      "zh": {
+        "title": "学到类了",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1FLLY6KEkN"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "859c454e-b6b7-5c2e-b70d-852940bb439c",
+      "kind": "videos",
+      "slug": "bv-bv1mllr6metc",
+      "status": "published",
+      "featured": false,
+      "position": 42,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1MLLr6METC/",
+      "zh": {
+        "title": "当我开始思考AI和点菜的关联..",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1MLLr6METC"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7d7c39ea-6000-51d0-ad01-306a989a0a0f",
+      "kind": "videos",
+      "slug": "bv-bv19ela66ehk",
+      "status": "published",
+      "featured": false,
+      "position": 43,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV19eLA66EhK/",
+      "zh": {
+        "title": "转行AI第6️⃣天包和模块",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV19eLA66EhK"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "8bd07c18-332e-54ea-b470-53d2f317b94f",
+      "kind": "videos",
+      "slug": "bv-bv1vblh6oenb",
+      "status": "published",
+      "featured": false,
+      "position": 44,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1VbLH6oEnB/",
+      "zh": {
+        "title": "转行AI第5️⃣天函数递归，列表推导式",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1VbLH6oEnB"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7717de06-16ec-5503-90d9-4f9d8b9ce04d",
+      "kind": "videos",
+      "slug": "bv-bv12tl56zeit",
+      "status": "published",
+      "featured": false,
+      "position": 45,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV12TL56ZEit/",
+      "zh": {
+        "title": "今天学了函数递归，列表推导式",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV12TL56ZEit"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "5e39c9b0-e0d1-597e-9f12-c2c962bdf4dd",
+      "kind": "videos",
+      "slug": "bv-bv1jf5b67e6j",
+      "status": "published",
+      "featured": false,
+      "position": 46,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Jf5B67E6j/",
+      "zh": {
+        "title": "转行AI第3️⃣天 不知道在燃什么",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Jf5B67E6j"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ca428031-ccbf-5651-9095-e683056de89c",
+      "kind": "videos",
+      "slug": "bv-bv1ds5r6yeov",
+      "status": "published",
+      "featured": false,
+      "position": 47,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Ds5R6yEoV/",
+      "zh": {
+        "title": "转行AI第2️⃣天AI发展很像考驾照🚗",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Ds5R6yEoV"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c19628d6-7c47-51ae-a961-2ecd07e73513",
+      "kind": "videos",
+      "slug": "bv-bv1to526demc",
+      "status": "published",
+      "featured": false,
+      "position": 48,
+      "category": "小新的转行日记",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1to526DEMC/",
+      "zh": {
+        "title": "第一天学了函数的作用域，嵌套和闭包",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1to526DEMC"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c3d94f0f-7412-5eca-8f3d-fcb06a9a1184",
+      "kind": "videos",
+      "slug": "bv-bv13t4y1d7tc",
+      "status": "published",
+      "featured": false,
+      "position": 49,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV13T4y1d7Tc/",
+      "zh": {
+        "title": "感谢冬奥会官方为考研er送来小作文模板",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV13T4y1d7Tc"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "3fe63f6a-3fdd-5908-8f2c-078dd93468c6",
+      "kind": "videos",
+      "slug": "bv-bv1xx4y1m79c",
+      "status": "published",
+      "featured": false,
+      "position": 50,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1XX4y1M79c/",
+      "zh": {
+        "title": "计算机网络期末考试必考计算题--CRC循环冗余码计算（只看这个视频就够了！！！）",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1XX4y1M79c"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "c08f279b-e0dc-588b-a9db-09b52c4d4eae",
+      "kind": "videos",
+      "slug": "bv-bv1cq4y1s7k1",
+      "status": "published",
+      "featured": false,
+      "position": 51,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Cq4y1S7k1/",
+      "zh": {
+        "title": "【决策树算法1】ID3算法 数据挖掘 期末考试 计算题 详细步骤讲解",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Cq4y1S7k1"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "63eb6a3e-4be2-557e-a407-1c4b584a817f",
+      "kind": "videos",
+      "slug": "bv-bv1ga411f7yi",
+      "status": "published",
+      "featured": false,
+      "position": 52,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1ga411F7yi/",
+      "zh": {
+        "title": "系统工程期末考试计算题04：（例1）由可达矩阵写递阶结构模型ISM 教材课后题",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1ga411F7yi"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "bd0b26d3-7d46-529d-af2d-78515ec62a31",
+      "kind": "videos",
+      "slug": "bv-bv1jy4y1q7vj",
+      "status": "published",
+      "featured": false,
+      "position": 53,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Jy4y1q7Vj/",
+      "zh": {
+        "title": "系统工程期末考试计算题02：层次分析法（和积法）",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Jy4y1q7Vj"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a0eac655-2881-564f-a100-2c70acb19e78",
+      "kind": "videos",
+      "slug": "bv-bv1fx4y1a75f",
+      "status": "published",
+      "featured": false,
+      "position": 54,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1fX4y1A75f/",
+      "zh": {
+        "title": "数据挖掘期末必考计算题之FP growth，看这个就过了",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1fX4y1A75f"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "a31e699f-81c0-52a4-b5ea-024761e23e09",
+      "kind": "videos",
+      "slug": "bv-bv1va411a7aq",
+      "status": "published",
+      "featured": false,
+      "position": 55,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1VA411A7AQ/",
+      "zh": {
+        "title": "【决策树算法2】C4.5算法 数据挖掘 期末考试 计算题 详细步骤讲解",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1VA411A7AQ"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ea290118-c81e-52c3-b752-5d4f02958af6",
+      "kind": "videos",
+      "slug": "bv-bv1bt411q7tb",
+      "status": "published",
+      "featured": false,
+      "position": 56,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1bT411Q7Tb/",
+      "zh": {
+        "title": "当微信群接入chatgpt，群消息炸了",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1bT411Q7Tb"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b475e32d-6182-57d8-a819-80040bb36def",
+      "kind": "videos",
+      "slug": "bv-bv1cl4y1v76m",
+      "status": "published",
+      "featured": false,
+      "position": 57,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1cL4y1v76m/",
+      "zh": {
+        "title": "【决策树算法3】CART算法 数据挖掘 期末考试 计算题 详细步骤讲解",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1cL4y1v76m"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "590c50dc-b379-57f2-83ed-8a0b47f7ccf1",
+      "kind": "videos",
+      "slug": "bv-bv13g411l71w",
+      "status": "published",
+      "featured": false,
+      "position": 58,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV13g411L71W/",
+      "zh": {
+        "title": "【决策树算法4】朴素贝叶斯算法 数据挖掘 期末考试 计算题 详细步骤讲解",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV13g411L71W"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "d8a32e2a-54aa-5dae-9c3a-59341b259a0b",
+      "kind": "videos",
+      "slug": "bv-bv1ld4y1x73c",
+      "status": "published",
+      "featured": false,
+      "position": 59,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1LD4y1X73c/",
+      "zh": {
+        "title": "系统工程期末考试计算题03：层次分析法2（方根法）",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1LD4y1X73c"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "be53f4bb-8e8d-5d9f-84f5-16910a820e0e",
+      "kind": "videos",
+      "slug": "bv-bv1ky4y1q7mx",
+      "status": "published",
+      "featured": false,
+      "position": 60,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1ky4y1q7Mx/",
+      "zh": {
+        "title": "系统工程期末考试计算题05：（例2）由可达矩阵写递阶结构模型ISM 教材课后题",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1ky4y1q7Mx"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "f340d0df-de80-5e6e-8644-cc40f79354b4",
+      "kind": "videos",
+      "slug": "bv-bv1ar4y1c7rl",
+      "status": "published",
+      "featured": false,
+      "position": 61,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Ar4y1c7RL/",
+      "zh": {
+        "title": "系统工程期末计算题01：一次移动平均和二次移动平均",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Ar4y1c7RL"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "808ff939-ac44-5ee5-8639-4b210d7e9e53",
+      "kind": "videos",
+      "slug": "bv-bv1qf4y1i7cb",
+      "status": "published",
+      "featured": false,
+      "position": 62,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1Qf4y1i7CB/",
+      "zh": {
+        "title": "用excel做堆积柱状图和折线图的组合图",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1Qf4y1i7CB"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "0c0db0bf-bbd7-51db-b5ab-562df02bad9f",
+      "kind": "videos",
+      "slug": "bv-bv1h5411v7pt",
+      "status": "published",
+      "featured": false,
+      "position": 63,
+      "category": "空城计算器",
+      "date": "",
+      "cover": "",
+      "link": "https://www.bilibili.com/video/BV1h5411V7pt/",
+      "zh": {
+        "title": "数据库作业--如何判断分解是否具有无损连接性？",
+        "summary": "",
+        "body": "",
+        "details": {
+          "BV号": "BV1h5411V7pt"
+        }
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "9e601bf6-d33c-5f1d-94c3-ce82bf8ce471",
+      "kind": "projects",
+      "slug": "gh-my-online-profile",
+      "status": "published",
+      "featured": false,
+      "position": 0,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/my_online_profile",
+      "zh": {
+        "title": "my_online_profile",
+        "summary": "my online profile, backup",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "71c042cf-84ed-56f7-9db4-b68f84c36d11",
+      "kind": "projects",
+      "slug": "gh-life-adventure",
+      "status": "published",
+      "featured": false,
+      "position": 1,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/life_adventure",
+      "zh": {
+        "title": "life_adventure",
+        "summary": "把你的人生当成一场冒险游戏吧（对应公众号【PersonalAI】人生冒险 AI 系统）",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b43686ec-9b5d-5646-aceb-dcedc77cae8c",
+      "kind": "projects",
+      "slug": "gh-job-decision-copilot",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/Job-Decision-Copilot",
+      "zh": {
+        "title": "Job-Decision-Copilot",
+        "summary": "把招聘截图或 CSV/Excel 岗位表自动变成带 1–5 分推荐、证据原文和卡点解法的可追溯 Excel；先识别真实职责，再按红线与偏好排序，给出两周内最值得提升的技能；支持断点续跑、自动去重、多文件拆分汇总。",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "89ffb381-68b0-5bb8-a239-6918068c26ce",
+      "kind": "projects",
+      "slug": "gh-antifragile-multi-agent-system",
+      "status": "published",
+      "featured": false,
+      "position": 3,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/Antifragile-Multi-Agent-System-",
+      "zh": {
+        "title": "Antifragile-Multi-Agent-System-",
+        "summary": "观察世界 → 发现异常 → 积累证据 → 推演事件 → 判断市场有没有低估 → 计算期权赔率 → 给出模拟决策 → 持续跟踪退出 → 历史复盘",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "8eb5e5d5-9b6f-5a9b-ad71-ed6bbb93e2b1",
+      "kind": "projects",
+      "slug": "gh-boss-ocr",
+      "status": "published",
+      "featured": false,
+      "position": 4,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/boss_OCR",
+      "zh": {
+        "title": "boss_OCR",
+        "summary": "把招聘截图直接批量给 AI，完成文字识别和初筛，节约求职时间与决策成本",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ccef23c0-2138-555c-814d-60dc61d262a5",
+      "kind": "projects",
+      "slug": "gh-mp3-to-txt",
+      "status": "published",
+      "featured": false,
+      "position": 5,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/mp3_to_txt",
+      "zh": {
+        "title": "mp3_to_txt",
+        "summary": "音频转逐字稿工具（腾讯云 ASR + Gradio）",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "cb467546-e06f-5dc8-a199-a25e9e24400e",
+      "kind": "projects",
+      "slug": "gh-simple-claude",
+      "status": "published",
+      "featured": false,
+      "position": 6,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/simple_claude",
+      "zh": {
+        "title": "simple_claude",
+        "summary": "you can use claude or GPT on your computer without vpn. AI's answers will contain chat history（对应公众号【实战】最简单的方法本地部署 Claude 系列）",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "67b94d5f-5df6-5134-a34e-a3032835b964",
+      "kind": "projects",
+      "slug": "gh-langchain-e-customer-service",
+      "status": "published",
+      "featured": false,
+      "position": 7,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/langchain-E-customer-service",
+      "zh": {
+        "title": "langchain-E-customer-service",
+        "summary": "LangChain 电商智能客服项目，对应公众号【实战】站在管理学视角，把 AI 当流水线工人",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ef284355-2dad-51a3-90ab-99f098bc31ef",
+      "kind": "projects",
+      "slug": "gh-rag-chromadb",
+      "status": "published",
+      "featured": false,
+      "position": 8,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/RAG-ChromaDB",
+      "zh": {
+        "title": "RAG-ChromaDB",
+        "summary": "基于 ChromaDB + 阿里云百炼通义千问的 RAG 问答系统；含 v1.0～v1.5 多版本分支（手搓模块化、LangChain 重构、多格式、BM25 混合检索），对应公众号 RAG 系列多篇文章",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "b09f16c4-6ada-580e-8205-e0a3ab8f1df7",
+      "kind": "projects",
+      "slug": "gh-ai-video-creation-rag",
+      "status": "published",
+      "featured": false,
+      "position": 9,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/AI-video-creation-RAG",
+      "zh": {
+        "title": "AI-video-creation-RAG",
+        "summary": "AI 自动生成视频创作 RAG 知识库问答系统",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "3b0c5d35-21b7-5cdb-8a3d-a420ba6298b5",
+      "kind": "projects",
+      "slug": "gh-git",
+      "status": "published",
+      "featured": false,
+      "position": 10,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/git",
+      "zh": {
+        "title": "git",
+        "summary": "",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "ff450545-0628-5925-9f09-ff3028bc9fc0",
+      "kind": "projects",
+      "slug": "gh-item",
+      "status": "published",
+      "featured": false,
+      "position": 11,
+      "category": "GitHub",
+      "date": "",
+      "cover": "",
+      "link": "https://github.com/renduermai/-",
+      "zh": {
+        "title": "-",
+        "summary": "nothing special",
+        "body": "",
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    }
+  ]
+}
