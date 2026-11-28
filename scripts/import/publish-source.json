@@ -466,7 +466,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "FastGPT",
+        "RAG",
+        "零代码"
+      ]
     },
     {
       "id": "de480138-6c13-5255-8761-f85c527cf946",
@@ -490,7 +495,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "ChromaDB",
+        "RAG"
+      ]
     },
     {
       "id": "6b899f75-b89e-5969-86cf-9c6d477b98cc",
@@ -514,7 +524,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "混合检索",
+        "RAG",
+        "bad case"
+      ]
     },
     {
       "id": "798d8cc0-90d6-5a23-9fe1-3778c65c9fd8",
@@ -538,7 +553,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Qoder",
+        "PyCharm",
+        "阿里云百炼"
+      ]
     },
     {
       "id": "2821e31f-322b-56da-865c-a84e5464f26b",
@@ -562,7 +582,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "RAG",
+        "私有知识库"
+      ]
     },
     {
       "id": "5029605e-79fb-59e3-b622-7c333407757d",
@@ -586,7 +611,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "OCR",
+        "多格式文档"
+      ]
     },
     {
       "id": "8c963d05-219e-5f60-a07d-2e83a06f0132",
@@ -610,7 +640,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "BM25",
+        "混合检索",
+        "RAG"
+      ]
     },
     {
       "id": "a99a15c3-04ab-5744-a7ee-cd00ca37fb70",
@@ -634,7 +669,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "PromptTemplate",
+        "FewShot"
+      ]
     },
     {
       "id": "d03d8e02-4f8e-5e42-8144-1d3e232ca029",
@@ -658,7 +698,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "输出解析器",
+        "Pydantic"
+      ]
     },
     {
       "id": "7dac37a7-fc36-5d02-a069-43eeb3fb0e41",
@@ -682,7 +727,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "LCEL",
+        "链调用"
+      ]
     },
     {
       "id": "3409b30a-55c7-555c-9df9-5eeb1ba78018",
@@ -706,7 +756,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "LCEL",
+        "智能客服"
+      ]
     },
     {
       "id": "a5052161-6e17-527e-b916-00d318dc7366",
@@ -730,7 +785,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "API",
+        "记忆问答",
+        "网页总结"
+      ]
     },
     {
       "id": "356612be-f427-5709-977c-6c2f1fa204e2",
@@ -754,7 +814,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Claude",
+        "Docker",
+        "Redis"
+      ]
     },
     {
       "id": "b6f58406-c0b9-5a06-9a61-9cceda24a78d",
@@ -778,7 +843,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Document",
+        "检索器",
+        "RAG"
+      ]
     },
     {
       "id": "2d534906-760a-504f-888f-82f6b1f1592b",
@@ -802,7 +872,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "RAG",
+        "网页问答"
+      ]
     },
     {
       "id": "a25a27da-582e-5a3e-b2ed-b8c8a2079dad",
@@ -826,7 +901,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "LangChain",
+        "Agent",
+        "Gradio"
+      ]
     },
     {
       "id": "b9e1bde1-38d8-5e77-95ca-7f07c9962c74",
@@ -850,7 +930,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Claude",
+        "Redis",
+        "本地部署"
+      ]
     },
     {
       "id": "cc2909ca-fe8d-5b87-8eed-041f2aa3e45f",
@@ -874,7 +959,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Text2SQL",
+        "数据库",
+        "AI查数"
+      ]
     },
     {
       "id": "c7ca3604-ccd4-573a-b62c-1794e9f2b7dc",
@@ -898,7 +988,12 @@
         "summary": "",
         "body": "",
         "details": {}
-      }
+      },
+      "keywords": [
+        "Codex",
+        "PersonalAI",
+        "人生冒险"
+      ]
     },
     {
       "id": "08b13f42-a0c5-5551-9e85-bd1047706f24",
