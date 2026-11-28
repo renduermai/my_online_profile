@@ -43,8 +43,8 @@
 ## 6 · 测试与 GitHub 备份 · 源码已备份，云端检查受阻
 
 - 文件 `.github/workflows/check.yml`、`RECOVERY.md`。Node.js 22、Next.js 16.4.6 生产静态构建、TypeScript、3 项单元测试、依赖审计和本地浏览器验证通过。确认真实环境文件、备份、快照与媒体目录被 Git 忽略。
-- Git HTTPS 推送连接被重置，已使用授权的 GitHub API 备份全部源码并核对 Git 文件树。初始完整代码提交为 `1862a10ba33b196b8b4312c543e194e08a2119dd`。
-- GitHub Actions 的首次 Verify source Job 未分配运行器。注释指向账户 Billing & plans 的付款或支出限制。云端检查和自动发布需账户状态恢复或选择 Makers 原生构建途径。 [GitHub Actions 运行记录](https://github.com/renduermai/my_online_profile/actions/runs/46017008601)
+- Git HTTPS 推送连接被重置，已使用授权的 GitHub API 备份全部源码并核对 Git 文件树。初始完整代码提交为 `1862a10ba33b196b8b4312c543e194e08a2119dd`。2026-11-28 08:55 HTTPS 推送恢复，`cf39c7d` 已到 `origin/main`。
+- GitHub Actions 的首次 Verify source Job 未分配运行器。注释指向账户 Billing & plans 的付款或支出限制。云端检查和自动发布需账户状态恢复或选择 Makers 原生构建途径。2026-11-28 推送后新运行 `46090449691` 仍为 failure，`runner_id=0` 且 steps 为空，限制未解除。 [GitHub Actions 运行记录](https://github.com/renduermai/my_online_profile/actions/runs/46017008601)
 - 恢复步骤已记录，尚未用真实数据完成备份恢复演练。
 - 下一阶段模型建议 GPT-6.2 High。
 
@@ -56,20 +56,32 @@
 - 若 GitHub Actions 的账户限制持续，可先使用免费计划直接上传经过审核的静态包，或选用 Makers 的 Git 导入及部署 Webhook。采用第二条路径时，仍需接入构建期快照和部署结果回写并完成验证。
 - 下一阶段模型建议 GPT-5.3-Codex Medium。
 
-## 8 · 域名、HTTPS 与地区验收 · 等待正式上线确认
+## 8 · 域名、HTTPS 与地区验收 · 域名与 HTTPS 已生效，设备验收待测
 
-- sitemap、robots、favicon 与分享图已生成。域名、重定向、证书、实际分享预览及大陆运营商无 VPN 访问需要验收。
-- 需要域名购买及审核完成后按控制台分配的实际 DNS 值验证。正式公开发布前请确认内容及授权。
-- 设备验收还需测试手机、桌面和微信浏览器，记录实际网络条件与结果。
+- sitemap、robots、favicon 与分享图已生成。实际分享预览及大陆运营商无 VPN 访问仍需验收。
+- 2026-11-28 已在 EdgeOne Makers 添加主域名 `myrenduermai.com`。完成 TXT 归属验证（Host `edgeonereclaim`）和 CNAME 指向 `myrenduermai.com.pages.dnsoe7.com`；免费证书状态 Deployed（RSA 2048，2027-02-26 到期，到期前 15 天自动续期），Force HTTPS 已开 301。
+- 本机外部验证：`https://myrenduermai.com/` 返回 200 且标题为「renduermai · 个人作品集」；`http://` 返回 301 到 HTTPS；`/admin/` 返回 200；robots 仅禁 `/admin/` 并给出正式 sitemap；首页无占位或草稿横幅。线上仍是空白预览包，未含演示内容和草稿作品。
+- 2026-11-28 已在 GitHub Actions Variables 设置 `NEXT_PUBLIC_SITE_URL=https://myrenduermai.com`。`edgeone.json` 加入 `$wwwhost` → `$host` 的 301 规则，并基于已验证的空白静态包生成 `outputs/www-redirect-deploy.zip`。用户已在 EdgeOne 添加 `www.myrenduermai.com`、DNSPod 加 `www` CNAME → `www.myrenduermai.com.pages.dnsoe7.com`，并重新上传该静态包。
+- 外部验证：`https://www.myrenduermai.com/` 返回 301 且 Location 为主域名，`https://myrenduermai.com/` 仍为 200。域名跳转链路完成。
+- Supabase Auth URL Configuration 已填 Site URL `https://myrenduermai.com` 和 Redirect URL `https://myrenduermai.com/**`，站主已在正式地址用真实管理员账号登录后台，Auth 回调链路可用。设备验收还需测试手机、桌面和微信浏览器，记录实际网络条件与结果。
 
 ## 云端接入跟进
 
 - 已将用户提供的 Publishable Key 和项目 URL 写入 Git 忽略的本地环境。远程 Supabase Auth Settings 返回 HTTP 200，Email Provider 已启用，公开注册仍开启。
 - 匿名接口查不到 `profile_entries`、`profile_is_admin` 与私有桶，需要在授权控制台核实和应用迁移。配置后的本地静态构建、TypeScript 和 3 项快照测试通过，后台页返回 HTTP 200。
-- 用户确认域名审核通过。公开 DNS 返回 DNSPod 权威名称服务器，主域名与 www 暂无可用网站解析，HTTPS 尚不可达。等待 Makers 项目分配实际 DNS 记录值。
+- 用户确认域名审核通过。公开 DNS 返回 DNSPod 权威名称服务器 `knot.dnspod.net`、`gilt.dnspod.net`；2026-11-28 复查主域名无 A/AAAA，`www` 为 NXDOMAIN，HTTPS 尚不可达。官方文档确认需在 Makers 控制台「域名管理 → 添加自定义域名」按弹窗先加归属验证记录，再加控制台分配的 CNAME；记录值未在控制台外公开。等待读取实际值后配置。
 - 已制作并验证 EdgeOne 空白预览包，ZIP 根目录含公开首页和后台入口，首页无占位演示内容。GitHub Actions 最新检查仍受账号账单或支出限制。
 - 已通过 Supabase SQL Editor 应用两项迁移。验证结果为 11 个导航模块、7 张启用 RLS 的表、1 个私有媒体桶，匿名内容读取返回 HTTP 401。
 - 作品区已录入 5 条 B 站视频和 22 条微信公众号草稿。公众号链接已去重，微信原文返回验证页，首图待补。所有条目均为草稿。
 - 已关闭公开注册并验证 Email Provider 仍启用。已将站主指定的 Auth 账号绑定为唯一管理员，SQL 核验通过。真实后台登录待账号本人验证。
 - 首页和公众号文章列表均通过首图直达微信原文的静态产物检查。未补齐首图的公众号条目继续保留为草稿。
 - 公众号前 3 条草稿已按站主确认的顺序关联首图，覆盖 LangGraph 入门、LangChain 输出解析器与 LangChain Agent。图片位于私有媒体桶，数据库更新返回 3 条。草稿发布状态保持不变。
+- 2026-11-28 11:13 已按站主确认清空旧编辑库并导入四份清单：`scripts/import/build_import.py` 解析 HTML，`scripts/import/seed-final.sql` 备份旧表后清库并插入 95 条草稿（19 公众号文章 + 49+15 B站视频 + 12 GitHub 项目）。直接删除 `storage.objects` 触发 Supabase 42501 保护，桶文件需在 Storage 控制台手动删除。匿名读库仍被 RLS 拒绝，站主已在后台核对条数正确。后台首次显示「待确认标题」疑为页面缓存，需强制刷新复核。
+
+## 2026-11-28 会话汇总 · 交接
+
+- **完成**：本地整站草稿预览工具链（`npm run preview` → `out-preview/`）；主域名与 www 域名接入 EdgeOne、TXT 归属验证、CNAME、免费 HTTPS 证书、Force HTTPS 301；GitHub Actions Variable `NEXT_PUBLIC_SITE_URL`；Supabase Auth Site URL / Redirect URL；站主真实账号登录后台；编辑库全量替换为 95 条真实标题与链接。
+- **重要位置**：导入脚本 `scripts/import/build_import.py`、导入数据 `scripts/import/items.json`、最终 SQL `scripts/import/seed-final.sql`、www 跳转静态包 `deploy/www-redirect-deploy.zip`（内容里附 `edgeone.json` 规则）。原文件仍在 `E:\codex\2026-11-27\files-pasted-by-the-user-my\outputs\`。
+- **线上状态**：`https://myrenduermai.com/` 与 `www` 均可访问，www 301 到主域名，后台 200；线上仍是空白预览包，95 条都是草稿，访客看不到作品。
+- **未完成**：Storage 桶文件物理删除确认；后台强制刷新确认标题；挑选条目设为 published；本地生成正式快照并直接上传 EdgeOne（GitHub Actions 运行器仍受账户限制）；手机/桌面/微信浏览器与大陆运营商验收；把本地领先提交同步到 GitHub；配置 EDGEONE_API_TOKEN 与 SUPABASE_SECRET_KEY 以恢复自动发布。
+- **已知限制**：直接删 `storage.objects` 被 Supabase 42501 拒绝；匿名 Publishable Key 读 `profile_entries` 返回 401，核对数据需在后台或 SQL Editor；本机内存不足导致 Next 构建偶发 OOM，发布包基于已验证的空白包生成。
