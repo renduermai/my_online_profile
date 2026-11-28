@@ -32,6 +32,7 @@ export function Editor({initial,save,close,resolveMedia}:{initial:Entry;save:(va
    <label>内容类型<select value={value.kind} onChange={e=>setField('kind',e.target.value as Kind)}>{Object.entries(sections).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select></label>
    <label>网址标识<input required pattern="[a-z0-9]([a-z0-9\-]{0,78}[a-z0-9])?" value={value.slug} onChange={e=>setField('slug',e.target.value)} placeholder="如 project-name"/></label>
    <label>分类<input value={value.category} onChange={e=>setField('category',e.target.value)}/></label>
+   <label>关键词（用 | 分隔，最多 3 个）<input value={(value.keywords||[]).join(' | ')} onChange={e=>setField('keywords',e.target.value.split('|').map(k=>k.trim()).filter(Boolean).slice(0,3))} placeholder="LangChain | RAG | Claude"/></label>
    <label>日期<input type="date" value={value.date} onChange={e=>setField('date',e.target.value)}/></label>
    <label>排序<input type="number" value={value.position} onChange={e=>setField('position',Number(e.target.value))}/></label>
    <label>状态<select value={value.status} onChange={e=>setField('status',e.target.value as Entry['status'])}><option value="draft">草稿</option><option value="published">待随快照公开</option><option value="hidden">隐藏</option></select></label>
