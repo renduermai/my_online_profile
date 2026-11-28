@@ -7,6 +7,8 @@ import remarkGfm from 'remark-gfm';
 import {safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
 import {track} from '../lib/analytics';
 import {HomeBoard} from './home-board';
+import {CareerDetail} from './career-detail';
+import {WorkDetail} from './work-detail';
 
 const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3,tools:Wrench};
 const journeyIcons:Record<string,typeof Home>={school:GraduationCap,university:School,company:Building2,media:Clapperboard,video:Video,finance:Wallet};
@@ -124,6 +126,8 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
     {block('articles',t('我的技术文章','Tech Articles'),<ArticleList all={byKind('articles')}/>,'articles')}
     {block('videos',t('我的 B 站','Bilibili'),<>{['空城计算器','小新的转行日记'].map(cat=>{const group=byKind('videos').filter(i=>i.category===cat);return group.length>0&&<div className="video-row" key={cat}><h3>{cat}</h3><div className="work-grid">{group.map(card)}</div></div>;})}{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).length>0&&<div className="video-row"><h3>{t('其他','More')}</h3><div className="work-grid">{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).map(card)}</div></div>}</>,'videos')}
     {block('tools',t('小工具','Tools'),<div className="tools-panel"><Wrench size={28} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div>)}
+    {block('work',t('工作成果','Work'),<WorkDetail/>)}
+    {block('career',t('职业规划','Career Plan'),<CareerDetail lang={lang}/>)}
     {block('contact',t('联系我','Contact'),<div className="hero-actions">{data.items.filter(i=>i.kind==='contact').map(i=>{const link=safeLink(i.link)||route(i);return <a key={i.id} className="action" href={link} target={safeLink(i.link)?'_blank':undefined} rel="noreferrer" onClick={()=>track('outbound',route(i))}>{text(i).title}</a>;})}{data.items.filter(i=>i.kind==='contact').length===0&&<p className="lede">{t('联系方式整理中。','Contact info coming soon.')}</p>}</div>)}
    </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><div className="tools-panel"><Wrench size={32} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div></section>:<>
     <header className="section-title"><h1>{label(kind)}</h1><p className="lede">{module&&(lang==='en'?module.description_en:module.description)}</p></header>
