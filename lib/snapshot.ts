@@ -14,7 +14,7 @@ export function readSnapshot():Snapshot {
 }
 export function navigation(snapshot:Snapshot) {
  const modules = snapshot.modules.length ? snapshot.modules : Object.entries(sections).map(([kind,[zh,en]],position)=>({id:kind,kind:kind as keyof typeof sections,zh,en,position,enabled:true,description:'',description_en:'',href:''}));
- return modules.filter(m=>m.enabled && (m.kind==='home'||m.href||snapshot.items.some(i=>i.kind===m.kind))).sort((a,b)=>a.position-b.position);
+ return modules.filter(m=>m.enabled && (m.kind==='home'||m.kind==='tools'||m.href||snapshot.items.some(i=>i.kind===m.kind))).sort((a,b)=>a.position-b.position);
 }
 export function pageData(snapshot:Snapshot,kind:keyof typeof sections,slug?:string):Snapshot {
  const visible=new Set(navigation(snapshot).map(module=>module.kind));
