@@ -115,15 +115,13 @@
       "position": 0,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:a63d1af9-eafa-5703-a12c-e2da491c5d10.jpg",
       "link": "",
       "zh": {
         "title": "哈尔滨理工",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "school"
-        }
+        "details": {}
       },
       "en": {
         "title": "",
@@ -141,15 +139,37 @@
       "position": 1,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:094ca8f8-c000-505b-9011-9a43732d7bbf.jpg",
       "link": "",
       "zh": {
         "title": "华东师范大学",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "university"
-        }
+        "details": {}
+      },
+      "en": {
+        "title": "",
+        "summary": "",
+        "body": "",
+        "details": {}
+      }
+    },
+    {
+      "id": "7a1f5e0e-827d-5272-8a67-1a56a4c4ddfd",
+      "kind": "timeline",
+      "slug": "exp-smg",
+      "status": "published",
+      "featured": false,
+      "position": 2,
+      "category": "",
+      "date": "",
+      "cover": "media:c881cf89-ccfd-50a3-a14d-6c08e61dfe81.jpg",
+      "link": "",
+      "zh": {
+        "title": "SMG",
+        "summary": "介绍整理中",
+        "body": "",
+        "details": {}
       },
       "en": {
         "title": "",
@@ -164,18 +184,16 @@
       "slug": "exp-minglue",
       "status": "published",
       "featured": false,
-      "position": 2,
+      "position": 3,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:b14acf9f-6fd6-5ab2-9fc1-36a5fde734bf.jpg",
       "link": "",
       "zh": {
         "title": "明略科技",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "company"
-        }
+        "details": {}
       },
       "en": {
         "title": "",
@@ -190,18 +208,16 @@
       "slug": "exp-iqiyi",
       "status": "published",
       "featured": false,
-      "position": 3,
+      "position": 4,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:7fb3ebc3-8f84-5b5f-8cd2-7835273e1cc0.jpg",
       "link": "",
       "zh": {
         "title": "爱奇艺",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "media"
-        }
+        "details": {}
       },
       "en": {
         "title": "",
@@ -216,18 +232,16 @@
       "slug": "exp-bilibili",
       "status": "published",
       "featured": false,
-      "position": 4,
+      "position": 5,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:fe8b1851-bee2-5d29-bfb6-5b27779ca2bc.jpg",
       "link": "",
       "zh": {
         "title": "bilibili",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "video"
-        }
+        "details": {}
       },
       "en": {
         "title": "",
@@ -242,18 +256,16 @@
       "slug": "exp-mashang",
       "status": "published",
       "featured": false,
-      "position": 5,
+      "position": 6,
       "category": "",
       "date": "",
-      "cover": "",
+      "cover": "media:c698c823-0ed3-5a6e-8ca4-f7b329e11e59.png",
       "link": "",
       "zh": {
         "title": "马上消费",
         "summary": "介绍整理中",
         "body": "",
-        "details": {
-          "图标": "finance"
-        }
+        "details": {}
       },
       "en": {
         "title": "",
