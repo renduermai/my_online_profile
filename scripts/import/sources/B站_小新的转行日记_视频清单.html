@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B站「小新的转行日记」视频清单</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --ink:#1f2329; --sub:#646a73;
+    --line:#e5e6eb; --brand:#00aeec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;padding:32px 16px}
+  .wrap{max-width:1040px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:8px}
+  .meta a{color:var(--brand);text-decoration:none}
+  .profile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+    font-size:13px;color:var(--sub);margin-bottom:18px}
+  .profile b{color:var(--ink)}
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .toolbar button{background:var(--brand);color:#fff;border:0;border-radius:6px;
+    padding:8px 14px;font-size:13px;cursor:pointer}
+  .toolbar button:hover{opacity:.9}
+  .toolbar span{color:var(--sub);font-size:13px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:10px;overflow:hidden}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  th{background:#fafbfc;color:var(--sub);font-weight:600;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  .rank{width:44px;color:var(--brand);font-weight:700}
+  .play{width:74px;color:#f56c6c;white-space:nowrap;font-size:13px}
+  .date{width:92px;color:var(--sub);font-size:12px;white-space:nowrap}
+  .title a{color:var(--ink);text-decoration:none}
+  .title a:hover{color:var(--brand)}
+  .bv{color:#8c959f;font-size:11px;margin-left:6px}
+  .note{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:16px;font-size:13px;color:var(--sub)}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>B站「小新的转行日记」视频清单</h1>
+  <div class="meta">UP主主页：<a href="https://space.bilibili.com/3706988959632145" target="_blank" rel="noopener">https://space.bilibili.com/3706988959632145</a> · 共 49 个视频 · 整理于 2026-11-28</div>
+  <div class="profile"><b>账号简介：</b>27 岁，研究生，零基础转行 AI 行业，从零开始记录学习过程。理想型：@小新的唱跳日记 · 20 粉丝 · 按发布时间倒序</div>
+  <div class="toolbar">
+    <button onclick="copyAll()">复制全部标题+链接</button>
+    <span>点击标题在新标签页打开视频</span>
+  </div>
+  <table id="tbl">
+    <thead><tr><th class="rank">#</th><th>视频标题</th><th class="play">播放</th><th class="date">发布</th></tr></thead>
+    <tbody>
+      <tr><td class="rank">1</td><td class="title"><a href="https://www.bilibili.com/video/BV189yfzjE41/" target="_blank" rel="noopener">AI改变了我看工作的流程，真的夯！</a><span class="bv">BV189yfzjE41</span></td><td class="play">840</td><td class="date">11-24</td></tr>
+      <tr><td class="rank">2</td><td class="title"><a href="https://www.bilibili.com/video/BV1tmbk6GEWj/" target="_blank" rel="noopener">从港乐的代入感，聊聊大脑隐秘的运行机制</a><span class="bv">BV1tmbk6GEWj</span></td><td class="play">440</td><td class="date">08-15</td></tr>
+      <tr><td class="rank">3</td><td class="title"><a href="https://www.bilibili.com/video/BV1nrTE6kErp/" target="_blank" rel="noopener">受害者思维，是如何影响你学习和转行AI 的</a><span class="bv">BV1nrTE6kErp</span></td><td class="play">1130</td><td class="date">07-02</td></tr>
+      <tr><td class="rank">4</td><td class="title"><a href="https://www.bilibili.com/video/BV1NtTq6NEce/" target="_blank" rel="noopener">邪修学 AI：租电脑转行 AI 第 42 天</a><span class="bv">BV1NtTq6NEce</span></td><td class="play">1340</td><td class="date">07-01</td></tr>
+      <tr><td class="rank">5</td><td class="title"><a href="https://www.bilibili.com/video/BV1hvKX6DEcG/" target="_blank" rel="noopener">手把手教，docker 文件哪些需要备份</a><span class="bv">BV1hvKX6DEcG</span></td><td class="play">1500</td><td class="date">06-30</td></tr>
+      <tr><td class="rank">6</td><td class="title"><a href="https://www.bilibili.com/video/BV18qKX6JEcg/" target="_blank" rel="noopener">WSL2+docker 部署dify，能踩的坑都在这里了</a><span class="bv">BV18qKX6JEcg</span></td><td class="play">1870</td><td class="date">06-30</td></tr>
+      <tr><td class="rank">7</td><td class="title"><a href="https://www.bilibili.com/video/BV1yqTu6WEC3/" target="_blank" rel="noopener">Docker 把 c 盘挤爆了，下载还慢，一招教你解决</a><span class="bv">BV1yqTu6WEC3</span></td><td class="play">1890</td><td class="date">06-28</td></tr>
+      <tr><td class="rank">8</td><td class="title"><a href="https://www.bilibili.com/video/BV1S97H64EGf/" target="_blank" rel="noopener">贵有贵的道理记录转行 AI 第 39 天</a><span class="bv">BV1S97H64EGf</span></td><td class="play">2810</td><td class="date">06-27</td></tr>
+      <tr><td class="rank">9</td><td class="title"><a href="https://www.bilibili.com/video/BV1ko7L6cEyW/" target="_blank" rel="noopener">win11 没c盘权限就这么办</a><span class="bv">BV1ko7L6cEyW</span></td><td class="play">2930</td><td class="date">06-26</td></tr>
+      <tr><td class="rank">10</td><td class="title"><a href="https://www.bilibili.com/video/BV196jo6FEHr/" target="_blank" rel="noopener">有扣子为啥还要装 Dify？四步即可装好dify</a><span class="bv">BV196jo6FEHr</span></td><td class="play">1710</td><td class="date">06-24</td></tr>
+      <tr><td class="rank">11</td><td class="title"><a href="https://www.bilibili.com/video/BV1gsjd6HEcG/" target="_blank" rel="noopener">亚马逊云科技峰会Agent讲座Token 爆炸，可视化agent推理转行AI 第 35 天</a><span class="bv">BV1gsjd6HEcG</span></td><td class="play">1980</td><td class="date">06-24</td></tr>
+      <tr><td class="rank">12</td><td class="title"><a href="https://www.bilibili.com/video/BV1JNjd6NEmX/" target="_blank" rel="noopener">安装 doker 还是得用 win11 专业版转行AI 第 35 天</a><span class="bv">BV1JNjd6NEmX</span></td><td class="play">1690</td><td class="date">06-24</td></tr>
+      <tr><td class="rank">13</td><td class="title"><a href="https://www.bilibili.com/video/BV1vLjd6tErv/" target="_blank" rel="noopener">AI 转行第 34 天安装 docker</a><span class="bv">BV1vLjd6tErv</span></td><td class="play">1270</td><td class="date">06-24</td></tr>
+      <tr><td class="rank">14</td><td class="title"><a href="https://www.bilibili.com/video/BV1WVja6rEpf/" target="_blank" rel="noopener">机场为啥这么多AI广告？</a><span class="bv">BV1WVja6rEpf</span></td><td class="play">1060</td><td class="date">06-19</td></tr>
+      <tr><td class="rank">15</td><td class="title"><a href="https://www.bilibili.com/video/BV1HyjG6UE5U/" target="_blank" rel="noopener">琢磨事情，而不是琢磨情绪和人</a><span class="bv">BV1HyjG6UE5U</span></td><td class="play">1520</td><td class="date">06-17</td></tr>
+      <tr><td class="rank">16</td><td class="title"><a href="https://www.bilibili.com/video/BV1XbjN61Epx/" target="_blank" rel="noopener">转行AI第3️⃣1️⃣天Docker，混合检索</a><span class="bv">BV1XbjN61Epx</span></td><td class="play">1570</td><td class="date">06-15</td></tr>
+      <tr><td class="rank">17</td><td class="title"><a href="https://www.bilibili.com/video/BV141JN61EXH/" target="_blank" rel="noopener">转行AI第3️⃣0️⃣天向量数据库，搜索方法KNN，IVF，HNSW</a><span class="bv">BV141JN61EXH</span></td><td class="play">2420</td><td class="date">06-15</td></tr>
+      <tr><td class="rank">18</td><td class="title"><a href="https://www.bilibili.com/video/BV1c3JW6XE8o/" target="_blank" rel="noopener">沙丘的AI隐喻：巴特勒圣战早已暗示终局</a><span class="bv">BV1c3JW6XE8o</span></td><td class="play">1240</td><td class="date">06-13</td></tr>
+      <tr><td class="rank">19</td><td class="title"><a href="https://www.bilibili.com/video/BV1ikJV6SEnK/" target="_blank" rel="noopener">转行AI第2️⃣8️⃣天A2A，MCP，RAG代码感悟：靠谱感，每个任务都超出预期</a><span class="bv">BV1ikJV6SEnK</span></td><td class="play">1340</td><td class="date">06-13</td></tr>
+      <tr><td class="rank">20</td><td class="title"><a href="https://www.bilibili.com/video/BV16aEz6bEV6/" target="_blank" rel="noopener">转行AI第2️⃣7️⃣天文档切分的4种方式，感觉最近有点进入倦怠期了，怎么办</a><span class="bv">BV16aEz6bEV6</span></td><td class="play">290</td><td class="date">06-11</td></tr>
+      <tr><td class="rank">21</td><td class="title"><a href="https://www.bilibili.com/video/BV1E4EZ61EXd/" target="_blank" rel="noopener">AI是认知变现的杠杆</a><span class="bv">BV1E4EZ61EXd</span></td><td class="play">1500</td><td class="date">06-10</td></tr>
+      <tr><td class="rank">22</td><td class="title"><a href="https://www.bilibili.com/video/BV1jaE26kEau/" target="_blank" rel="noopener">转行AI第2️⃣5️⃣天</a><span class="bv">BV1jaE26kEau</span></td><td class="play">390</td><td class="date">06-10</td></tr>
+      <tr><td class="rank">23</td><td class="title"><a href="https://www.bilibili.com/video/BV1kKEK6MEDX/" target="_blank" rel="noopener">值得拥有！史上最简单的RAG上手实战</a><span class="bv">BV1kKEK6MEDX</span></td><td class="play">1270</td><td class="date">06-08</td></tr>
+      <tr><td class="rank">24</td><td class="title"><a href="https://www.bilibili.com/video/BV1kKEK6MEkr/" target="_blank" rel="noopener">一个超绝案例</a><span class="bv">BV1kKEK6MEkr</span></td><td class="play">1270</td><td class="date">06-08</td></tr>
+      <tr><td class="rank">25</td><td class="title"><a href="https://www.bilibili.com/video/BV14zEK61EN1/" target="_blank" rel="noopener">做了这三点，AI 有投资品味了！</a><span class="bv">BV14zEK61EN1</span></td><td class="play">1270</td><td class="date">06-08</td></tr>
+      <tr><td class="rank">26</td><td class="title"><a href="https://www.bilibili.com/video/BV1BhEx6XExH/" target="_blank" rel="noopener">prompt：我当时确实是不舒服了</a><span class="bv">BV1BhEx6XExH</span></td><td class="play">1190</td><td class="date">06-07</td></tr>
+      <tr><td class="rank">27</td><td class="title"><a href="https://www.bilibili.com/video/BV1Br726kE5W/" target="_blank" rel="noopener">妈呀大姐！api就像话费，竟然还会欠费！！</a><span class="bv">BV1Br726kE5W</span></td><td class="play">960</td><td class="date">06-06</td></tr>
+      <tr><td class="rank">28</td><td class="title"><a href="https://www.bilibili.com/video/BV1m3EA6TEJZ/" target="_blank" rel="noopener">转行AI第2️⃣1️⃣天财报分析项目</a><span class="bv">BV1m3EA6TEJZ</span></td><td class="play">2170</td><td class="date">06-05</td></tr>
+      <tr><td class="rank">29</td><td class="title"><a href="https://www.bilibili.com/video/BV1tY7X6GEDb/" target="_blank" rel="noopener">转行AI第2️⃣0️⃣天langgraph工具调用，人机交互，子图</a><span class="bv">BV1tY7X6GEDb</span></td><td class="play">1460</td><td class="date">06-03</td></tr>
+      <tr><td class="rank">30</td><td class="title"><a href="https://www.bilibili.com/video/BV1kxV669ES3/" target="_blank" rel="noopener">转行AI第1️⃣9️⃣天langgraph高级特性</a><span class="bv">BV1kxV669ES3</span></td><td class="play">960</td><td class="date">06-02</td></tr>
+      <tr><td class="rank">31</td><td class="title"><a href="https://www.bilibili.com/video/BV1KGVf6jEzE/" target="_blank" rel="noopener">转行AI第1️⃣8️⃣天pandas基础Reducer规约器</a><span class="bv">BV1KGVf6jEzE</span></td><td class="play">1090</td><td class="date">06-02</td></tr>
+      <tr><td class="rank">32</td><td class="title"><a href="https://www.bilibili.com/video/BV18RVQ6eEco/" target="_blank" rel="noopener">转行AI第1️⃣7️⃣天pandas基础（力扣）</a><span class="bv">BV18RVQ6eEco</span></td><td class="play">1440</td><td class="date">06-01</td></tr>
+      <tr><td class="rank">33</td><td class="title"><a href="https://www.bilibili.com/video/BV13yVL6vEbb/" target="_blank" rel="noopener">转行AI第1️⃣6️⃣天pandas基础</a><span class="bv">BV13yVL6vEbb</span></td><td class="play">20</td><td class="date">05-31</td></tr>
+      <tr><td class="rank">34</td><td class="title"><a href="https://www.bilibili.com/video/BV1etVa6nEdE/" target="_blank" rel="noopener">转行AI第1️⃣5️⃣天text2SQL代码，schema</a><span class="bv">BV1etVa6nEdE</span></td><td class="play">370</td><td class="date">05-29</td></tr>
+      <tr><td class="rank">35</td><td class="title"><a href="https://www.bilibili.com/video/BV1ZsGU6YEP1/" target="_blank" rel="noopener">转行AI第1️⃣4️⃣天</a><span class="bv">BV1ZsGU6YEP1</span></td><td class="play">20</td><td class="date">05-27</td></tr>
+      <tr><td class="rank">36</td><td class="title"><a href="https://www.bilibili.com/video/BV1osGU6YEm4/" target="_blank" rel="noopener">稳稳接住豆包</a><span class="bv">BV1osGU6YEm4</span></td><td class="play">1450</td><td class="date">05-27</td></tr>
+      <tr><td class="rank">37</td><td class="title"><a href="https://www.bilibili.com/video/BV1JMVN6JEiY/" target="_blank" rel="noopener">vibecoding 只是个玩具，落地离不开工程化</a><span class="bv">BV1JMVN6JEiY</span></td><td class="play">1000</td><td class="date">05-26</td></tr>
+      <tr><td class="rank">38</td><td class="title"><a href="https://www.bilibili.com/video/BV1jPGf6ZEFk/" target="_blank" rel="noopener">转行AI第1️⃣2️⃣天typedict和pydantic的写法区别</a><span class="bv">BV1jPGf6ZEFk</span></td><td class="play">1460</td><td class="date">05-26</td></tr>
+      <tr><td class="rank">39</td><td class="title"><a href="https://www.bilibili.com/video/BV1enGH6HEUB/" target="_blank" rel="noopener">手把手教最基础的langgraph 代码</a><span class="bv">BV1enGH6HEUB</span></td><td class="play">1440</td><td class="date">05-24</td></tr>
+      <tr><td class="rank">40</td><td class="title"><a href="https://www.bilibili.com/video/BV1K2Gq6SEQr/" target="_blank" rel="noopener">转行AI第🔟天初识langgraph</a><span class="bv">BV1K2Gq6SEQr</span></td><td class="play">1450</td><td class="date">05-23</td></tr>
+      <tr><td class="rank">41</td><td class="title"><a href="https://www.bilibili.com/video/BV1btGh6BEXu/" target="_blank" rel="noopener">Agent的两个思考框架</a><span class="bv">BV1btGh6BEXu</span></td><td class="play">1470</td><td class="date">05-23</td></tr>
+      <tr><td class="rank">42</td><td class="title"><a href="https://www.bilibili.com/video/BV1FLLY6KEkN/" target="_blank" rel="noopener">学到类了</a><span class="bv">BV1FLLY6KEkN</span></td><td class="play">1200</td><td class="date">05-22</td></tr>
+      <tr><td class="rank">43</td><td class="title"><a href="https://www.bilibili.com/video/BV1MLLr6METC/" target="_blank" rel="noopener">当我开始思考AI和点菜的关联..</a><span class="bv">BV1MLLr6METC</span></td><td class="play">860</td><td class="date">05-20</td></tr>
+      <tr><td class="rank">44</td><td class="title"><a href="https://www.bilibili.com/video/BV19eLA66EhK/" target="_blank" rel="noopener">转行AI第6️⃣天包和模块</a><span class="bv">BV19eLA66EhK</span></td><td class="play">1290</td><td class="date">05-19</td></tr>
+      <tr><td class="rank">45</td><td class="title"><a href="https://www.bilibili.com/video/BV1VbLH6oEnB/" target="_blank" rel="noopener">转行AI第5️⃣天函数递归，列表推导式</a><span class="bv">BV1VbLH6oEnB</span></td><td class="play">1420</td><td class="date">05-18</td></tr>
+      <tr><td class="rank">46</td><td class="title"><a href="https://www.bilibili.com/video/BV12TL56ZEit/" target="_blank" rel="noopener">今天学了函数递归，列表推导式</a><span class="bv">BV12TL56ZEit</span></td><td class="play">1350</td><td class="date">05-17</td></tr>
+      <tr><td class="rank">47</td><td class="title"><a href="https://www.bilibili.com/video/BV1Jf5B67E6j/" target="_blank" rel="noopener">转行AI第3️⃣天 不知道在燃什么</a><span class="bv">BV1Jf5B67E6j</span></td><td class="play">600</td><td class="date">05-16</td></tr>
+      <tr><td class="rank">48</td><td class="title"><a href="https://www.bilibili.com/video/BV1Ds5R6yEoV/" target="_blank" rel="noopener">转行AI第2️⃣天AI发展很像考驾照🚗</a><span class="bv">BV1Ds5R6yEoV</span></td><td class="play">890</td><td class="date">05-15</td></tr>
+      <tr><td class="rank">49</td><td class="title"><a href="https://www.bilibili.com/video/BV1to526DEMC/" target="_blank" rel="noopener">第一天学了函数的作用域，嵌套和闭包</a><span class="bv">BV1to526DEMC</span></td><td class="play">1640</td><td class="date">05-13</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>说明：</b>通过 B 站搜索页按 UP 主名检索、逐页核对作者为「小新的转行日记」汇总，共 49 个视频，与空间显示的视频数一致，按发布时间倒序。
+    播放量为整理时页面显示的近似值，可能随时间变化。标题中的 emoji 按页面原文保留。
+  </div>
+</div>
+<script>
+function copyAll(){
+  var lines=[];
+  document.querySelectorAll('#tbl tbody tr').forEach(function(tr,i){
+    var a=tr.querySelector('.title a');
+    lines.push((i+1)+'. '+a.innerText.trim()+'\n'+a.href);
+  });
+  navigator.clipboard.writeText(lines.join('\n\n')).then(function(){
+    alert('已复制全部 49 个视频的标题和链接');
+  });
+}
+</script>
+</body>
+</html>
