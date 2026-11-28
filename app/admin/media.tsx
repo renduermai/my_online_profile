@@ -3,7 +3,7 @@ import {useState,type FormEvent} from 'react';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {bucket} from '../../lib/supabase';
 export type Medium={path:string;name:string;category:string;bytes:number};
-async function prepare(file:File,compress:boolean){
+export async function prepare(file:File,compress:boolean){
  if(file.type==='application/pdf')return {asset:file,extension:'pdf'};
  const mime:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
  if(!mime[file.type])throw new Error('请选择 JPEG、PNG、WebP 或 PDF。');
