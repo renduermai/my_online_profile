@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ITEMS = json.loads((ROOT / "scripts/import/items.json").read_text(encoding="utf-8"))
+ICONS = json.loads((ROOT / "scripts/import/journey-icons.json").read_text(encoding="utf-8"))
 
 def uid(key):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "profile:" + key))
@@ -35,17 +36,20 @@ for kind, pos, zh, en, dzh, den in modules:
 source["items"].append(entry("home", "home", "小新", "Shane",
     "零基础转行 AI，记录学习、项目与真实思考。", {"身份标签": "小新 · Shane"}))
 
-# icon keys are lower-case ascii for the front-end map
+# Order is the user's requested sequence, including the new SMG entry.
 journey = [
-    ("harbin", "哈尔滨理工", "school"),
-    ("ecnu", "华东师范大学", "university"),
-    ("minglue", "明略科技", "company"),
-    ("iqiyi", "爱奇艺", "media"),
-    ("bilibili", "bilibili", "video"),
-    ("mashang", "马上消费", "finance"),
+    ("harbin", "哈尔滨理工"),
+    ("ecnu", "华东师范大学"),
+    ("smg", "SMG"),
+    ("minglue", "明略科技"),
+    ("iqiyi", "爱奇艺"),
+    ("bilibili", "bilibili"),
+    ("mashang", "马上消费"),
 ]
-for i, (slug, title, icon) in enumerate(journey):
-    source["items"].append(entry("timeline", "exp-" + slug, title, "", "介绍整理中", {"图标": icon}, position=i))
+for i, (slug, title) in enumerate(journey):
+    item = entry("timeline", "exp-" + slug, title, "", "介绍整理中", position=i)
+    item["cover"] = "media:" + ICONS[slug]
+    source["items"].append(item)
 
 skills = [("SQL", 80), ("Python", 70), ("Langchain", 75), ("RAG", 70),
           ("Langgraph/Langsmith", 50), ("Skill", 65), ("Excel", 70)]
