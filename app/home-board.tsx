@@ -16,7 +16,7 @@ const STR={
   github:'Github',community:'社区影响力',communitySlogan:'持续输出 · 用作品说话',communityTags:['视频','技术文章','TV'],
   tools:'小工具',toolsTags:['Claude 评测','RAG','求职Skill'],interests:'兴趣搭子',
   interestsList:[['玄学','mbti','星座'],['爱好','hiphop','声乐','vlog'],['游戏','LOL','金铲铲','QQ农场'],['运动','羽毛球','游泳','网球（想学）','街舞'],['音乐','R&B','方大同','李荣浩','陶喆'],['投资','杠铃策略','宏观','web3','吸引子','控制论','多智能体']],
-  ai:'AI 助手',career:'职业规划',contact:'联系我',contactTags:['微信','邮箱','B站','小红书','抖音','微信公众号'],
+  ai:'AI 助手',career:'职业规划',careerPath:'可能职业演化路径',careerSteps:['现在至未来1年 · AI应用工程师 / AI产品型工程师','未来1-3年 · AI产品经理 / AI应用策略负责人'],contact:'联系我',contactTags:['微信','邮箱','B站','小红书','抖音','微信公众号'],
   jumpWork:'查看下方 我的项目',jumpGh:'查看下方 GitHub 项目',jumpCommunity:'查看下方 视频 / 文章',jumpTools:'进入下方 小工具',
   jumpAi:'和我聊聊',jumpCareer:'查看成长路径',jumpContact:'查看下方 联系方式',
   aiTitle:'AI 助手',aiHint:'问题点击即可填入输入框，直接发送对话。',
@@ -32,7 +32,7 @@ const STR={
   github:'Github',community:'Community',communitySlogan:'Keep shipping · Let work speak',communityTags:['Videos','Articles','TV'],
   tools:'Toolkit',toolsTags:['Claude Review','RAG','Job-hunt Skill'],interests:'Interests',
   interestsList:[['Mystic','MBTI','Zodiac'],['Hobbies','hiphop','vocal','vlog'],['Games','LOL','Gold Shovel','Farm'],['Sports','badminton','swimming','tennis (learning)','street dance'],['Music','R&B','Khalil Faye','TAO'],['Investing','Barbell Strategy','Macro','Web3','Attractor','Cybernetics','Multi-Agent']],
-  ai:'AI Assistant',career:'Career Plan',contact:'Contact',contactTags:['WeChat','Email','Bilibili','RED','Douyin','WeChat MP'],
+  ai:'AI Assistant',career:'Career Plan',careerPath:'Possible career path',careerSteps:['Now–1yr · AI Application Engineer / AI Product Engineer','1–3yrs · AI Product Manager / AI Strategy Lead'],contact:'Contact',contactTags:['WeChat','Email','Bilibili','RED','Douyin','WeChat MP'],
   jumpWork:'See Projects below',jumpGh:'See GitHub projects below',jumpCommunity:'See Videos / Articles below',jumpTools:'Open Toolkit below',
   jumpAi:'Chat with me',jumpCareer:'See growth path',jumpContact:'See contact below',
   aiTitle:'AI Assistant',aiHint:'Click a question to fill it in, then send.',
@@ -180,7 +180,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
      <h3>{S.work}</h3>
      {morphIcon(<Briefcase size={22}/>)}
      <div className="hb-tags">{S.workTags.map(x=><span key={x}>{x}</span>)}</div>
-    </>,()=>jump('projects'),'work')}
+    </>,()=>jump('work'),'work')}
 
    {/* 6 社区影响力 · 逐字敲出（中下） */}
    {card(5,'hb-community',<>
@@ -206,9 +206,9 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
    {/* 10 职业规划（左下） */}
    {card(3,'hb-career',<>
      <h3>{S.career}</h3>
-     <svg className="hb-progress" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" className="pb-bg"/><circle cx="24" cy="24" r="20" className="pb-fg"/></svg>
+     <div className="hb-career-path">{S.careerSteps.map((s,i)=>s.split(' · ').map((part,j)=><span className={j===0?'career-when':'career-role'} key={i+'-'+j}>{part}</span>))}</div>
      <span className="hb-more">{S.jumpCareer}</span>
-    </>,()=>jump('tools'),'career')}
+    </>,()=>jump('career'),'career')}
 
    {/* 5 GitHub · 水波纹（右下） */}
    {card(8,'hb-github',<>
