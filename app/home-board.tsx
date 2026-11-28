@@ -5,6 +5,7 @@ import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiGithub} from 'react-icon
 import {safeLink,type Entry,type Snapshot} from '../lib/schema';
 import {backendUrl} from '../lib/supabase';
 import {track} from '../lib/analytics';
+import {GreetCycle} from './greet-cycle';
 
 type Lang='zh'|'en';
 const STR={
@@ -135,10 +136,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  return <div className="hb" ref={rootRef}>
   <div className="hb-grid">
    {/* 1 欢迎 · 翻转卡片（左上） */}
-   {card(0,'hb-greet',<div className={'hb-flip'+(flip?' flipped':'')} onClick={()=>setFlip(f=>!f)}>
-     <div className="hb-face hb-front"><span className="hb-greet-word">{S.greet[greet]}</span><small>{t(data.items.find(i=>i.kind==='home')||{zh:{title:'小新'},en:{title:'Shane'}}as Entry).title}</small></div>
-     <div className="hb-face hb-back"><strong>{S.backName}</strong><p>{S.backTag}</p></div>
-    </div>,undefined,'greet')}
+   {card(0,'hb-greet',<GreetCycle lang={lang} flip={flip} onFlip={()=>setFlip(f=>!f)}/>,undefined,'greet')}
 
    {/* 2 技能雷达图 · 点击放大（中上） */}
    {card(1,'hb-skills',<>
