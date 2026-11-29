@@ -1,4 +1,5 @@
 'use client';
+import './impact-cloud.css';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowUpRight,Code2,Database,Briefcase,Wrench,Bot,Mail,Table2,GraduationCap,Send,X,Settings} from 'lucide-react';
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiGithub} from 'react-icons/si';
@@ -6,6 +7,7 @@ import {byPriority,safeLink,type Entry,type Snapshot} from '../lib/schema';
 import {backendUrl} from '../lib/supabase';
 import {track} from '../lib/analytics';
 import {GreetCycle} from './greet-cycle';
+import {ImpactCloud} from './impact-cloud';
 
 type Lang='zh'|'en';
 const STR={
@@ -66,10 +68,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const [intFlip,setIntFlip]=useState(false);
  const [lightbox,setLightbox]=useState<'radar'|null>(null);
  const [seen,setSeen]=useState<Set<number>>(new Set());
- const [slogan,setSlogan]=useState('');
  const [chatOpen,setChatOpen]=useState(false);
- const [cfgOpen,setCfgOpen]=useState(false);
- const [cfg,setCfg]=useState({base:'',key:'',model:''});
  const [input,setInput]=useState('');
  const [msgs,setMsgs]=useState<ChatMsg[]>([]);
  const [busy,setBusy]=useState(false);
@@ -79,16 +78,8 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const skills=byPriority(data.items.filter(i=>i.kind==='skills'));
 
  useEffect(()=>{const id=setInterval(()=>setGreet(g=> (g+1)%S.greet.length),2200);return()=>clearInterval(id);},[S.greet.length]);
- useEffect(()=>{setCfg(c=>({...c,base:localStorage.getItem('ai_base')||'',key:localStorage.getItem('ai_key')||'',model:localStorage.getItem('ai_model')||''}));try{setMsgs(JSON.parse(localStorage.getItem('ai_msgs')||'[]'));}catch{/*empty*/}},[]);
+ useEffect(()=>{try{setMsgs(JSON.parse(localStorage.getItem('ai_msgs')||'[]'));}catch{/*empty*/}},[]);
  useEffect(()=>{localStorage.setItem('ai_msgs',JSON.stringify(msgs));},[msgs]);
- useEffect(()=>{
-  let i=0;const full=S.communitySlogan;let dir=1;const id=setInterval(()=>{
-   i+=dir;
-   if(i>=full.length+6){dir=-1;}
-   if(i<=0){dir=1;}
-   setSlogan(full.slice(0,Math.max(0,Math.min(i,full.length))));
-  },120);return()=>clearInterval(id);
- },[S.communitySlogan]);
  useEffect(()=>{
   const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const idx=Number((e.target as HTMLElement).dataset.idx||0);setSeen(s=>{if(s.has(idx))return s;const n=new Set(s);n.add(idx);return n;});}});},{threshold:0.15});
   rootRef.current?.querySelectorAll('[data-idx]').forEach(el=>io.observe(el));
@@ -96,24 +87,18 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  },[]);
 
  const jump=(id:string)=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});track('board-jump',id);};
- const saveCfg=()=>{localStorage.setItem('ai_base',cfg.base);localStorage.setItem('ai_key',cfg.key);localStorage.setItem('ai_model',cfg.model);setCfgOpen(false);};
  const send=async(text:string)=>{
   const q=text.trim();if(!q||busy)return;
   const next:ChatMsg[]=[...msgs,{role:'user' as const,content:q}];setMsgs(next);setInput('');setBusy(true);
   const fail=(msg:string)=>setMsgs(m=>[...m,{role:'assistant',content:msg}]);
   try{
    if(backendUrl){
-    const res=await fetch(backendUrl.replace(/\/$/,'')+'/functions/v1/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.slice(-10).map(m=>({role:m.role,content:m.content}))})});
-    const json=await res.json();
-    if(!res.ok){fail(json?.error||(lang==='zh'?'服务暂不可用，请稍后再试。':'Service unavailable.'));}
+    const res=await fetch(backendUrl.replace(/\/$/,'')+'/functions/v1/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.slice(-10).map(m=>({role:m.role,content:m.content}))}),signal:AbortSignal.timeout(55000)});
+    const json=await res.json().catch(()=>null);
+    if(!res.ok){fail(res.status===404?(lang==='zh'?'AI 服务尚未部署，请联系站长。':'AI service has not been deployed.'):(json?.error||(lang==='zh'?'服务暂不可用，请稍后再试。':'Service unavailable.')));}
     else setMsgs(m=>[...m,{role:'assistant',content:json.content||'（无回复）'}]);
    }else{
-    const base=cfg.base||localStorage.getItem('ai_base')||'';const key=cfg.key||localStorage.getItem('ai_key')||'';
-    if(!key){setCfgOpen(true);setBusy(false);return;}
-    const res=await fetch(base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:cfg.model||localStorage.getItem('ai_model')||'qwen-plus',messages:[{role:'user',content:q}]})});
-    const json=await res.json();
-    if(!res.ok)fail(json?.error?.message||(lang==='zh'?'调用失败。':'Request failed.'));
-    else setMsgs(m=>[...m,{role:'assistant',content:json?.choices?.[0]?.message?.content||'（无回复）'}]);
+    fail(lang==='zh'?'AI 服务未配置，请联系站长。':'AI service not configured.');
    }
   }catch(e){fail(lang==='zh'?'网络错误，请稍后再试。':'Network error. Please retry.');}
   setBusy(false);
@@ -185,8 +170,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
    {/* 6 社区影响力 · 逐字敲出（中下） */}
    {card(5,'hb-community',<>
      <h3>{S.community}</h3>
-     <p className="hb-slogan">{slogan}<i className="caret"/></p>
-     <div className="hb-tags">{S.communityTags.map(x=><span key={x}>{x}</span>)}</div>
+     <ImpactCloud lang={lang} visible={seen.has(5)}/>
     </>,()=>jump('videos'),'comm')}
 
    {/* 7 小工具 · 悬停上浮（右中） */}
@@ -246,15 +230,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
   {chatOpen&&<div className="hb-chat" onClick={e=>{if(e.target===e.currentTarget)setChatOpen(false);}}>
    <div className="hb-chat-box">
     <header><strong>{S.aiTitle}</strong><span>
-     <button aria-label={S.aiSettings} onClick={()=>setCfgOpen(o=>!o)}><Settings size={16}/></button>
      <button aria-label="close" onClick={()=>setChatOpen(false)}><X size={16}/></button></span></header>
-    {cfgOpen&&<div className="hb-chat-cfg">
-     <label>{S.aiBase}<input value={cfg.base} onChange={e=>setCfg(c=>({...c,base:e.target.value}))} placeholder="https://api.deepseek.com"/></label>
-     <label>{S.aiKey}<input type="password" value={cfg.key} onChange={e=>setCfg(c=>({...c,key:e.target.value}))}/></label>
-     <label>{S.aiModel}<input value={cfg.model} onChange={e=>setCfg(c=>({...c,model:e.target.value}))} placeholder="deepseek-chat"/></label>
-     <button className="hb-primary" onClick={saveCfg}>{S.aiSave}</button>
-    </div>}
-    {!cfg.key&&!localStorage.getItem('ai_key')&&<p className="hb-chat-note">{S.aiEmpty}</p>}
     <p className="hb-chat-note">{S.aiHint}</p>
     <div className="hb-chat-msgs">{msgs.map((m,i)=><div key={i} className={'hb-msg '+m.role}>{m.content}</div>)}</div>
     <div className="hb-chat-qs">{[S.q1,S.q2].map(q=><button key={q} onClick={()=>setInput(q)}>{q}</button>)}</div>
