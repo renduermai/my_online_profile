@@ -3,7 +3,7 @@ const origins=new Set((Deno.env.get('PROFILE_DISPATCH_ORIGINS')||'').split(',').
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'';
  if(!origins.has(origin))return new Response(null,{status:403});
- const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};
+ const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
  if(req.method!=='POST')return new Response(null,{status:405,headers});
  const auth=req.headers.get('authorization')||'';
@@ -12,13 +12,35 @@ Deno.serve(async req=>{
  const {data}=await db.auth.getUser(auth.slice(7));
  if(!data.user)return new Response(null,{status:401,headers});
  if((await db.rpc('profile_is_admin')).data!==true)return new Response(null,{status:403,headers});
- const {count,error}=await db.from('profile_releases').select('id',{count:'exact',head:true}).eq('status','queued');
- if(error||!count)return new Response(null,{status:409,headers});
- const token=Deno.env.get('PROFILE_GITHUB_ACTIONS_TOKEN');
- if(!token)return new Response(null,{status:503,headers});
- const api='https://api.github.com/repos/renduermai/my_online_profile/actions/workflows/release.yml/dispatches';
+ const service=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false}});
+ const body=await req.json().catch(()=>({}));
+ const {data:job,error}=await db.from('profile_releases').select('id,status,created_at,started_at').in('status',['queued','building']).order('created_at').limit(1).maybeSingle();
+ if(error)return new Response(null,{status:500,headers});
+ if(!job)return new Response(null,{status:204,headers});
+ if(body.action==='status'){
+  // Only a version served by the configured deployment origin proves publication.
+  const site=Deno.env.get('PROFILE_RELEASE_SITE_URL');
+  if(!site)return new Response(null,{status:503,headers});
+  try{
+   const version=await fetch(new URL('/current-release.json?t='+Date.now(),site),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(version.ok&&(await version.json()).id===job.id){
+    const done=await service.from('profile_releases').update({status:'deployed',finished_at:new Date().toISOString(),deployment_url:site,error:null}).eq('id',job.id).eq('status','building');
+    return new Response(null,{status:done.error?500:204,headers});
+   }
+  }catch{/* Keep the previous deployment and retry verification later. */}
+  const age=Date.now()-Date.parse(job.started_at||job.created_at);
+  // A claimed build may still deploy after a timeout; do not unlock it blindly.
+  if(job.status==='queued'&&age>30*60*1000){
+   const failed=await service.from('profile_releases').update({status:'failed',finished_at:new Date().toISOString(),error:'30 分钟内构建器未接单，请检查 EdgeOne 连接后重新发布。'}).eq('id',job.id).eq('status','queued');
+   if(failed.error)return new Response(null,{status:500,headers});
+  }
+  return new Response(null,{status:204,headers});
+ }
+ if(job.status!=='queued')return new Response(null,{status:409,headers});
+ const hook=Deno.env.get('PROFILE_EDGEONE_DEPLOY_HOOK');
+ if(!hook)return new Response(null,{status:503,headers});
  try{
-  const result=await fetch(api,{method:'POST',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},body:JSON.stringify({ref:Deno.env.get('PROFILE_DEFAULT_BRANCH')||'main'})});
+  const result=await fetch(hook,{method:'POST',signal:AbortSignal.timeout(10000)});
   return new Response(null,{status:result.ok?204:502,headers});
  }catch{return new Response(null,{status:502,headers});}
 });
