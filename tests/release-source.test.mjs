@@ -13,3 +13,9 @@ test('duplicate or demo frozen releases are rejected',()=>{
  assert.throws(()=>mergeReleaseSource({items:[]},{demo:true,items:[],modules:[]}));
  assert.throws(()=>mergeReleaseSource({items:[]},{modules:[],items:[{kind:'projects',slug:'a'},{kind:'projects',slug:'a'}]}));
 });
+test('legacy editor modules retain the toolkit route without overriding a configured module',()=>{
+ const tools={kind:'tools',enabled:true};
+ const base={items:[],modules:[tools]};
+ assert.deepEqual(mergeReleaseSource(base,{items:[],modules:[]}).modules,[tools]);
+ assert.deepEqual(mergeReleaseSource(base,{items:[],modules:[{kind:'tools',enabled:false}]}).modules,[{kind:'tools',enabled:false}]);
+});
