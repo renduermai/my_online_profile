@@ -118,3 +118,11 @@
 - 卡片内容纵向撑满（尾部元素贴底）。
 - AI 助手：`supabase/functions/ai-chat/index.ts`（读 `profile_settings` 的 ai_key/ai_base/ai_model 代理百炼，CORS 复用 PROFILE_ANALYTICS_ORIGINS）；迁移 `202611280002_ai_chat.sql` 预置 base/model、key 由站主在后台灵石区填写（勿提交真实 key）。前端优先走 Edge Function，无配置时弹设置框。
 - 待办：Edge Function 需部署（本机无 supabase CLI，需 Dashboard 手动创建或装 CLI）；填写 ai_key 后对话才可用。
+
+## 2026-11-29 发布队列修复与手动部署
+
+- 根因确认：后台展示开关只更新 Supabase 编辑库；公开站由 EdgeOne 静态快照提供。GitHub Actions 因账户 Runner 限制无法领取 `queued` 任务，旧任务 `f2a2c7fb-3ccb-4a55-b290-f0285d1d9db7` 长期排队并锁住发布按钮。
+- 编辑库此前保留 90 条历史草稿，与本地 110 条发布源不一致，导致 `simple_claude` 的开关方向和当前线上状态相反。已按站主本次操作意图将其设为隐藏，并以本地发布源为基线对齐数据库：90 条展示、5 条隐藏、0 条草稿。
+- 生产快照 `a202fd70-dc6b-4875-b8dc-148c6348457b` 构建成功，`npm run check` 与 6 项单测通过；EdgeOne CLI 部署 ID `dphyra663xyq`。
+- 外部验证：正式域名首页与本地 `out/index.html` 的 SHA-256 完全一致；首页无 `simple_claude`，对应详情返回 404，www 仍 301 到主域名。
+- 旧排队任务已标记失败；Supabase 新登记已部署版本 `1360852c-b3e2-4dd7-9c37-60e11fd5decb`，待处理任务为 0。GitHub Actions Runner 恢复前，后台一键发布仍缺少可执行构建器，生产更新继续走本地快照、验证和 EdgeOne CLI。
