@@ -1,12 +1,15 @@
 'use client';
+import './refresh.css';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3,GraduationCap,School,Building2,Clapperboard,Wallet,Wrench,Table2,Database} from 'lucide-react';
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiFastapi,SiPandas} from 'react-icons/si';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {byPriority,safeLink,sections,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
+import {byPriority,safeLink,entryDestination,sections,toolProjectSlugs,type Entry,type Kind,type Module,type Snapshot} from '../lib/schema';
 import {track} from '../lib/analytics';
 import {HomeBoard} from './home-board';
+import {Showcase} from './showcase';
+import {ToolCarousel} from './tool-carousel';
 import {CareerDetail} from './career-detail';
 import {WorkDetail} from './work-detail';
 
@@ -26,7 +29,7 @@ const radarAxes=[
 const radarRings=[0.25,0.5,0.75,1];
 const radarPoint=(index:number,value:number)=>{const angle=-Math.PI/2+index*2*Math.PI/5;const r=46*value;return [60+r*Math.cos(angle),60+r*Math.sin(angle)] as const;};
 const radarPolygon=(values:number[])=>values.map((v,i)=>radarPoint(i,v).join(',')).join(' ');
-const route=(item:Entry)=>'/'+item.kind+'/'+item.slug+'/';
+ const route=(item:Entry)=>'/'+item.kind+'/'+item.slug+'/';
 const linkLabel:Partial<Record<Kind,string>>={videos:'B 站原视频',articles:'公众号原文',projects:'项目链接',contact:'打开链接'};
 
 export function Rich({value,preview=false}:{value:string;preview?:boolean}){
@@ -53,7 +56,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const name=profile?text(profile).title:'小新';
  const profileImage=profile&&safeLink(profile.cover);
  const identity=<>{profileImage?<img className="avatar" src={profileImage} alt={name}/>:<span className="avatar monogram">{name.slice(0,1).toUpperCase()}</span>}<span><strong>{name}</strong><small>{t('个人作品集','Portfolio')}</small></span></>;
- const list=byPriority(data.items.filter(i=>i.kind===kind));
+ const list=byPriority(data.items.filter(i=>i.kind===kind&&(kind!=='projects'||!toolProjectSlugs.has(i.slug))));
  const filtered=list.filter(i=>(!year||i.date.startsWith(year))&&(!category||i.category===category));
  const bv=entry?.zh.details['BV号']?.trim()||'';
  const validVideo=kind==='videos'&&/^BV[a-zA-Z0-9]{10}$/.test(bv);
@@ -64,7 +67,7 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
   const Icon=icons[i.kind];
   const cover=safeLink(i.cover);
   const path=route(i);
-  return <a className="work-card" href={path} key={i.id}
+  return <a className="work-card" href={entryDestination(i)} target="_blank" rel="noopener noreferrer" key={i.id}
    onClick={()=>{track('work',path);}}>
    {cover?<img className="cover" src={cover} alt="" loading="lazy"/>:<div className={'cover cover-'+i.kind}><Icon size={28} strokeWidth={1.5}/></div>}
    <div className="card-copy"><strong>{text(i).title}<ArrowUpRight size={16}/></strong>{text(i).summary&&<p>{text(i).summary}</p>}{(i.category||i.date)&&<small>{[i.category,i.date].filter(Boolean).join(' · ')}</small>}</div>
@@ -90,7 +93,8 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
    <div className="article-list">{shown.map((item,index)=>articleCard(item,index))}</div></>;
  };
  const content=(i:Entry)=><><Rich value={text(i).body}/>{Object.entries(text(i).details).filter(([,value])=>value.trim()).map(([key,value])=><section className="detail-part" key={key}><h2>{key}</h2>{key==='PDF 简历'&&safeLink(value)?<p><a href={safeLink(value)} target="_blank" rel="noreferrer" onClick={()=>track('resume-view',route(i))}>{t('在线预览','View PDF')}</a> · <a href={safeLink(value)} download onClick={()=>track('resume-download',route(i))}>{t('下载简历','Download PDF')}</a></p>:key==='微信二维码'&&safeLink(value)?<img width="160" src={safeLink(value)} alt={key}/>:<Rich value={value}/>}</section>)}</>;
- const byKind=(k:Kind)=>byPriority(data.items.filter(i=>i.kind===k));
+ const toolSlugs=toolProjectSlugs;
+ const byKind=(k:Kind)=>byPriority(data.items.filter(i=>k==='tools'?i.kind==='tools'||toolSlugs.has(i.slug):i.kind===k&&(k!=='projects'||!toolSlugs.has(i.slug))));
  const block=(id:string,title:string,children:React.ReactNode,more?:Kind)=><section className="home-block" id={id}><header className="block-head"><h2>{title}</h2>{more&&nav.some(m=>m.kind===more)&&<a href={'/'+more+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a>}</header>{children}</section>;
  const journeyList=<ol className="journey">{byKind('timeline').map(i=>{const cover=safeLink(i.cover);return <li className="journey-item" key={i.id} tabIndex={0} aria-label={text(i).title}>{cover?<img className="journey-logo" src={cover} alt={text(i).title}/>:<Building2 size={24} strokeWidth={1.6}/>}<div className="journey-tip" role="tooltip">{text(i).title}</div></li>;})}</ol>;
  return <div className={'site '+(light?'light':'dark')+(kind==='home'&&!entry?' no-sidebar':'')} id="top">
@@ -122,20 +126,22 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
       {radarAxes.map((a,i)=>{const [x,y]=radarPoint(i,1.22);return <g key={a.label} className="radar-node" onMouseEnter={()=>setRadarTip(a)} onMouseLeave={()=>setRadarTip(null)}><circle cx={x} cy={y} r="13" className="radar-hit"/><text x={x} y={y+3} textAnchor="middle" className="radar-label">{a.label}</text></g>;})}
      </svg>{radarTip&&<div className="radar-tip"><strong>{radarTip.label}</strong><span>{radarTip.detail.join('、')}</span></div>}</div>
     </div>)}
-    {block('projects',t('我的项目','Projects'),<div className="work-grid">{byKind('projects').map(card)}</div>,'projects')}
+    <div id="projects"><Showcase items={byKind('projects')} title={t('我的项目','My Projects')} subtitle={t('从真实问题出发，把想法变成可使用的作品。','Turning real problems into useful things.')} lang={lang}/></div>
     {block('articles',t('我的技术文章','Tech Articles'),<ArticleList all={byKind('articles')}/>,'articles')}
-    {block('videos',t('我的 B 站','Bilibili'),<>{['空城计算器','小新的转行日记'].map(cat=>{const group=byKind('videos').filter(i=>i.category===cat);return group.length>0&&<div className="video-row" key={cat}><h3>{cat}</h3><div className="work-grid">{group.map(card)}</div></div>;})}{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).length>0&&<div className="video-row"><h3>{t('其他','More')}</h3><div className="work-grid">{byKind('videos').filter(i=>!['空城计算器','小新的转行日记'].includes(i.category)).map(card)}</div></div>}</>,'videos')}
-    {block('tools',t('小工具','Tools'),<div className="tools-panel"><Wrench size={28} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div>)}
+    <div id="videos"><Showcase items={byKind('videos').filter(i=>i.category==='空城计算器')} title={t('我的社区影响','Community Impact')} subtitle={t('空城计算器 · 把复杂知识讲清楚。','Making complex ideas easier to understand.')} lang={lang}/>
+    <Showcase items={byKind('videos').filter(i=>i.category==='小新的转行日记')} title={t('小新的转行日记',"Shane’s Career Change Diary")} subtitle={t('持续学习，记录每一次真实的进步。','Learning in public, one step at a time.')} lang={lang}/></div>
+    {block('tools',t('小工具','Tools'),<ToolCarousel items={byKind('tools')} lang={lang}/>)}
     {block('work',t('工作成果','Work'),<WorkDetail/>)}
     {block('career',t('职业规划','Career Plan'),<CareerDetail lang={lang}/>)}
-    {block('contact',t('联系我','Contact'),<div className="hero-actions">{data.items.filter(i=>i.kind==='contact').map(i=>{const link=safeLink(i.link)||route(i);return <a key={i.id} className="action" href={link} target={safeLink(i.link)?'_blank':undefined} rel="noreferrer" onClick={()=>track('outbound',route(i))}>{text(i).title}</a>;})}{data.items.filter(i=>i.kind==='contact').length===0&&<p className="lede">{t('联系方式整理中。','Contact info coming soon.')}</p>}</div>)}
-   </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><div className="tools-panel"><Wrench size={32} strokeWidth={1.4}/><p>{t('工具区正在准备中，文件整理好后会放在这里。','Tools are coming soon. Files will appear here once ready.')}</p></div></section>:<>
+    {block('contact',t('联系我','Contact'),<div className="contact-details"><a href="mailto:1124742205@qq.com">{t('邮箱','Email')}：1124742205@qq.com</a><p>{t('微信','WeChat')}：<span>xiaoxinxiaoxin110</span></p></div>)}
+   </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><ToolCarousel items={byKind('tools')} lang={lang}/></section>:<>
     <header className="section-title"><h1>{label(kind)}</h1><p className="lede">{module&&(lang==='en'?module.description_en:module.description)}</p></header>
     <div className="filters">{kind==='timeline'&&<select aria-label={t('年份','Year')} value={year} onChange={e=>setYear(e.target.value)}><option value="">{t('全部年份','All years')}</option>{[...new Set(list.filter(i=>i.date).map(i=>i.date.slice(0,4)))].sort().reverse().map(v=><option key={v}>{v}</option>)}</select>}
     {list.some(i=>i.category)&&<select aria-label={t('分类','Category')} value={category} onChange={e=>setCategory(e.target.value)}><option value="">{t('全部分类','All categories')}</option>{[...new Set(list.map(i=>i.category).filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>}</div>
     {kind==='about'?filtered.map(i=><article key={i.id} className="detail"><p>{text(i).summary}</p>{safeLink(i.cover)&&<img className="detail-cover" src={safeLink(i.cover)} alt=""/>}{content(i)}</article>):kind==='timeline'?<ol className="timeline">{[...filtered].sort((a,b)=>b.date.localeCompare(a.date)).map(i=><li key={i.id}><small>{i.date} {i.category}</small><a href={route(i)}>{text(i).title}</a><p>{text(i).summary}</p></li>)}</ol>:kind==='articles'?<ArticleList all={filtered}/>:<div className="work-grid">{filtered.map(card)}</div>}
    </>}
    <footer>{name} · {t('个人作品集','Portfolio')}</footer>
+   <button className="back-to-top" aria-label={t('返回顶部','Back to top')} onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><svg width="42" height="50" viewBox="0 0 48 58" aria-hidden="true"><path d="M18 39 14 52 24 47 34 52 30 39" fill="#ffb85b"/><path d="M15 23C8 28 6 37 8 43l10-6m15-14c7 5 9 14 7 20l-10-6" fill="#b397ff"/><path d="M24 3C10 13 12 32 17 41h14c5-9 7-28-7-38Z" fill="#f4eeff"/><path d="M24 3c-4 3-7 7-9 12h18c-2-5-5-9-9-12Z" fill="#b397ff"/><circle cx="24" cy="25" r="7" fill="#6552bb"/><circle cx="22" cy="23" r="2" fill="#eee4ff"/><path d="M21 43h6l-3 11Z" fill="#ffdf83"/></svg></button>
   </div></main>
  </div>;
 }
