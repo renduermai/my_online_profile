@@ -11,9 +11,10 @@ if (!url || new URL(url).hostname!=='bkayxwjagjvexrhfyqbk.supabase.co' || !secre
 const db=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
 const checked=result=>{if(result.error)throw new Error(result.error.message);return result.data;};
 const queued=checked(await db.from('profile_releases').select('id').eq('status','queued').order('created_at').limit(1).maybeSingle());
-if(!queued)throw new Error('No queued release. Create a release before triggering a build.');
-const job=checked(await db.from('profile_releases').update({status:'building',started_at:new Date().toISOString()}).eq('id',queued.id).eq('status','queued').select('id,payload').maybeSingle());
-if(!job)throw new Error('Release was claimed by another build.');
+const job=queued
+ ? checked(await db.from('profile_releases').update({status:'building',started_at:new Date().toISOString()}).eq('id',queued.id).eq('status','queued').select('id,payload').maybeSingle())
+ : checked(await db.from('profile_releases').select('id,payload').eq('status','deployed').order('finished_at',{ascending:false}).limit(1).maybeSingle());
+if(!job)throw new Error('No available release, or queued release was claimed by another build.');
 try {
   const baseline=JSON.parse(await readFile('scripts/import/publish-source.json','utf8'));
   const source=mergeReleaseSource(baseline,job.payload);
