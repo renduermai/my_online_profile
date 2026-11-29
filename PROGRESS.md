@@ -1,5 +1,22 @@
 # 八阶段进度
 
+## 2026-11-29 本轮 UI 正式上线
+
+- 用户确认发布后，冻结数据库最新内容并保留结构数据；发布版本 a5be3014-133a-4050-b800-9c3a9669c571。
+- CLI 已部署至现有正式项目 my-online-profile，部署 ID dpsvpb08t3qp；正式域名未迁移至 auto 项目。正式页 HTML 与本地 out/index.html SHA-256 一致，current-release.json 匹配，/tools/ HTTP 200。
+- 包含全黑背景、三组作品轮播、直达原链接、工具模糊轮播、联系信息、火箭返回顶部、社区关键词及加粗打字主句、AI 前端修复。工具分类为前端展示归类，编辑库类型仍为 projects；隐藏状态继续遵守后台。
+- AI 函数由站主部署并完成真实多轮对话验证；后台配置每次请求读取。9 项单测、类型检查、生产构建及依赖审计通过。
+- 同步修复云端合并时 tools 模块丢失；Git 自动构建无排队任务时重建最近 deployed 内容，避免纯代码推送报无任务错误。
+- 尚未完成正式域名切换：后台触发的 auto 项目仍服务 preview.myrenduermai.com，不能声称正式站一键自动发布已完成。
+
+## 2026-11-29 云端发布接通进展（后续记录优先于历史条目）
+
+- EdgeOne Git 项目 my-online-profile-auto，ID makers-atrw9hofucp0；首次部署 dp6cw3ks3wxh 成功。测试域名 https://preview.myrenduermai.com 已配置 CNAME、免费证书与 HTTP 301。
+- Supabase profile-dispatch 已由站主通过 Dashboard 部署；Secrets 含部署 hook、允许来源和测试站校验地址。Secret 值仅保存在云端，不纳入仓库。前端 Production 环境已配置 NEXT_PUBLIC_DISPATCH_URL。
+- 已核实匿名调用 401、管理员身份 RPC true、主站及 preview 跨域允许、current-release.json HTTP 200。两次成功版本已依据测试站版本自动回写 deployed。
+- 触发请求使用 JSON Content-Type 与空 JSON 对象；验证提供商业务码和 deploymentId。增加 hook 格式校验及脱敏诊断。站主修正 hook Secret 并更新函数后，测试任务 2d98c327-bd0e-4d1d-813a-d6c3501736cb 触发返回 204，已进入 building。
+- 当前正式域名仍在旧项目；尚待测试后台实际内容变更发布验收、正式域名切换及 Secrets 校验地址调整。托管阶段失败和 building 超时恢复尚待完善；不要误称这些路径已完成。
+
 ## 2026-11-29 一键发布改造进行中
 
 - 已在忽略目录 backups/release-upgrade-* 保存本地发布源及公开快照；当前正式部署仍为 dphyra663xyq。
