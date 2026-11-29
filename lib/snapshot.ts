@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import demo from '../content/demo.json';
-import {sections,type Snapshot} from './schema';
+import {sections,toolProjectSlugs,type Snapshot} from './schema';
 export function readSnapshot():Snapshot {
  const name = process.env.PROFILE_SNAPSHOT_FILE || path.join(process.cwd(),'.snapshot','public.json');
  if (fs.existsSync(name)){
@@ -22,7 +22,7 @@ export function pageData(snapshot:Snapshot,kind:keyof typeof sections,slug?:stri
   if(item.kind==='home')return true;
   if(!visible.has(item.kind))return false;
   if(kind==='home')return item.kind==='contact'||item.featured&&['projects','videos','articles'].includes(item.kind);
-  return item.kind===kind&&(!slug||item.slug===slug);
+  return (kind==='tools'?item.kind==='tools'||toolProjectSlugs.has(item.slug):item.kind===kind)&&(!slug||item.slug===slug);
  });
  return {demo:snapshot.demo,preview:snapshot.preview,id:snapshot.id,modules:[],items};
 }
