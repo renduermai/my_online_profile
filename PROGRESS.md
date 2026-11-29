@@ -1,5 +1,17 @@
 # 八阶段进度
 
+## 2026-11-29 一键发布改造进行中
+
+- 已在忽略目录 backups/release-upgrade-* 保存本地发布源及公开快照；当前正式部署仍为 dphyra663xyq。
+- 新增 scripts/release-source.mjs：后台作品集合以冻结发布内容为准，删除项不回流，仓库保留首页/经历/技能结构数据。新增两项合并安全测试。
+- 新增 scripts/makers-build.mjs 与 npm run build:makers：原子领取 queued 任务、合并冻结内容、获取媒体、检查测试并构建；只在产物写入 current-release.json，不在构建完成时误报部署成功。
+- 7 张原始机构图片保存至 public/brand-media，云端无需依赖本机媒体目录。
+- 后台在触发地址缺失时拒绝创建无消费者队列，并检查触发请求响应。
+- 待完成：EdgeOne 国际站重新登录后创建隔离 Git 项目；部署触发器、上线版本校验与状态回写；失败和超时恢复；端到端验收；域名切换。本阶段代码未部署，不能宣称一键发布已可用。
+- 后续进展：国际站已登录，Chrome 已打开 Git 导入选择平台页。内置浏览器读取 Git 导入页多次超时，原生 Chrome 可以读页面，但点击返回 coordinate input geometry is unavailable。尚未点击成功 GitHub 连接或授权；需要用户完成 GitHub 连接入口后继续。
+- 已将 profile-dispatch 本地代码改为受管理员认证保护的 EdgeOne Webhook 调用，并增加 status 动作校验云端 current-release.json 后回写 deployed；后台轮询会刷新完整版本数据。queued 超过 30 分钟可解锁，building 不盲目超时解锁，仍待平台部署状态接口来处理托管阶段失败。
+- 需要云端配置 PROFILE_EDGEONE_DEPLOY_HOOK、PROFILE_RELEASE_SITE_URL、PROFILE_DISPATCH_ORIGINS；构建配置使用 npm run build:makers，输出 out，Node 22。代码未部署，云端函数尚未验证。
+
 ## 1 · 原版检查及初始化 · 本地验收完成
 
 - 已建立独立目录与目标 Git remote。GitHub API 返回目标仓库分支列表为空。
