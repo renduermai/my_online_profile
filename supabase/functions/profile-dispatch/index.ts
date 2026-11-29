@@ -37,10 +37,21 @@ Deno.serve(async req=>{
   return new Response(null,{status:204,headers});
  }
  if(job.status!=='queued')return new Response(null,{status:409,headers});
- const hook=Deno.env.get('PROFILE_EDGEONE_DEPLOY_HOOK');
+ const hook=Deno.env.get('PROFILE_EDGEONE_DEPLOY_HOOK')?.trim();
  if(!hook)return new Response(null,{status:503,headers});
  try{
-  const result=await fetch(hook,{method:'POST',signal:AbortSignal.timeout(10000)});
-  return new Response(null,{status:result.ok?204:502,headers});
- }catch{return new Response(null,{status:502,headers});}
+  const parsed=new URL(hook);
+  if(parsed.protocol!=='https:'||parsed.hostname!=='pages-api.edgeone.ai'||!/^\/v1\/webhook\/[a-f0-9]+$/.test(parsed.pathname)||parsed.search||parsed.hash)throw new Error('Invalid hook');
+ }catch{return new Response(JSON.stringify({error:'invalid_webhook_secret'}),{status:503,headers:{...headers,'Content-Type':'application/json'}});}
+ try{
+  const result=await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(10000)});
+  const payload=await result.json().catch(()=>null);
+  const accepted=result.ok&&payload?.code===0&&payload?.data?.res?.code===0&&typeof payload?.data?.res?.deploymentId==='string';
+  if(accepted)return new Response(null,{status:204,headers});
+  // Return diagnostic codes only; never return the hook URL or provider payload.
+  return new Response(JSON.stringify({error:'edgeone_trigger_rejected',httpStatus:result.status,code:payload?.code??null,nestedCode:payload?.data?.res?.code??null}),{status:502,headers:{...headers,'Content-Type':'application/json'}});
+ }catch(error){
+  const detail=(error instanceof Error?error.message:'unknown').replaceAll(hook,'[redacted]').replace(/https?:\/\/[^\s"']+/g,'[url]').replace(/[a-f0-9]{32,}/gi,'[redacted]').slice(0,300);
+  return new Response(JSON.stringify({error:'edgeone_trigger_network',kind:error instanceof Error?error.name:'unknown',detail}),{status:502,headers:{...headers,'Content-Type':'application/json'}});
+ }
 });
