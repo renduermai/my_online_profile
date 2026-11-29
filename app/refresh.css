@@ -1,0 +1,17 @@
+html,body{background:#000}
+.site.dark,.site.light{color-scheme:dark;--bg:#000;--side:#000;--surface:#171719;--hover:#242027;--fg:#f3f1f6;--muted:#aaa6b2;--edge:#ffffff1a;--accent:#c4a0ef;--ink:#160f21;background:#000}
+.site .hb-card{background:#151517}
+.site .canvas,.site .mobile,.site .sidebar{background:#000}
+.site .reading .back-to-top,.site .reading .back-to-top:hover{width:58px;height:64px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;display:grid;place-items:center;transition:transform .2s}
+.site .reading .back-to-top:hover{transform:translateY(-5px) rotate(-7deg)}
+.back-to-top:focus-visible{outline:2px solid #c4a0ef;outline-offset:3px}
+.tool-carousel{overflow:hidden;padding:16px 0 24px;background:#000}
+.cardlist{position:relative;height:380px;isolation:isolate}
+.tool-card{position:absolute;top:24px;left:50%;width:min(290px,76%);height:320px;transform:translateX(-50%);padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(150deg,#24202e,#151418);border:1px solid #ffffff1a;border-radius:24px;box-shadow:0 18px 50px #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s,opacity .6s;will-change:transform,filter,opacity}
+.tool-symbol{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;color:#dfceff;background:#ac80ff1a;box-shadow:0 0 34px #aa70ff20}
+.tool-card h3{font-size:22px;letter-spacing:-.03em;margin:24px 0 12px;color:#f3edff;overflow-wrap:anywhere}
+.tool-card p{font-size:16px;line-height:1.65;color:#b9b3c4;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tool-card a{margin-top:auto;padding-top:18px;color:#ceafff;font-size:16px}
+.tool-controls{display:flex;align-items:center;justify-content:center;gap:24px;font-size:14px;color:#c0bac9}
+.site .tool-controls button{border-radius:50%;padding:10px;background:#211a2b;border:1px solid #ffffff1a;color:#d6bcff}
+@media(prefers-reduced-motion:reduce){.tool-card,.site .reading .back-to-top{transition:none}.site .reading .back-to-top:hover{transform:none}}
