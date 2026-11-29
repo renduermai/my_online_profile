@@ -7,7 +7,8 @@ export function mergeReleaseSource(baseline, frozen) {
   const key = item => item.kind + '|' + item.slug;
   const incoming = new Map(frozen.items.map(item => [key(item), item]));
   if (incoming.size !== frozen.items.length) throw new Error('Duplicate release entries.');
-  return {demo:false, modules:frozen.modules, items:[
+  const modules=[...frozen.modules,...(baseline.modules||[]).filter(module=>module.kind==='tools'&&!frozen.modules.some(current=>current.kind==='tools'))];
+  return {demo:false, modules, items:[
     ...baseline.items.filter(item => !editorKinds.has(item.kind) && !incoming.has(key(item))),
     ...frozen.items
   ]};
