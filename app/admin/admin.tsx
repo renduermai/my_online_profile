@@ -92,9 +92,22 @@ function Dashboard({client}:{client:SupabaseClient}){
  const pending=releases.some(r=>r.status==='queued'||r.status==='building');
  useEffect(()=>{
   if(tab!=='发布中心'&&!pending)return;
-  const timer=setInterval(()=>void client.from('profile_releases').select(releaseColumns).order('created_at',{ascending:false}).limit(30).then(r=>{if(!r.error)setReleases(r.data||[]);}),15000);
+  let checking=false;
+  const timer=setInterval(()=>void (async()=>{
+   if(checking)return;
+   checking=true;
+   try{
+    const endpoint=process.env.NEXT_PUBLIC_DISPATCH_URL;
+    if(pending&&endpoint){
+     const {data}=await client.auth.getSession();
+     if(data.session)await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'status'}),signal:AbortSignal.timeout(12000)});
+    }
+    await reload();
+   }catch{/* A transient status failure must not erase the last known state. */}
+   finally{checking=false;}
+  })(),15000);
   return ()=>clearInterval(timer);
- },[client,tab,pending]);
+ },[client,tab,pending,reload]);
  async function run(callback:()=>Promise<void>,noticeText='已保存'){
   setError('');setNotice('');setBusy(true);
   try{await callback();await reload();setNotice(noticeText);}catch(e){setError(message(e));}finally{setBusy(false);}
@@ -161,16 +174,23 @@ function Dashboard({client}:{client:SupabaseClient}){
  });
  function queue(id?:string){
   void run(async()=>{
-   check(await client.rpc('profile_queue',id?{previous_release:id}:{}));
    const endpoint=process.env.NEXT_PUBLIC_DISPATCH_URL;
-   if(!endpoint)return;
-   try{
+   if(!endpoint)throw new Error('自动发布尚未接通，请先完成云端发布配置。内容已保存。');
+   check(await client.rpc('profile_queue',id?{previous_release:id}:{}));
     const {data}=await client.auth.getSession();
-    if(data.session)await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token}});
-   }catch{
-    // The scheduled worker can still consume the queued release.
-   }
+    if(!data.session)throw new Error('登录已过期，请重新登录。');
+    const response=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token}});
+    if(!response.ok)throw new Error('发布任务已保存，但云端触发失败。请在发布中心重试连接。');
   },'发布请求已入队。云端任务接单后会更新状态。');
+ }
+ function retryDispatch(){
+  void run(async()=>{
+   const endpoint=process.env.NEXT_PUBLIC_DISPATCH_URL;
+   const {data}=await client.auth.getSession();
+   if(!endpoint||!data.session)throw new Error('请检查自动发布配置和登录状态。');
+   const response=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token},signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw new Error('云端连接失败，请检查 EdgeOne 构建配置。');
+  },'已重新通知云端接单。');
  }
  function exportDraft(){
   const payload=JSON.stringify({modules,items:entries},null,2);
@@ -199,6 +219,7 @@ function Dashboard({client}:{client:SupabaseClient}){
    }}><h3>{sections[m.kind][0]}</h3><div className="admin-grid"><label>中文名<input name="zh" defaultValue={m.zh} required/></label><label>英文名<input name="en" defaultValue={m.en} required/></label><label>排序<input name="position" type="number" defaultValue={m.position}/></label>{m.kind!=='home'&&<label>自定义链接<input name="href" defaultValue={m.href}/></label>}<label>中文介绍<input name="description" defaultValue={m.description}/></label><label>英文介绍<input name="description_en" defaultValue={m.description_en}/></label></div><label className="check"><input type="checkbox" name="enabled" defaultChecked={m.enabled}/>显示导航</label><button disabled={busy}>保存模块</button></form>)}</section>}
   {tab==='发布中心'&&<section className="admin-box"><h2>发布中心</h2><p>当前版本 {deployed?.id||'暂无'} · {date(deployed?.finished_at)}</p><p>最近编辑 {date(lastEdit)} · 有 {changeCount} 条内容与当前公开版不同。各条内容可在编辑界面预览。</p>
    <div className="tool-row"><button className="admin-primary" disabled={busy||pending} onClick={()=>queue()}>发布当前编辑库</button>{previous&&<button disabled={busy||pending} onClick={()=>queue(previous.id)}>回滚到上一正常版本</button>}<button disabled={busy} onClick={()=>void run(async()=>{},'已刷新')}>刷新</button><button disabled={busy} onClick={exportDraft}>导出整站草稿数据</button></div>
+   {releases.some(r=>r.status==='queued')&&<button disabled={busy} onClick={retryDispatch}>重试连接云端</button>}
    {!releases.length&&<p>暂无发布记录。</p>}
    {releases.map(r=><div key={r.id} className="module-form"><strong>{statusText[r.status]}</strong><p>{r.id} · {date(r.created_at)}</p>{r.error&&<p>{r.error}</p>}{r.deployment_url&&<a href={r.deployment_url} target="_blank" rel="noreferrer">查看部署</a>} {r.status==='failed'&&<button disabled={busy||pending} onClick={()=>queue(r.id)}>重试此快照</button>}{r.status==='deployed'&&r.id!==deployed?.id&&<button disabled={busy||pending} onClick={()=>queue(r.id)}>重新部署此快照</button>}</div>)}
   </section>}
