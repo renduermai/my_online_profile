@@ -2,6 +2,14 @@ export const sections = {
  home:['首页','Home'], about:['关于我','About'],projects:['项目实验室','Project Lab'],videos:['B站视频','Videos'],articles:['公众号文章','Articles'],honors:['荣誉与成就','Honors'],timeline:['我的经历','Experience'],skills:['我的技能','Skills'],gallery:['个人相册','Gallery'],contact:['联系我','Contact'],custom:['更多作品','More'],tools:['小工具','Tools']
 } as const;
 export type Kind = keyof typeof sections;
+export const toolProjectSlugs=new Set(['gh-boss-ocr','gh-simple-claude','gh-mp3-to-txt']);
+export function entryDestination(item:Entry){
+ const link=safeLink(item.link);
+ if(link)return link;
+ const bv=item.zh.details['BV号']?.trim();
+ if(item.kind==='videos'&&bv&&/^BV[a-zA-Z0-9]{10}$/.test(bv))return 'https://www.bilibili.com/video/'+bv+'/';
+ return '/'+item.kind+'/'+item.slug+'/';
+}
 export const fields: Record<Kind,string[]> = {
  home:['身份标签','个人头像','代表性成果'],about:['教育经历','工作经历','职业探索方向','兴趣爱好','个人价值观','擅长领域','当前正在做的事','未来探索方向'],
  projects:['项目状态','项目源起','真实问题','问题价值','目标用户','使用场景','解决方案','技术架构','技术栈','项目截图','演示视频','在线体验链接','GitHub 源码','评测方法','评测结果','实际效果','用户反馈','反馈与改进','版本演进','当前问题','未来计划'],
