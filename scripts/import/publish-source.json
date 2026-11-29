@@ -2833,7 +2833,7 @@
       "id": "cb467546-e06f-5dc8-a199-a25e9e24400e",
       "kind": "projects",
       "slug": "gh-simple-claude",
-      "status": "published",
+      "status": "hidden",
       "featured": false,
       "position": 6,
       "category": "GitHub",
