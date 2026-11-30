@@ -1,1 +1,1 @@
-{"redirects":[{"source":"$wwwhost","destination":"$host","statusCode":301}],"headers":[{"source":"/admin/*","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"X-Content-Type-Options","value":"nosniff"}]}]}
+{"redirects":[{"source":"$wwwhost","destination":"$host","statusCode":301}],"headers":[{"source":"/admin/*","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"X-Content-Type-Options","value":"nosniff"}]},{"source":"/current-release.json","headers":[{"key":"Cache-Control","value":"no-store, max-age=0, must-revalidate"}]}]}

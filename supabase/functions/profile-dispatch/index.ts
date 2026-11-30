@@ -23,7 +23,8 @@ Deno.serve(async req=>{
   if(!site)return new Response(null,{status:503,headers});
   try{
    const version=await fetch(new URL('/current-release.json?t='+Date.now(),site),{cache:'no-store',signal:AbortSignal.timeout(8000)});
-   if(version.ok&&(await version.json()).id===job.id){
+   const home=await fetch(new URL('/?release-check='+Date.now(),site),{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(version.ok&&(await version.json()).id===job.id&&home.ok&&(await home.text()).includes('name="profile-release" content="'+job.id+'"')){
     const done=await service.from('profile_releases').update({status:'deployed',finished_at:new Date().toISOString(),deployment_url:site,error:null}).eq('id',job.id).eq('status','building');
     return new Response(null,{status:done.error?500:204,headers});
    }

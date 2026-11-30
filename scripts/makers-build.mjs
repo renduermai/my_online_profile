@@ -30,6 +30,8 @@ try {
       child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(new Error('Build command failed: '+args.join(' '))));
     });
   }
+  const html=await readFile('out/index.html','utf8');
+  if(!html.includes('name="profile-release" content="'+job.id+'"'))throw new Error('Built homepage snapshot does not match the claimed release.');
   await writeFile('out/current-release.json',JSON.stringify({id:job.id}));
   // Keep building until the dispatcher verifies this ID on the deployed site.
   console.log('Build ready for hosting; release '+job.id);
