@@ -1,12 +1,9 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 
-type Item={kind:'text';value:string}|{kind:'image';src:string};
+import type {GreetingItem as Item} from '../lib/greetings';
 type Particle={x:number;y:number;color:string;size:number;delay:number;vx:number;vy:number;jitter:number};
 
-const TEXT_ZH=['你好','侬好','爪子嘛','Welcome','Halo','Hello World','nǐ hǎo','Hola','مرحبا','最近在学langgraph','小新的转行日记','空城计算器'];
-const TEXT_EN=['Hello','Hi','Howdy','Welcome','Halo','Hello World','nǐ hǎo','Hola','مرحبا','Learning LangGraph','Shane\'s Career Diary','Empty City Calculator'];
-const IMAGES=['/greet/1.jpg','/greet/2.jpg','/greet/3.jpg','/greet/4.jpg'];
 
 function shuffled<T>(list:T[]):T[]{
  const arr=[...list];
@@ -14,13 +11,22 @@ function shuffled<T>(list:T[]):T[]{
  return arr;
 }
 
-export function GreetCycle({lang,onFlip}:{lang:'zh'|'en';flip:boolean;onFlip:()=>void}){
- const items:Item[]=[...(lang==='zh'?TEXT_ZH:TEXT_EN).map(value=>({kind:'text' as const,value})),...IMAGES.map(src=>({kind:'image' as const,src}))];
- const [current,setCurrent]=useState<Item>(()=>items[0]);
+export function GreetCycle({items,onFlip}:{items:Item[];flip:boolean;onFlip:()=>void}){
+ const [count,setCount]=useState(3);
+ useEffect(()=>{const timer=setInterval(()=>setCount(n=>n===3?2:3),12000);return()=>clearInterval(timer);},[]);
+ return <div className={'greet-multi count-'+count}>{Array.from({length:Math.min(3,items.length)},(_,seed)=><div className={'greet-slot slot-'+seed} key={seed}><GreetingSlot items={items} onFlip={onFlip} seed={seed}/></div>)}</div>;
+}
+function GreetingSlot({items,onFlip,seed}:{items:Item[];onFlip:()=>void;seed:number}){
+ const [current,setCurrent]=useState<Item>(()=>items[(items.length>8?seed*4:seed)%items.length]);
  const [wipe,setWipe]=useState(false);
  const [phase,setPhase]=useState<'hold'|'scatter'>('hold');
  const queueRef=useRef<Item[]>(shuffled(items));
  const stageRef=useRef<HTMLDivElement>(null);
+ const wordRef=useRef<HTMLSpanElement>(null);
+ useEffect(()=>{
+  const fit=()=>{const word=wordRef.current,stage=stageRef.current;if(!word||!stage)return;word.style.fontSize='';const size=parseFloat(getComputedStyle(word).fontSize);if(word.scrollWidth>stage.clientWidth-4)word.style.fontSize=Math.max(8,size*(stage.clientWidth-4)/word.scrollWidth)+'px';};
+  const observer=new ResizeObserver(fit);if(stageRef.current)observer.observe(stageRef.current);fit();return()=>observer.disconnect();
+ },[current]);
  const imgRef=useRef<HTMLImageElement>(null);
  const canvasRef=useRef<HTMLCanvasElement>(null);
  const timerRef=useRef<number|undefined>(undefined);
@@ -31,7 +37,7 @@ export function GreetCycle({lang,onFlip}:{lang:'zh'|'en';flip:boolean;onFlip:()=
   setWipe(false);setPhase('hold');
   if(queueRef.current.length===0)queueRef.current=shuffled(items);
   const item=queueRef.current.shift()||items[0];
-  setCurrent(item);
+  setCurrent({...item});
  };
 
  const scatter=()=>{
@@ -85,18 +91,18 @@ export function GreetCycle({lang,onFlip}:{lang:'zh'|'en';flip:boolean;onFlip:()=
 
  useEffect(()=>{
   timerRef.current=window.setTimeout(()=>{
-   if(current.kind==='image')scatter();else advance();
-  },2000);
+   if(current.kind==='image')scatter();else{setWipe(true);timerRef.current=window.setTimeout(advance,600);}
+  },4000);
   return()=>{if(timerRef.current)clearTimeout(timerRef.current);};
  },[current]);
 
- useEffect(()=>{queueRef.current=shuffled(items);setCurrent(items[0]);},[lang]);
+ useEffect(()=>{if(rafRef.current)cancelAnimationFrame(rafRef.current);queueRef.current=shuffled(items);setWipe(false);setPhase('hold');setCurrent({...items[(items.length>8?seed*4:seed)%items.length]});},[items,seed]);
  useEffect(()=>()=>{if(rafRef.current)cancelAnimationFrame(rafRef.current);},[]);
 
  return <div className="hb-greet-wrap" onClick={onFlip}>
   <div className="hb-greet-stage" ref={stageRef}>
    {current.kind==='text'
-    ?<span className={'hb-greet-word'+(wipe?' wiping':'')}>{current.value}</span>
+    ?<span ref={wordRef} className={'hb-greet-word'+(wipe?' wiping':'')}>{current.value}</span>
     :<img ref={imgRef} className={'hb-greet-img'+(wipe?' wiping':'')} src={current.src} alt=""/>}
    <canvas ref={canvasRef} className={'hb-greet-sand'+(phase==='scatter'?'':' off')}/>
   </div>

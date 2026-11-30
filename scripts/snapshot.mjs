@@ -2,7 +2,7 @@ import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const kinds=new Set(['home','about','projects','videos','articles','honors','timeline','skills','gallery','contact','custom','tools']);
+const kinds=new Set(['home','about','projects','videos','articles','honors','timeline','skills','gallery','contact','custom','tools','work','career','greetings']);
 const objectName=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(webp|jpg|png|pdf)$/;
 const slug=/^[a-z0-9]([a-z0-9-]{0,78}[a-z0-9])?$/;
 const asText=value=>typeof value==='string'?value:'';
@@ -32,7 +32,7 @@ export function makeSnapshot(source,id){
  const enabled=new Set(modules.filter(m=>m.enabled&&!m.href).map(m=>m.kind));
  const items=source.items.filter(i=>i.status==='published'&&(i.kind==='home'||enabled.has(i.kind))).map(i=>{
   if(!slug.test(i.slug)||!i.zh?.title?.trim())throw new Error('公开内容需要有效网址标识及中文标题。');
-  return {id:asText(i.id),kind:i.kind,slug:i.slug,status:'published',featured:i.featured===true,priority:Number.isInteger(i.priority)?i.priority:null,position:asOrder(i.position),category:asText(i.category),date:asText(i.date),cover:i.cover?mediaRef(i.cover):'',link:plainUrl(asText(i.link)),keywords:Array.isArray(i.keywords)?i.keywords.filter(k=>typeof k==='string').slice(0,3):[],zh:translation(i.zh),en:translation(i.en)};
+  return {id:asText(i.id),kind:i.kind,slug:i.slug,status:'published',featured:i.featured===true,priority:Number.isInteger(i.priority)?i.priority:null,position:asOrder(i.position),category:asText(i.category),date:asText(i.date),cover:i.cover?(i.kind==='greetings'&&/^\/greet\/[1-4]\.jpg$/.test(i.cover)?i.cover:mediaRef(i.cover)):'',link:plainUrl(asText(i.link)),keywords:Array.isArray(i.keywords)?i.keywords.filter(k=>typeof k==='string').slice(0,3):[],zh:translation(i.zh),en:translation(i.en)};
  });
  return {snapshot:{id,demo:false,items,modules},refs:[...refs]};
 }
@@ -62,7 +62,7 @@ export function makePreviewSnapshot(source,id){
   const fallback='draft-'+(asText(i.id).replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,32)||index+1);
   const slugValue=slug.test(original)?original:fallback;
   const status=['draft','published','hidden'].includes(i.status)?i.status:'draft';
-  return {id:asText(i.id)||fallback,kind:kinds.has(i.kind)?i.kind:'custom',slug:slugValue,status,featured:i.featured===true,priority:Number.isInteger(i.priority)?i.priority:null,position:asOrder(i.position),category:asText(i.category),date:asText(i.date),cover:asText(i.cover).startsWith('media:')?mediaRef(i.cover):safeUrl(i.cover),link:safeUrl(i.link),keywords:Array.isArray(i.keywords)?i.keywords.filter(k=>typeof k==='string').slice(0,3):[],zh:translation(i.zh,'未命名草稿'),en:translation(i.en,'Untitled draft')};
+  return {id:asText(i.id)||fallback,kind:kinds.has(i.kind)?i.kind:'custom',slug:slugValue,status,featured:i.featured===true,priority:Number.isInteger(i.priority)?i.priority:null,position:asOrder(i.position),category:asText(i.category),date:asText(i.date),cover:i.kind==='greetings'&&/^\/greet\/[1-4]\.jpg$/.test(asText(i.cover))?i.cover:asText(i.cover).startsWith('media:')?mediaRef(i.cover):safeUrl(i.cover),link:safeUrl(i.link),keywords:Array.isArray(i.keywords)?i.keywords.filter(k=>typeof k==='string').slice(0,3):[],zh:translation(i.zh,'未命名草稿'),en:translation(i.en,'Untitled draft')};
  });
  return {snapshot:{id,demo:false,preview:true,items,modules},refs:[...refs]};
 }

@@ -15,7 +15,7 @@ try{
   grant usage on schema auth,storage to anon,authenticated,service_role;
   grant select,insert,update,delete on storage.objects to anon,authenticated;
  `);
- for(const name of ['202611270001_profile.sql','202611270002_analytics.sql'])await db.exec(await readFile('supabase/migrations/'+name,'utf8'));
+ for(const name of ['202611270001_profile.sql','202611270002_analytics.sql','202611300001_editable_sections.sql','202611300002_visit_events.sql','202611300003_greetings.sql'])await db.exec(await readFile('supabase/migrations/'+name,'utf8'));
  const a='00000000-0000-0000-0000-000000000001';
  const b='00000000-0000-0000-0000-000000000002';
  const object='00000000-0000-0000-0000-000000000003.png';
@@ -23,10 +23,14 @@ try{
  await db.exec(`insert into auth.users values ('${a}'),('${b}'); insert into public.profile_admins values ('${a}');`);
  await db.exec('set role anon');
  await assert.rejects(sql('select * from public.profile_entries'),/permission denied/);
+ await assert.rejects(sql('select * from public.profile_visit_events'),/permission denied/);
+ await assert.rejects(sql("insert into public.profile_visit_events(event,path) values('visit','/')"),/permission denied/);
  await assert.rejects(sql('select public.profile_queue()'),/permission denied/);
  assert.equal((await sql('select * from storage.objects')).rows.length,0);
  await db.exec(`set role authenticated; set request.jwt.claim.sub='${b}'`);
  assert.equal((await sql('select public.profile_is_admin() as allowed')).rows[0].allowed,false);
+ assert.equal((await sql('select * from public.profile_visit_events')).rows.length,0);
+ await assert.rejects(sql("insert into public.profile_visit_events(event,path) values('visit','/')"),/permission denied/);
  await assert.rejects(sql("insert into public.profile_entries(kind,slug,zh,en) values('projects','denied','{}','{}')"),/row-level security/);
  await assert.rejects(sql("insert into storage.objects values('profile-private','denied.png')"),/row-level security/);
  await assert.rejects(sql('select public.profile_queue()'),/Administrator required/);
@@ -39,10 +43,21 @@ try{
  const id=(await sql('select public.profile_queue() as id')).rows[0].id;
  await assert.rejects(sql('select public.profile_queue()'),/duplicate key/);
  const release=(await sql('select payload from public.profile_releases')).rows[0].payload;
- assert.deepEqual(release.items.map(i=>i.slug),['visible']);
+ assert.deepEqual(release.items.filter(i=>i.kind==='projects').map(i=>i.slug),['visible']);
+ assert.equal(release.items.filter(i=>i.kind==='work').length,5);
+ assert.equal(release.items.filter(i=>i.kind==='career').length,5);
+ assert.equal(release.items.filter(i=>i.kind==='greetings').length,16);
+ await db.exec("update public.profile_entries set zh=jsonb_set(zh,'{body}','\"**Markdown edited**\"') where slug='work-1'; delete from public.profile_entries where kind='career';");
+ assert.equal((await sql("select zh->>'body' as body from public.profile_entries where slug='work-1'")).rows[0].body,'**Markdown edited**');
  await db.exec(`set role service_role; update public.profile_releases set status='deployed' where id='${id}'; select public.profile_count('page','/projects/'); select public.profile_count('page','/projects/');`);
  assert.equal((await sql('select hits from public.profile_daily')).rows[0].hits,2);
+ await sql("insert into public.profile_visit_events(event,path,ip,question) values('visit','/','203.0.113.10',null),('ai-question','/','2001:db8::1','本地测试问题');");
+ await assert.rejects(sql('select * from public.profile_visit_events'),/permission denied/);
  await db.exec('set role authenticated');
+ assert.equal((await sql('select * from public.profile_visit_events')).rows.length,2);
+ await assert.rejects(sql('delete from public.profile_visit_events'),/permission denied/);
  assert.equal((await sql(`select public.profile_queue('${id}') as id`)).rows.length,1);
+ await db.exec(`set request.jwt.claim.sub='${b}'`);
+ assert.equal((await sql('select * from public.profile_visit_events')).rows.length,0);
  console.log('SQL migration, roles, private Storage policies, media references, queue guard, rollback and analytics passed (PGlite).');
 }finally{await db.close();}

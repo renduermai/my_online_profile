@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {extname,resolve,sep} from 'node:path';
-const root=resolve('out');
+const root=resolve(process.env.PROFILE_DIST_DIR||'out');
 const ports=Number(process.env.PORT||3000);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.txt':'text/plain; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.xml':'application/xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.pdf':'application/pdf'};
 createServer(async(req,res)=>{

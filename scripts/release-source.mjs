@@ -1,6 +1,6 @@
 // The editor owns these collections, including deletions. Only structural cards
 // missing from the editor retain their checked-in baseline.
-const editorKinds = new Set(['projects', 'articles', 'videos']);
+const editorKinds = new Set(['projects', 'articles', 'videos','tools','work','career','greetings']);
 export function mergeReleaseSource(baseline, frozen) {
   if (!Array.isArray(frozen?.items) || !Array.isArray(frozen?.modules) || frozen.demo)
     throw new Error('Invalid frozen release payload.');

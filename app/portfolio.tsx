@@ -1,5 +1,6 @@
 'use client';
 import './refresh.css';
+import './november-update.css';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,BookOpen,Boxes,Camera,Code2,Home,Menu,Moon,Sun,UserRound,Video,Mail,Award,History,Layers3,GraduationCap,School,Building2,Clapperboard,Wallet,Wrench,Table2,Database} from 'lucide-react';
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiFastapi,SiPandas} from 'react-icons/si';
@@ -10,10 +11,10 @@ import {track} from '../lib/analytics';
 import {HomeBoard} from './home-board';
 import {Showcase} from './showcase';
 import {ToolCarousel} from './tool-carousel';
-import {CareerDetail} from './career-detail';
-import {WorkDetail} from './work-detail';
+import GradientASCII from './GradientASCII';
+import {VersionButton} from './version-history';
 
-const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3,tools:Wrench};
+const icons={home:Home,about:UserRound,projects:Boxes,videos:Video,articles:BookOpen,honors:Award,timeline:History,skills:Code2,gallery:Camera,contact:Mail,custom:Layers3,tools:Wrench,work:Building2,career:GraduationCap,greetings:Home};
 const journeyIcons:Record<string,typeof Home>={school:GraduationCap,university:School,company:Building2,media:Clapperboard,video:Video,finance:Wallet};
 const skillIcons:Record<string,React.ReactNode>={
  'SQL':<SiPostgresql/>, 'Python':<SiPython/>, 'Langchain':<SiLangchain/>, 'RAG':<Database/>,
@@ -98,12 +99,13 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
  const block=(id:string,title:string,children:React.ReactNode,more?:Kind)=><section className="home-block" id={id}><header className="block-head"><h2>{title}</h2>{more&&nav.some(m=>m.kind===more)&&<a href={'/'+more+'/'}>{t('查看全部','View all')} <ArrowUpRight size={15}/></a>}</header>{children}</section>;
  const journeyList=<ol className="journey">{byKind('timeline').map(i=>{const cover=safeLink(i.cover);return <li className="journey-item" key={i.id} tabIndex={0} aria-label={text(i).title}>{cover?<img className="journey-logo" src={cover} alt={text(i).title}/>:<Building2 size={24} strokeWidth={1.6}/>}<div className="journey-tip" role="tooltip">{text(i).title}</div></li>;})}</ol>;
  return <div className={'site '+(light?'light':'dark')+(kind==='home'&&!entry?' no-sidebar':'')} id="top">
-  {kind==='home'&&!entry&&<div className="floating-prefs"><button aria-label={t('切换主题','Toggle theme')} onClick={()=>{setLight(!light);localStorage.setItem('theme',light?'dark':'light');}}>{light?<Moon size={17}/>:<Sun size={17}/>}</button><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>}
+  <div className="ambient-ascii" aria-hidden="true"><GradientASCII colors={['#3b2453','#957eaa','#6d6677','#201c23']} shape="rise" characters=" =+xX0S8#@" cellSize={11} density={0.78} glyphOpacity={0.99} gradientOpacity={0.53} depthOfField={0.08} softness={0.34} scale={1.3} flow={1.55} speed={0.05} grain={0.04} dpr={1} style={{}} mouseInteraction={false} clickEffect="none"/></div>
+  {kind==='home'&&!entry&&<div className="floating-prefs"><VersionButton lang={lang}/><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>}
   <div className="mobile"><a className="brand" href="/">{identity}</a><button aria-label={t('展开导航','Menu')} aria-expanded={menu} onClick={()=>setMenu(!menu)}><Menu size={20}/></button></div>
   <aside className={menu?'sidebar expanded':'sidebar'}><a className="brand desktop" href="/">{identity}</a>
    <nav aria-label={t('主导航','Main navigation')}>{nav.map(m=>{const Icon=icons[m.kind];return <a key={m.id} className={kind===m.kind?'current':''} aria-current={kind===m.kind?'page':undefined} href={navHref(m)} onClick={()=>setMenu(false)}><Icon size={17}/>{m[lang]||fallback(m.kind)}</a>;})}</nav>
    <div className="sidebar-journey" id="timeline">{journeyList}</div>
-   <div className="prefs"><button aria-label={t('切换主题','Toggle theme')} onClick={()=>{setLight(!light);localStorage.setItem('theme',light?'dark':'light');}}>{light?<Moon size={17}/>:<Sun size={17}/>}</button><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>
+   <div className="prefs"><VersionButton lang={lang}/><button onClick={()=>{const next=lang==='zh'?'en':'zh';setLang(next);localStorage.setItem('lang',next);}}>{lang==='zh'?'EN':'中文'}</button></div>
   </aside>
   <main className="canvas"><div className="reading">
    {data.preview&&<p className="preview-banner">{t('草稿预览 · 含未公开内容，仅本地查看，请勿上传','Draft preview · Unpublished content · Local only, do not upload')}</p>}
@@ -131,16 +133,16 @@ export function Portfolio({data,nav,kind,entry}:{data:Snapshot;nav:Module[];kind
     <div id="videos"><Showcase items={byKind('videos').filter(i=>i.category==='空城计算器')} title={t('我的社区影响','Community Impact')} subtitle={t('空城计算器 · 把复杂知识讲清楚。','Making complex ideas easier to understand.')} lang={lang}/>
     <Showcase items={byKind('videos').filter(i=>i.category==='小新的转行日记')} title={t('小新的转行日记',"Shane’s Career Change Diary")} subtitle={t('持续学习，记录每一次真实的进步。','Learning in public, one step at a time.')} lang={lang}/></div>
     {block('tools',t('小工具','Tools'),<ToolCarousel items={byKind('tools')} lang={lang}/>)}
-    {block('work',t('工作成果','Work'),<WorkDetail/>)}
-    {block('career',t('职业规划','Career Plan'),<CareerDetail lang={lang}/>)}
-    {block('contact',t('联系我','Contact'),<div className="contact-details"><a href="mailto:1124742205@qq.com">{t('邮箱','Email')}：1124742205@qq.com</a><p>{t('微信','WeChat')}：<span>xiaoxinxiaoxin110</span></p></div>)}
+    {block('work',t('工作成果','Work'),<div className="work-detail">{byKind('work').map(i=><section className="work-entry" key={i.id}><header><strong>{text(i).title}</strong><span>{i.date}</span></header><Rich value={text(i).body}/></section>)}</div>)}
+    {block('career',t('职业规划','Career Plan'),<div className="career-detail">{[...new Set(byKind('career').map(i=>i.category))].map(category=><section key={category}><h3>{category}</h3>{byKind('career').filter(i=>i.category===category).map(i=><div className="career-item" key={i.id}><strong>{text(i).title}</strong><Rich value={text(i).body}/></div>)}</section>)}</div>)}
+    {block('contact',t('联系我','Contact'),<div className="contact-details"><div><a href="mailto:1124742205@qq.com">{t('邮箱','Email')}：1124742205@qq.com</a><p>{t('微信','WeChat')}：<span>xiaoxinxiaoxin110</span></p></div><img className="contact-qr" src="/contact/wechat.png" alt={t('微信联系二维码','WeChat contact QR code')}/></div>)}
    </>:kind==='tools'?<section className="home-block"><header className="section-title"><h1>{label(kind)}</h1></header><ToolCarousel items={byKind('tools')} lang={lang}/></section>:<>
     <header className="section-title"><h1>{label(kind)}</h1><p className="lede">{module&&(lang==='en'?module.description_en:module.description)}</p></header>
     <div className="filters">{kind==='timeline'&&<select aria-label={t('年份','Year')} value={year} onChange={e=>setYear(e.target.value)}><option value="">{t('全部年份','All years')}</option>{[...new Set(list.filter(i=>i.date).map(i=>i.date.slice(0,4)))].sort().reverse().map(v=><option key={v}>{v}</option>)}</select>}
     {list.some(i=>i.category)&&<select aria-label={t('分类','Category')} value={category} onChange={e=>setCategory(e.target.value)}><option value="">{t('全部分类','All categories')}</option>{[...new Set(list.map(i=>i.category).filter(Boolean))].map(v=><option key={v}>{v}</option>)}</select>}</div>
     {kind==='about'?filtered.map(i=><article key={i.id} className="detail"><p>{text(i).summary}</p>{safeLink(i.cover)&&<img className="detail-cover" src={safeLink(i.cover)} alt=""/>}{content(i)}</article>):kind==='timeline'?<ol className="timeline">{[...filtered].sort((a,b)=>b.date.localeCompare(a.date)).map(i=><li key={i.id}><small>{i.date} {i.category}</small><a href={route(i)}>{text(i).title}</a><p>{text(i).summary}</p></li>)}</ol>:kind==='articles'?<ArticleList all={filtered}/>:<div className="work-grid">{filtered.map(card)}</div>}
    </>}
-   <footer>{name} · {t('个人作品集','Portfolio')}</footer>
+   <footer>{t('希望我们一起创造更多有意思的未来~','Let’s create a more interesting future together~')}</footer>
    <button className="back-to-top" aria-label={t('返回顶部','Back to top')} onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><svg width="42" height="50" viewBox="0 0 48 58" aria-hidden="true"><path d="M18 39 14 52 24 47 34 52 30 39" fill="#ffb85b"/><path d="M15 23C8 28 6 37 8 43l10-6m15-14c7 5 9 14 7 20l-10-6" fill="#b397ff"/><path d="M24 3C10 13 12 32 17 41h14c5-9 7-28-7-38Z" fill="#f4eeff"/><path d="M24 3c-4 3-7 7-9 12h18c-2-5-5-9-9-12Z" fill="#b397ff"/><circle cx="24" cy="25" r="7" fill="#6552bb"/><circle cx="22" cy="23" r="2" fill="#eee4ff"/><path d="M21 43h6l-3 11Z" fill="#ffdf83"/></svg></button>
   </div></main>
  </div>;

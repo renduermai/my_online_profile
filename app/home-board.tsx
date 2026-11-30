@@ -1,12 +1,14 @@
 'use client';
 import './impact-cloud.css';
-import {useEffect,useRef,useState,type ReactNode} from 'react';
+import './crystal-glass.css';
+import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {ArrowUpRight,Code2,Database,Briefcase,Wrench,Bot,Mail,Table2,GraduationCap,Send,X,Settings} from 'lucide-react';
 import {SiPython,SiLangchain,SiPostgresql,SiLanggraph,SiGithub} from 'react-icons/si';
 import {byPriority,safeLink,type Entry,type Snapshot} from '../lib/schema';
 import {backendUrl} from '../lib/supabase';
 import {track} from '../lib/analytics';
 import {GreetCycle} from './greet-cycle';
+import {greetingItems} from '../lib/greetings';
 import {ImpactCloud} from './impact-cloud';
 
 type Lang='zh'|'en';
@@ -14,7 +16,7 @@ const STR={
  zh:{
   greet:['你好','侬好','爪子嘛','Welcome','Halo','Hello World'],
   backName:'小新 · Shane',backTag:'零基础转行 AI，记录学习、项目与真实思考。',
-  skills:'我的技能雷达图',journey:'我的经历',work:'工作成果',workTags:['产品','数据分析','策略','AI应用','评测'],
+  skills:'我的技能',journey:'我的经历',work:'工作成果',workTags:['产品','数据分析','策略','AI应用','评测'],
   github:'Github',community:'社区影响力',communitySlogan:'持续输出 · 用作品说话',communityTags:['视频','技术文章','TV'],
   tools:'小工具',toolsTags:['Claude 评测','RAG','求职Skill'],interests:'兴趣搭子',
   interestsList:[['玄学','mbti','星座'],['爱好','hiphop','声乐','vlog'],['游戏','LOL','金铲铲','QQ农场'],['运动','羽毛球','游泳','网球（想学）','街舞'],['音乐','R&B','方大同','李荣浩','陶喆'],['投资','杠铃策略','宏观','web3','吸引子','控制论','多智能体']],
@@ -30,7 +32,7 @@ const STR={
  en:{
   greet:['Hello','Hi','Howdy','Welcome','Halo','Hello World'],
   backName:'Shane',backTag:'Learning AI from scratch. Building and sharing in public.',
-  skills:'Skills & Radar',journey:'My Journey',work:'Work',workTags:['Product','Data Analysis','Strategy','AI Apps','Reviews'],
+  skills:'My Skills',journey:'My Journey',work:'Work',workTags:['Product','Data Analysis','Strategy','AI Apps','Reviews'],
   github:'Github',community:'Community',communitySlogan:'Keep shipping · Let work speak',communityTags:['Videos','Articles','TV'],
   tools:'Toolkit',toolsTags:['Claude Review','RAG','Job-hunt Skill'],interests:'Interests',
   interestsList:[['Mystic','MBTI','Zodiac'],['Hobbies','hiphop','vocal','vlog'],['Games','LOL','Gold Shovel','Farm'],['Sports','badminton','swimming','tennis (learning)','street dance'],['Music','R&B','Khalil Faye','TAO'],['Investing','Barbell Strategy','Macro','Web3','Attractor','Cybernetics','Multi-Agent']],
@@ -63,6 +65,7 @@ type ChatMsg={role:'user'|'assistant';content:string};
 
 export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const S=STR[lang];
+ const greetingElements=useMemo(()=>greetingItems(data,lang),[data,lang]);
  const [greet,setGreet]=useState(0);
  const [flip,setFlip]=useState(false);
  const [intFlip,setIntFlip]=useState(false);
@@ -72,10 +75,29 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  const [input,setInput]=useState('');
  const [msgs,setMsgs]=useState<ChatMsg[]>([]);
  const [busy,setBusy]=useState(false);
+ const [journeyStep,setJourneyStep]=useState(0);
  const rootRef=useRef<HTMLDivElement>(null);
+ const pressTimers=useRef(new Map<number,ReturnType<typeof setTimeout>>());
+ useEffect(()=>()=>{pressTimers.current.forEach(timer=>clearTimeout(timer));pressTimers.current.clear();},[]);
+ const pressCard=(idx:number,action:()=>void)=>{
+  if(pressTimers.current.has(idx))return;
+  const element=rootRef.current?.querySelector<HTMLElement>(`[data-idx="${idx}"]`);
+  element?.classList.add('is-pressed');
+  pressTimers.current.set(idx,setTimeout(()=>{element?.classList.remove('is-pressed');pressTimers.current.delete(idx);action();},300));
+ };
  const t=(i:Entry)=>i[lang].title?i[lang]:i.zh;
  const journey=byPriority(data.items.filter(i=>i.kind==='timeline'));
+ const journeyVisible=seen.has(2);
  const skills=byPriority(data.items.filter(i=>i.kind==='skills'));
+ const journeyNotes:Record<string,string>={'exp-harbin':'信息金融双学位、数学建模','exp-ecnu':'商业分析硕、200人社团','exp-smg':'早安元宇宙数字人','exp-minglue':'数据报告','exp-iqiyi':'产品经理','exp-bilibili':'数据分析','exp-mashang':'数据分析'};
+ const journeyNotesEn:Record<string,string>={'exp-harbin':'Finance · modelling','exp-ecnu':'Analytics · community','exp-smg':'Digital human','exp-minglue':'Data reports','exp-iqiyi':'Product manager','exp-bilibili':'Data analysis','exp-mashang':'Data analysis'};
+ useEffect(()=>{
+  if(!journeyVisible)return;
+  let step=0;let timer:ReturnType<typeof setTimeout>;
+  const advance=()=>{step=(step+1)%(journey.length+1);setJourneyStep(step);timer=setTimeout(advance,step===journey.length?30000:2000);};
+  timer=setTimeout(advance,2000);
+  return()=>clearTimeout(timer);
+ },[journeyVisible,journey.length]);
 
  useEffect(()=>{const id=setInterval(()=>setGreet(g=> (g+1)%S.greet.length),2200);return()=>clearInterval(id);},[S.greet.length]);
  useEffect(()=>{try{setMsgs(JSON.parse(localStorage.getItem('ai_msgs')||'[]'));}catch{/*empty*/}},[]);
@@ -93,7 +115,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
   const fail=(msg:string)=>setMsgs(m=>[...m,{role:'assistant',content:msg}]);
   try{
    if(backendUrl){
-    const res=await fetch(backendUrl.replace(/\/$/,'')+'/functions/v1/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.slice(-10).map(m=>({role:m.role,content:m.content}))}),signal:AbortSignal.timeout(55000)});
+    const res=await fetch(backendUrl.replace(/\/$/,'')+'/functions/v1/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,messages:next.slice(-10).map(m=>({role:m.role,content:m.content}))}),signal:AbortSignal.timeout(55000)});
     const json=await res.json().catch(()=>null);
     if(!res.ok){fail(res.status===404?(lang==='zh'?'AI 服务尚未部署，请联系站长。':'AI service has not been deployed.'):(json?.error||(lang==='zh'?'服务暂不可用，请稍后再试。':'Service unavailable.')));}
     else setMsgs(m=>[...m,{role:'assistant',content:json.content||'（无回复）'}]);
@@ -104,16 +126,21 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
   setBusy(false);
  };
 
- const ripple=(e:React.MouseEvent<HTMLElement>)=>{
-  const el=e.currentTarget;const rect=el.getBoundingClientRect();const span=document.createElement('span');
+ const ripple=(el:HTMLElement,clientX:number,clientY:number)=>{
+  const rect=el.getBoundingClientRect();const span=document.createElement('span');
   const size=Math.max(rect.width,rect.height)*1.4;
   span.className='ripple';span.style.width=span.style.height=size+'px';
-  span.style.left=(e.clientX-rect.left-size/2)+'px';span.style.top=(e.clientY-rect.top-size/2)+'px';
+  span.style.left=((clientX||rect.left+rect.width/2)-rect.left-size/2)+'px';span.style.top=((clientY||rect.top+rect.height/2)-rect.top-size/2)+'px';
   el.appendChild(span);setTimeout(()=>span.remove(),700);
  };
 
- const card=(idx:number,cls:string,children:ReactNode,onClick?:(e:React.MouseEvent<HTMLDivElement>)=>void,areaName?:string)=>
-  <div data-idx={idx} className={'hb-card '+cls+(seen.has(idx)?' in':'')} style={{transitionDelay:(idx%7)*60+'ms',...(areaName?{gridArea:areaName}:{})}} onClick={onClick}>
+ const card=(idx:number,cls:string,children:ReactNode,onClick?:(el:HTMLDivElement,x:number,y:number)=>void,areaName?:string)=>
+  <div data-idx={idx} className={'hb-card crystal-glass '+cls+(seen.has(idx)?' in':'')} style={{transitionDelay:(idx%7)*60+'ms','--glass-delay':(-idx*.63)+'s',...(areaName?{gridArea:areaName}:{})} as React.CSSProperties}
+   role={onClick?'button':undefined} tabIndex={onClick?0:undefined}
+   onKeyDown={e=>{if(onClick&&e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.currentTarget.click();}}}
+   onPointerMove={e=>{if(e.pointerType==='touch')return;const rect=e.currentTarget.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*100;const y=(e.clientY-rect.top)/rect.height*100;e.currentTarget.style.setProperty('--glass-x',x+'%');e.currentTarget.style.setProperty('--glass-y',y+'%');e.currentTarget.style.setProperty('--glass-edge-x',x+'%');}}
+   onClick={e=>{const el=e.currentTarget,x=e.clientX,y=e.clientY;pressCard(idx,()=>onClick?.(el,x,y));}}>
+   <div className="glass-fx" aria-hidden="true"><span className="glass-cloud"/><span className="glass-floor"/><span className="glass-spot"/><span className="glass-spark"/></div>
    {children}
   </div>;
 
@@ -122,12 +149,12 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
  return <div className="hb" ref={rootRef}>
   <div className="hb-grid">
    {/* 1 欢迎 · 翻转卡片（左上） */}
-   {card(0,'hb-greet',<GreetCycle lang={lang} flip={flip} onFlip={()=>setFlip(f=>!f)}/>,undefined,'greet')}
+   {card(0,'hb-greet',<GreetCycle items={greetingElements} flip={flip} onFlip={()=>pressCard(0,()=>setFlip(f=>!f))}/>,undefined,'greet')}
 
    {/* 2 技能雷达图 · 点击放大（中上） */}
    {card(1,'hb-skills',<>
      <h3>{S.skills}</h3>
-     <svg className="hb-radar-mini" viewBox="-12 -12 144 144">
+     <svg className="hb-radar-mini" viewBox="-22 -22 164 164">
       {radarRings.map(r=><polygon key={r} points={radarPolygon(radarAxes.map(()=>r))} className="radar-ring"/>)}
       {radarAxes.map((_,i)=>{const [x,y]=radarPoint(i,1);return <line key={i} x1="60" y1="60" x2={x} y2={y} className="radar-axis"/>;})}
       <polygon points={radarPolygon(RADAR_VALUES)} className="radar-shape"/>
@@ -137,7 +164,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
     </>,()=>setLightbox('radar'),'skills')}
 
    {/* 8 兴趣搭子 · 点击翻转看背面（右上） */}
-   {card(6,'hb-interests',<div className={'hb-int-flip'+(intFlip?' flipped':'')} onClick={()=>setIntFlip(f=>!f)}>
+   {card(6,'hb-interests',<div className={'hb-int-flip'+(intFlip?' flipped':'')} onClick={()=>pressCard(6,()=>setIntFlip(f=>!f))}>
      <div className="hb-int-face hb-int-front"><h3>{S.interests}</h3><span className="hb-int-hint">{lang==='zh'?'点击翻转':'Click to flip'}</span></div>
      <div className="hb-int-face hb-int-back">
       <div className="hb-interests-rows">{S.interestsList.map((row,ri)=>{
@@ -155,9 +182,9 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
      <ul className="hb-journey-list">{journey.map((i,k)=>{
        const site=/^https?:\/\//.test(i.link)?i.link:'';
        return <li key={i.id} style={{transitionDelay:k*90+'ms'}} className={seen.has(2)?'in':''} title={site?t(i).title:undefined}
-        onClick={e=>{e.stopPropagation();if(site){track('outbound',site);window.open(site,'_blank','noreferrer');}}}>
+        onClick={e=>{e.stopPropagation();pressCard(2,()=>{if(site){track('outbound',site);window.open(site,'_blank','noreferrer');}});}}>
        {safeLink(i.cover)?<img src={safeLink(i.cover)||''} alt={t(i).title}/>:<GraduationCap size={20}/>}
-       <span className="hb-jt">{t(i).title}</span>{site&&<ArrowUpRight size={13} className="hb-ext"/>}</li>;})}</ul>
+       <span className="hb-jt">{lang==='zh'&&i.slug==='exp-harbin'?'哈尔滨理工大学':t(i).title}</span><span className={'journey-note'+(journeyStep>k?' revealed':'')}>{(lang==='zh'?journeyNotes:journeyNotesEn)[i.slug]||''}</span>{site&&<ArrowUpRight size={13} className="hb-ext"/>}</li>;})}</ul>
     </>,undefined,'journey')}
 
    {/* 4 工作成果 · 图标变形（中中） */}
@@ -190,7 +217,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
    {/* 10 职业规划（左下） */}
    {card(3,'hb-career',<>
      <h3>{S.career}</h3>
-     <div className="hb-career-path">{S.careerSteps.map((s,i)=>s.split(' · ').map((part,j)=><span className={j===0?'career-when':'career-role'} key={i+'-'+j}>{part}</span>))}</div>
+     <div className="hb-career-path">{byPriority(data.items.filter(i=>i.kind==='career')).slice(0,2).map(i=><div key={i.id}><span className="career-when">{t(i).body.split('\n')[0]}</span><span className="career-role">{t(i).title}</span></div>)}</div>
      <span className="hb-more">{S.jumpCareer}</span>
     </>,()=>jump('career'),'career')}
 
@@ -199,14 +226,14 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
      <h3>{S.github}</h3>
      <SiGithub size={24}/>
      <span className="hb-more">{S.jumpGh}</span>
-    </>,(e)=>{ripple(e);setTimeout(()=>jump('projects'),250);},'github')}
+    </>,(el,x,y)=>{ripple(el,x,y);jump('projects');},'github')}
 
    {/* 11 联系我 · 水波纹（右下） */}
    {card(10,'hb-contact',<>
      <h3>{S.contact}</h3>
      <Mail size={22}/>
      <div className="hb-tags">{S.contactTags.map(x=><span key={x}>{x}</span>)}</div>
-    </>,(e)=>{ripple(e);setTimeout(()=>jump('contact'),250);},'contact')}
+    </>,(el,x,y)=>{ripple(el,x,y);jump('contact');},'contact')}
   </div>
 
   {/* 放大预览 */}
@@ -231,7 +258,7 @@ export function HomeBoard({data,lang}:{data:Snapshot;lang:Lang}){
    <div className="hb-chat-box">
     <header><strong>{S.aiTitle}</strong><span>
      <button aria-label="close" onClick={()=>setChatOpen(false)}><X size={16}/></button></span></header>
-    <p className="hb-chat-note">{S.aiHint}</p>
+    <p className="hb-chat-note">{S.aiHint} {lang==='zh'?'发送即表示知悉：访问 IP、时间和所提问题将保存至站点数据库，仅管理员可查看。':'Your visit IP, time and submitted questions are stored for the site administrator.'}</p>
     <div className="hb-chat-msgs">{msgs.map((m,i)=><div key={i} className={'hb-msg '+m.role}>{m.content}</div>)}</div>
     <div className="hb-chat-qs">{[S.q1,S.q2].map(q=><button key={q} onClick={()=>setInput(q)}>{q}</button>)}</div>
     <div className="hb-chat-input">

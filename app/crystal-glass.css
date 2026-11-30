@@ -1,0 +1,20 @@
+/* One isolated decorative surface; existing icons, canvases and flips stay above it. */
+.site .hb-card.crystal-glass{position:relative;isolation:isolate;background:linear-gradient(155deg,#b7a4ce18 0%,#6d567414 36%,#211a2d52 78%,#e9e1ff16 100%);border:1px solid #e8defc42;border-top-color:#fff9;border-bottom-color:#fff9;backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%);box-shadow:0 12px 34px #07030f60,inset 0 1px 0 #fff9,inset 0 -1px 1px #fffd;--glass-x:50%;--glass-y:35%;--glass-edge-x:50%;transition:border-color .25s,opacity .5s,transform .5s;}
+.site .crystal-glass.in{animation:crystalFloat 6.6s ease-in-out infinite,crystalBreathe 5.8s ease-in-out infinite;animation-delay:var(--glass-delay,0s)}
+.crystal-glass>:not(.glass-fx):not(.ripple){position:relative;z-index:1}
+.glass-fx{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#fffc 0,transparent 1px,transparent 25%),radial-gradient(ellipse 70% 85% at 12% 0%,#ddceff12,transparent 75%)}
+.glass-cloud{position:absolute;inset:-40%;background:radial-gradient(ellipse at 27% 38%,#957eaa46,transparent 45%),radial-gradient(ellipse at 72% 65%,#3b24535c,transparent 45%);filter:blur(22px);animation:crystalCloud 19s ease-in-out infinite alternate;animation-delay:var(--glass-delay,0s)}
+.glass-floor{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 60% 25% at 50% 110%,#fff9 0%,#e5d7ff32 48%,transparent 85%);box-shadow:inset 0 -9px 16px -14px white;opacity:.75}
+.glass-spot{position:absolute;inset:0;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse 160px 120px at var(--glass-x) var(--glass-y),#eee2ff30,transparent 80%)}
+.glass-spark{position:absolute;left:50%;bottom:-1px;width:44px;height:3px;background:#fff;border-radius:100%;box-shadow:0 0 8px 2px #fff,0 -3px 20px 6px #cbb3ff99;opacity:0;transition:opacity .3s}
+.site .crystal-glass:hover{border-color:#ece2ff9c;animation-play-state:paused}
+.crystal-glass:hover .glass-fx>span{animation-play-state:paused}
+.crystal-glass:hover .glass-spot{opacity:1}
+.crystal-glass:hover .glass-spark{left:clamp(24px,var(--glass-edge-x),calc(100% - 24px));transform:translateX(-50%);opacity:1}
+.site .crystal-glass:active,.site .crystal-glass.is-pressed{box-shadow:inset 0 7px 22px #08030db3,inset 0 1px 5px #0008,inset 0 -1px 0 #fff9!important;border-color:#ddcaff80;translate:0 1px;scale:.985;animation-play-state:paused;transition:scale .12s,translate .12s,box-shadow .12s;transition-delay:0s!important}
+.crystal-glass.is-pressed .glass-fx>span{animation-play-state:paused}
+.crystal-glass:focus-visible{outline:2px solid #e4caff;outline-offset:4px}
+@keyframes crystalFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes crystalBreathe{0%,100%{box-shadow:0 12px 34px #07030f60,0 0 15px #957eaa0a,inset 0 1px 0 #fff9,inset 0 -1px 1px #fffd}50%{box-shadow:0 15px 38px #07030f70,0 0 23px #957eaa26,inset 0 1px 0 #fffc,inset 0 -1px 1px #fffd}}
+@keyframes crystalCloud{from{transform:translate(-5%,-3%) rotate(-7deg)}to{transform:translate(9%,7%) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.site .crystal-glass.in,.glass-fx>span{animation:none!important}.site .crystal-glass{transition:none}}

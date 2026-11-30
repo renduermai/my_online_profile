@@ -25,3 +25,15 @@ test('rejects dangerous link, unmanaged assets and demo snapshot',()=>{
  }
  assert.throws(()=>makeSnapshot({modules:[module],items:[item],demo:true},id));
 });
+test('greeting text and uploaded images publish; hidden and deleted elements stay absent',()=>{
+ const greetings={id:'greetings',kind:'greetings',enabled:true};
+ const text={...item,kind:'greetings',slug:'greeting-text',cover:'',zh:{title:'新增循环文字'}};
+ const image={...item,kind:'greetings',slug:'greeting-image',zh:{title:'新增图片'}};
+ const builtin={...image,slug:'greeting-original',cover:'/greet/1.jpg'};
+ const {snapshot,refs}=makeSnapshot({modules:[greetings],items:[text,image,builtin,{...text,slug:'hidden',status:'hidden'}]},id);
+ assert.deepEqual(snapshot.items.map(i=>i.slug),['greeting-text','greeting-image','greeting-original']);
+ assert.equal(snapshot.items[1].cover,'/release/'+id+'/'+asset);
+ assert.equal(snapshot.items[2].cover,'/greet/1.jpg');assert.deepEqual(refs,[asset]);
+ assert.deepEqual(makeSnapshot({modules:[greetings],items:[]},id).snapshot.items,[]);
+ assert.throws(()=>makeSnapshot({modules:[greetings],items:[{...image,cover:'/greet/../private.jpg'}]},id));
+});
