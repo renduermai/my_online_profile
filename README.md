@@ -68,3 +68,8 @@ npm run preview -- profile-draft-2026-11-28.json <媒体备份目录>
 - [DEPLOYMENT.md](DEPLOYMENT.md) 云端、域名、发布及回滚
 - [RECOVERY.md](RECOVERY.md) 独立备份与恢复
 - [CHANGELOG.md](CHANGELOG.md) 变更记录
+
+## 联系方式 / Contact
+
+- 邮箱 / Email：[1124742205@qq.com](mailto:1124742205@qq.com)
+- 个人网站 / Website：[myrenduermai.com](https://myrenduermai.com)
